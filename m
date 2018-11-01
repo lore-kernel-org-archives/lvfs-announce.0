@@ -1,19 +1,19 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:from:date:message-id:subject:to;
-	bh=Z4NGCyLUIuoml7AftzMJdDoVwqYBTU0rmuAiB63OAVs=;
-	b=PYlryc3mOR8hCwkNI/0W6ZsoAPPr3YP9EZWH89hEB3TYhVctQJ4UvesSLBpeukHRHM
-	ubVyvYF8Zk/cRnb+Tw4ENDvQFHvjnOWPFsfBsvB8ovDa3PZ5D5xMvhBMSJhYD76gVttR
-	BqmY2wM05P7imQIdkFKBJrrzqwqpMppcRfkw7yUNR4mFcC4aNSKuyWhEFt6btjD53n4h
-	mMU/4u2GQk5nDOiWTC/BPjoEZfcW7ct9DZqYRZ1TFm3Lb0yPX+msY0TmuJajApCnw3pE
-	X1E9Z24pVLPEr7Z3GV+c0zY3eERvU0gFJNFkcyW1c4gIGIQiNjntdh6NGYm3d4BYtOeT
-	KAjA==
+	bh=kuCA/ztYeXX+cYJw6Id/S9WvXyJK7FDdnzaPEYKOk5s=;
+	b=sfnpNbrVIZIaBCC50dCCdh4JHt05gA4V66ZV4xFKtwvgw4XGlXlSmeian0LBS5JNnj
+	f7Eu/PSTRMv2yIlLOFcw5stY2VePVGk4Ff51zkgnB5id5zCZoGQIJYDHKu4yK/Trrikt
+	Aw9qS0iGk3nQJCTlaUrZ+kvsyeuFrv5+OD1JGot5gRHXasc0PA83+DDXgvsKj6JKEMnn
+	NoR34elj0So3VGbGj3RJjCstl9zOgVAyMdXqqDpI+ZP3FPZhxpPAMHjcskXl5hpfBCr5
+	YjuwVMWFNRQEXFWhjE74j26kmdggE7xTgJ5cmYStLcdf8EksB52G7A75h4a19JoYWPNZ
+	pXhw==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Mon, 2 Jul 2018 18:21:59 +0100
-Message-ID: <CAD2FfiH6GQMP+S2MUpwV5N7jX76fVFDwmYeVh6xROzENK_3mEw@mail.gmail.com>
+Date: Thu, 1 Nov 2018 13:39:15 +0000
+Message-ID: <CAD2FfiHm5cZSwgzU9e70FV4n3xZCRMrc5=RoD72QSHOh5K=RNA@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] Adding ODM accounts for OEMs
+Subject: [Lvfs-announce] Public quotes about the LVFS
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
 	features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>,
@@ -23,45 +23,40 @@ List-Post: <mailto:lvfs-announce@lists.linuxfoundation.org>
 List-Help: <mailto:lvfs-announce-request@lists.linuxfoundation.org?subject=help>
 List-Subscribe: <https://lists.linuxfoundation.org/mailman/listinfo/lvfs-announce>,
 	<mailto:lvfs-announce-request@lists.linuxfoundation.org?subject=subscribe>
-To: lvfs-announce@lists.linuxfoundation.org
+To: lvfs-announce@lists.linuxfoundation.org, gbell@linuxfoundation.org
 
 Hi all,
 
-We've just deployed another feature to the LVFS that might be useful
-to some of you. First, some nomenclature:
+As most of you know the LVFS is in the process of moving to the Linux
+Foundation. This means it will be managed by a professional team of
+sys-admins, and also means we can use all the existing legal,
+marketing and communications teams they have there. It really means I
+can concentrate on making the LVFS better, and also talking to more
+vendors about publishing firmware, rather than spending my time
+keeping servers patched and certificates updated. It also means if I'm
+asleep or on holiday and the server breaks, someone else can fix
+things.
 
-OEM = Original Equipment Manufacturer, the user-known company name on
-the outside of the device, e.g. Sony, Panasonic, etc
-ODM = Original Device Manufacturer, typically making parts for one or
-more OEM, e.g. Foxconn, Compal
+As part of the move to the Linux Foundation you might see the LVFS
+subtly changing, for instance the font or color scheme might be
+tweaked, and some logos might start appearing. The core functionality
+of the LVFS will remain the same, and any less-than-cosmetic changes
+will be announced here with lots of time.
 
-There are some OEMs where the ODM is the entity responsible for
-uploading the firmware to the LVFS. The per-device QA is typically
-done by the OEM, rather than the ODM, although it can be both. Before
-today we didn't have a good story about how to handle this other than
-having a "fake" oem_odm@oem.com useraccounts that were shared by all
-users at the ODM. The fake account isn't of good design from a
-security or privacy point of view and so we needed something better.
+The other reason I'm sending this email is to ask for anything that
+can be quoted as part of the Linux Foundation announcement, for
+instance:
 
-The LVFS administrator can now mark other vendors as "affiliates" of
-other vendors. This gives the ODM permission to upload firmware that
-is "owned" by the OEM on the LVFS, and that appears in the OEM embargo
-metadata. The OEM QA team is also able to edit the update description,
-move the firmware to testing and stable (or delete it entirely) as
-required. The ODM vendor account also doesn't have to appear in the
-search results or the vendor table, making it hidden to all users
-except OEMs.
+"The LVFS allows us to ship firmware updates to Linux users easily,
+which has boosted sales to this market segment -- Richard Hughes,
+Hughski Limited"
 
-This also means if an ODM builds firmware for two different OEMs, they
-also have to specify which vendor should "own" the firmware at upload
-time. This is achieved with a simple selection widget on the upload
-page, but will only be shown if affiliations have been set up. The ODM
-is able to manage their user accounts directly, either using local
-accounts with passwords, or ODM-specific OAuth which is the preferred
-choice as it means there is only one place to manage credentials.
+If you'd like your company to be part of the initial press release for
+the Linux foundation, could you please contact the marketing person
+assigned to the LVFS at the Linux Foundation: Greg Bell
+<gbell@linuxfoundation.org> and I'm sure he'll be able to answer any
+questions you have on the marketing side of things.
 
-If anyone needs more information, would like me to set up additional
-ODM accounts for them, or has any concerns, please email me off list.
-Thanks!
+Many thanks,
 
 Richard
