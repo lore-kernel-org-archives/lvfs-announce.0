@@ -1,19 +1,19 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:from:date:message-id:subject:to;
-	bh=kuCA/ztYeXX+cYJw6Id/S9WvXyJK7FDdnzaPEYKOk5s=;
-	b=sfnpNbrVIZIaBCC50dCCdh4JHt05gA4V66ZV4xFKtwvgw4XGlXlSmeian0LBS5JNnj
-	f7Eu/PSTRMv2yIlLOFcw5stY2VePVGk4Ff51zkgnB5id5zCZoGQIJYDHKu4yK/Trrikt
-	Aw9qS0iGk3nQJCTlaUrZ+kvsyeuFrv5+OD1JGot5gRHXasc0PA83+DDXgvsKj6JKEMnn
-	NoR34elj0So3VGbGj3RJjCstl9zOgVAyMdXqqDpI+ZP3FPZhxpPAMHjcskXl5hpfBCr5
-	YjuwVMWFNRQEXFWhjE74j26kmdggE7xTgJ5cmYStLcdf8EksB52G7A75h4a19JoYWPNZ
-	pXhw==
+	bh=RzkhHIgSqw8AVTIfQq6xAeS3jjRHVLwLPXAPkljm9+c=;
+	b=IHtVJyU9fDuRh+ecrJT5TV5ZYOdPV/n6Jr0ZnPKjk9Y6UftaJFjXTrBr57Gl1/fULC
+	uQXzVyBVDfQLSldU/slPRanTMvNJz2re0e+2Sp+psAwVhwYzatiK8CxHude3/xAaFSf1
+	e6bHjT2q561AXIw7rH6T4dkAdO+xy1lGyhZ1YpFXuK2i0nhEoxo5wiJE+BfYDujtnKrF
+	f97btXssGVJJni2dRLO8pqqv3wLs/k06jCas2LcAnIilob3yzTqTJf1RQpjnmYG4cyq8
+	qZ18N3nQtcvzNk4vEBiyk47ijthWt9a2rXNOWDCDK0RrSvG2rbtEYsciINhFB8Kw0hEi
+	Zn9g==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Thu, 1 Nov 2018 13:39:15 +0000
-Message-ID: <CAD2FfiHm5cZSwgzU9e70FV4n3xZCRMrc5=RoD72QSHOh5K=RNA@mail.gmail.com>
+Date: Mon, 12 Nov 2018 16:51:10 +0000
+Message-ID: <CAD2FfiFMvhoipcTwUKFJFQnrf2DsMOy4-GoeO=o-40LTzk9Xxw@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] Public quotes about the LVFS
+Subject: [Lvfs-announce] Adding an optional install duration to LVFS firmware
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
 	features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>,
@@ -23,40 +23,47 @@ List-Post: <mailto:lvfs-announce@lists.linuxfoundation.org>
 List-Help: <mailto:lvfs-announce-request@lists.linuxfoundation.org?subject=help>
 List-Subscribe: <https://lists.linuxfoundation.org/mailman/listinfo/lvfs-announce>,
 	<mailto:lvfs-announce-request@lists.linuxfoundation.org?subject=subscribe>
-To: lvfs-announce@lists.linuxfoundation.org, gbell@linuxfoundation.org
+To: lvfs-announce@lists.linuxfoundation.org
 
-Hi all,
+Hi,
 
-As most of you know the LVFS is in the process of moving to the Linux
-Foundation. This means it will be managed by a professional team of
-sys-admins, and also means we can use all the existing legal,
-marketing and communications teams they have there. It really means I
-can concentrate on making the LVFS better, and also talking to more
-vendors about publishing firmware, rather than spending my time
-keeping servers patched and certificates updated. It also means if I'm
-asleep or on holiday and the server breaks, someone else can fix
-things.
+We've just added an *optional* feature to fwupd and the LVFS that some
+OEMs might find useful: The firmware update process can now tell the
+user how long in seconds the update is going to take.
 
-As part of the move to the Linux Foundation you might see the LVFS
-subtly changing, for instance the font or color scheme might be
-tweaked, and some logos might start appearing. The core functionality
-of the LVFS will remain the same, and any less-than-cosmetic changes
-will be announced here with lots of time.
+This means that users can know that a dock update might take 5
+minutes, and so they start the update process before they go to lunch.
+A UEFI update will require multiple reboots and will take 45 minutes
+to apply, and so the user will only apply the update at the end of the
+day rather than losing access to the their computer for nearly an
+hour.
 
-The other reason I'm sending this email is to ask for anything that
-can be quoted as part of the Linux Foundation announcement, for
-instance:
+If you want to use this feature there are currently three ways to
+assign the duration to the update:
 
-"The LVFS allows us to ship firmware updates to Linux users easily,
-which has boosted sales to this market segment -- Richard Hughes,
-Hughski Limited"
+ * Changing the value on the LVFS admin console -- the component
+update panel now has an extra input field to enter the duration in
+seconds
 
-If you'd like your company to be part of the initial press release for
-the Linux foundation, could you please contact the marketing person
-assigned to the LVFS at the Linux Foundation: Greg Bell
-<gbell@linuxfoundation.org> and I'm sure he'll be able to answer any
-questions you have on the marketing side of things.
+ * Adding a new attribute to the <release> element, for instance:
 
-Many thanks,
+    <release urgency="high" version="3.0.2" date="2017-02-09"
+install_duration="120">
 
-Richard
+ * Adding a 'quirk' to fwupd, for instance:
+
+[DeviceInstanceId=USB\VID_1234&PID_5678]
+InstallDuration = 40
+
+For updates requiring a reboot the install duration should include the
+time to POST the system both before and after the update has run, but
+it can be approximate. Only users running very new versions of fwupd
+and gnome-software will be shown the install duration, and older
+versions will be unchanged as the new property will just be ignored.
+It's therefore safe to include in all versions of firmware without
+adding a the dependency on a specific fwupd version.
+
+Please continue to send me an email if you have any concerns or
+questions about any aspect of the LVFS. Thanks.
+
+Richard.
