@@ -1,19 +1,19 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:from:date:message-id:subject:to;
-	bh=RzkhHIgSqw8AVTIfQq6xAeS3jjRHVLwLPXAPkljm9+c=;
-	b=IHtVJyU9fDuRh+ecrJT5TV5ZYOdPV/n6Jr0ZnPKjk9Y6UftaJFjXTrBr57Gl1/fULC
-	uQXzVyBVDfQLSldU/slPRanTMvNJz2re0e+2Sp+psAwVhwYzatiK8CxHude3/xAaFSf1
-	e6bHjT2q561AXIw7rH6T4dkAdO+xy1lGyhZ1YpFXuK2i0nhEoxo5wiJE+BfYDujtnKrF
-	f97btXssGVJJni2dRLO8pqqv3wLs/k06jCas2LcAnIilob3yzTqTJf1RQpjnmYG4cyq8
-	qZ18N3nQtcvzNk4vEBiyk47ijthWt9a2rXNOWDCDK0RrSvG2rbtEYsciINhFB8Kw0hEi
-	Zn9g==
+	bh=MzNf1es0FcgN/Ojb6r0qZ7Zcdcwo8abMPerqk10Pd3g=;
+	b=lL9hTwAF6ICtoUeRI7DmdIAXHDyBTkD0kzWStjfbn672vNzh5/4QnPJ7X3mhbI+t5h
+	YXkecTfPTBM2y9J7xMGMsNmV5SJojByYMSmKgpjb0XLOyxeIylCAaWGAy2ZQKKp4AK0v
+	DAMn1t/0jFi6J9AOf0VxSnI4oyHQ4HYYEBzRt8dTqX/NLla4IwDnKJQ63cYRm5a6z/uc
+	DZ8TL4Jf7Ft/FMZwpJ8VsbwbgKkgxlQNy562tTGtUIMSqhdgGgmvruAe+N+ygc8O8Wji
+	RxErRxniYvLkmmBntYBpXL86t8p3gdVrgwd4v78UJXIKqZB6NOS1E9Gbmqer/rilNSaC
+	3+5Q==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Mon, 12 Nov 2018 16:51:10 +0000
-Message-ID: <CAD2FfiFMvhoipcTwUKFJFQnrf2DsMOy4-GoeO=o-40LTzk9Xxw@mail.gmail.com>
+Date: Tue, 18 Dec 2018 12:59:51 +0000
+Message-ID: <CAD2FfiGib5Y8c_q2sDetbUi4FF8yqjG7X_LgNwi=oJjnQV=uWg@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] Adding an optional install duration to LVFS firmware
+Subject: [Lvfs-announce] Setting the firmware protocol in the metainfo file
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
 	features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>,
@@ -25,45 +25,25 @@ List-Subscribe: <https://lists.linuxfoundation.org/mailman/listinfo/lvfs-announc
 	<mailto:lvfs-announce-request@lists.linuxfoundation.org?subject=subscribe>
 To: lvfs-announce@lists.linuxfoundation.org
 
-Hi,
+I've just updated the LVFS with some new functionality that allows it
+to store the update protocol for a specific firmware. This will be
+used in the future for both security UI and also for some upload-time
+checks so it's important to include as metadata for new uploads. The
+update format can either be set in the metainfo.xml file, or can be
+set on the LVFS web console. I appreciate that it's nearly Christmas,
+and so any firmware that is uploaded without the update protocol isn't
+yet prevented from moving to stable. In early 2019, it will be a hard
+requirement and listed as a "problem" in the firmware details view.
 
-We've just added an *optional* feature to fwupd and the LVFS that some
-OEMs might find useful: The firmware update process can now tell the
-user how long in seconds the update is going to take.
+To include this, just add the following line to new metainfo files:
 
-This means that users can know that a dock update might take 5
-minutes, and so they start the update process before they go to lunch.
-A UEFI update will require multiple reboots and will take 45 minutes
-to apply, and so the user will only apply the update at the end of the
-day rather than losing access to the their computer for nearly an
-hour.
+<custom>
+  <value key="LVFS::UpdateProtocol">org.uefi.capsule</value>
+</custom>
 
-If you want to use this feature there are currently three ways to
-assign the duration to the update:
+The list of available protocols can be found here:
+https://fwupd.org/lvfs/docs/metainfo/protocol
 
- * Changing the value on the LVFS admin console -- the component
-update panel now has an extra input field to enter the duration in
-seconds
+If anyone has any problems or questions please let me know.
 
- * Adding a new attribute to the <release> element, for instance:
-
-    <release urgency="high" version="3.0.2" date="2017-02-09"
-install_duration="120">
-
- * Adding a 'quirk' to fwupd, for instance:
-
-[DeviceInstanceId=USB\VID_1234&PID_5678]
-InstallDuration = 40
-
-For updates requiring a reboot the install duration should include the
-time to POST the system both before and after the update has run, but
-it can be approximate. Only users running very new versions of fwupd
-and gnome-software will be shown the install duration, and older
-versions will be unchanged as the new property will just be ignored.
-It's therefore safe to include in all versions of firmware without
-adding a the dependency on a specific fwupd version.
-
-Please continue to send me an email if you have any concerns or
-questions about any aspect of the LVFS. Thanks.
-
-Richard.
+Richard
