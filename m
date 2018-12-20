@@ -1,19 +1,19 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:from:date:message-id:subject:to;
-	bh=MzNf1es0FcgN/Ojb6r0qZ7Zcdcwo8abMPerqk10Pd3g=;
-	b=lL9hTwAF6ICtoUeRI7DmdIAXHDyBTkD0kzWStjfbn672vNzh5/4QnPJ7X3mhbI+t5h
-	YXkecTfPTBM2y9J7xMGMsNmV5SJojByYMSmKgpjb0XLOyxeIylCAaWGAy2ZQKKp4AK0v
-	DAMn1t/0jFi6J9AOf0VxSnI4oyHQ4HYYEBzRt8dTqX/NLla4IwDnKJQ63cYRm5a6z/uc
-	DZ8TL4Jf7Ft/FMZwpJ8VsbwbgKkgxlQNy562tTGtUIMSqhdgGgmvruAe+N+ygc8O8Wji
-	RxErRxniYvLkmmBntYBpXL86t8p3gdVrgwd4v78UJXIKqZB6NOS1E9Gbmqer/rilNSaC
-	3+5Q==
+	bh=JoVcwjEJVp911lu6Pd/TGBPG5iI4861L0I2puLTA7n0=;
+	b=usjXfXe5d2lfrRnljWZzQ8sY5RNZAukQnlWORDGrll2ziYmq6ZPuHf8l368E4Apl10
+	Vl9nbXCyatRcZ5SiBrUlF64hPGypAbKxPFMEJC+ItmtJ+E6CTUUPa//wKlvJ+/kjt4Gr
+	/eXJIDBamu/DE7KctXe6JuUlzzsAWG6GotqdZR8iY189wWUoeOz6sVB4/83/xGhblYhh
+	6bunL7GRsVXRxHXUOhrOihMBY7up4CyLELkhToskmoHy4jvVZhABzx7w7bfBwktDpzFK
+	PSpzIWQjPgACuvO41d+yRkAO8pyKKjnAptCJR/SJl1r8NDL5+G3cRtoDPqVSVk/Y1nGz
+	LVcw==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Tue, 18 Dec 2018 12:59:51 +0000
-Message-ID: <CAD2FfiGib5Y8c_q2sDetbUi4FF8yqjG7X_LgNwi=oJjnQV=uWg@mail.gmail.com>
+Date: Thu, 20 Dec 2018 18:11:57 +0000
+Message-ID: <CAD2FfiHB2-O-TdL6vM922Ed3wd=DZfNp71GJG_BvUrrctnaNgg@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] Setting the firmware protocol in the metainfo file
+Subject: [Lvfs-announce] Happy Christmas
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
 	features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>,
@@ -25,25 +25,7 @@ List-Subscribe: <https://lists.linuxfoundation.org/mailman/listinfo/lvfs-announc
 	<mailto:lvfs-announce-request@lists.linuxfoundation.org?subject=subscribe>
 To: lvfs-announce@lists.linuxfoundation.org
 
-I've just updated the LVFS with some new functionality that allows it
-to store the update protocol for a specific firmware. This will be
-used in the future for both security UI and also for some upload-time
-checks so it's important to include as metadata for new uploads. The
-update format can either be set in the metainfo.xml file, or can be
-set on the LVFS web console. I appreciate that it's nearly Christmas,
-and so any firmware that is uploaded without the update protocol isn't
-yet prevented from moving to stable. In early 2019, it will be a hard
-requirement and listed as a "problem" in the firmware details view.
+I'm on holiday until the 3rd January. If there's anything urgent send
+me email as usual, although replies may be somewhat delayed. Thanks,
 
-To include this, just add the following line to new metainfo files:
-
-<custom>
-  <value key="LVFS::UpdateProtocol">org.uefi.capsule</value>
-</custom>
-
-The list of available protocols can be found here:
-https://fwupd.org/lvfs/docs/metainfo/protocol
-
-If anyone has any problems or questions please let me know.
-
-Richard
+Richard.
