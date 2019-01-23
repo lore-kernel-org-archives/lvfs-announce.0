@@ -1,19 +1,19 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:from:date:message-id:subject:to;
-	bh=87NIXtDaT1NrKpcILhps1tQSdtYKwgUw0I6KhpPkDAI=;
-	b=ll9v7kI09qXWkQqONF0aVlAqy3nDmGvvtQraCSzbpy19m64M+8V17LOV/2UtAh5JKu
-	i/cdXmvjvi6D3b3102jfElnghUvWvD6lXzv4HzYxJzBzo9eViL1mBKBpHq5F/AukZV0U
-	IuWZmEGCjWRg1mbxpYtK21kTlerT3n4d4vPff2xF5Stl5l4+9JyffIEcfaXwkCv/kCbR
-	GWRLm9Oqwe1jo82zWQ20uNu4wyIu1qppnDeJQBmGQkRKSReVPNih/b/vE9hhdTRfrD51
-	VL5AHjBG8htppO+JyCeKRtwdN3M5RJiyFdfDCIm1gNmEwx6dQGLmOgn0aQYIrG6WzAKB
-	RysA==
+	bh=NLqRfItiQKbb5Lu15nUk0qCMeUXhHgQIhz41c9jLHko=;
+	b=pvBp7Fphd0T9S7NNcyqUIILkLa+MTeTZyaYANegCcXjl3XoH4xvN6j/m5Z8qbNdJ6m
+	dXVmQeg5jQtZTWCU2+ldbD3W0a73y2bjJ8IodPfZGFEVzRVtCQaFn/HEUQe51F0fHdOf
+	yIWQNeazsLJ2Ite2B33mfR3BjFy9tYVLgMjDLK12E2mo9WwuMZI1Gz0jMSNa6bu2YEub
+	jQUuu0Tc4tiBJ4oxZ5wDQDjbp0VUacQhIFHOvCe8OpStaDfEpoxE7NNfNFJZeLrogi41
+	vtQJE+F4XuxtSl4HyJZPkKuhuCJa6l6QCkTMN7Nz16xf3CYaobYoRmv33B8LOG0vqyXH
+	h8Ew==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Thu, 10 Jan 2019 16:28:08 +0000
-Message-ID: <CAD2FfiFJgwju1_Qf-mQ6=tfjMAHySbvOyr9C_qzT7ksktwpWPg@mail.gmail.com>
+Date: Wed, 23 Jan 2019 15:36:36 +0000
+Message-ID: <CAD2FfiG-rTUTWQ_uxNX2Rr1YTb=KC=d0h9Xp4a2yXyvqofmc6w@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] Adding tests to the LVFS
+Subject: [Lvfs-announce] New security enhancements on the LVFS
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
 	features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>,
@@ -25,30 +25,34 @@ List-Subscribe: <https://lists.linuxfoundation.org/mailman/listinfo/lvfs-announc
 	<mailto:lvfs-announce-request@lists.linuxfoundation.org?subject=subscribe>
 To: lvfs-announce@lists.linuxfoundation.org
 
-Hi all,
+I've just deployed two security enhancements to the LVFS. It's
+important to note that is is *proactive* in response to suggestions
+from OEMs, and there has not been any security issue with the service.
 
-I've just deployed a new version of the LVFS that scans firmware when
-it is uploaded. At the moment it's just checking UEFI firmware to
-ensure the capsule header is present, and valid. If firmware is
-uploaded to the LVFS without a header it is currently fixed up at
-deploy time by fwupd, but this makes it very fragile. Firmware files
-without a capsule header can be staged for unintended devices, and we
-have to guess the flags to use. Eventually I'd like to remove the
-deploy-time heuristics in fwupd, although this can't happen for many
-years for obvious reasons.
+* All passwords will be upgraded to a modern PBKDF2, in our case using
+SHA256. By logging in to the LVFS your password is automatically
+upgraded and no manual action is required. Any user accounts that have
+not been used by this time next year will be sent an email to remind
+them.
 
-I've added a few people to the BCC who might have to read this email,
-as some of their firmware is being marked as having a problem. As the
-short-term workaround, QA users can still "waive" the test failure and
-the problem won't show on the LVFS admin console. Longer term we are
-going to be adding more tests to the LVFS, for instance doing malware
-scans of the uploads.
+* Local users can now optionally secure their accounts using two
+factor authentication, in our case using OTP. Users can opt-in to 2FA
+in the usual "Profile" menu once logged in to the LVFS. In the profile
+section you can test your OTP PIN before enabling it for your account.
+Two factor authentication is considered a very good way of securing
+your user account and it probably a very good idea for administrator,
+manager and QA user access levels. Although 2FA isn't required for all
+account types at the moment, in the future we might tighten the
+security policy a little bit when we know it's all working for
+everybody.
 
-There are some screenshots on
-https://github.com/hughsie/lvfs-website/pull/232 if that helps.
+As a consequence of these changes, the login dialog for the LVFS now
+looks a little different. All the same buttons are there (forgot
+password etc) but now the login process is a 2-step process rather
+than a single process. For vendors using OAuth, nothing much changes,
+and if required 2FA should be enabled by your domain administrator
+rather than enabled on the LVFS.
 
-If anyone needs me to write a small python program to prefix a UEFI
-header to an existing binary, please let me know by creating a github
-issue on https://github.com/hughsie/lvfs-website/issues -- thanks.
+If anyone has any problems, please let me know.
 
 Richard.
