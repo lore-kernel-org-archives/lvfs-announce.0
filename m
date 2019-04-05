@@ -1,19 +1,19 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:from:date:message-id:subject:to;
-	bh=vIFygUjeNHzXssKTms9/F13Gk0+HQG7wrDeLpofo9DE=;
-	b=tOleTNtGHOiM2rpNm0RvsjxLVQXR9rv5+oMIKrNdBZ7sgmO8UqSCsS+y3JpAv+xRgZ
-	EJcWez4gur5budYKL60rY33/Kolpahbu4zh29VvFSDDCwioUe/ZdmlPZgTrhx9gG6YYA
-	kLPQnLTNB/ox3SWpand0hrAzN9THCFrhEoGnNuVs9NiO+Bn7QkDoBiV/bHwE0WG2+UX+
-	sJvfx1cMUSlKlK+rTgrQitwN8Q5DlVRkPB5eOgc8Qn0IlHk7qx6RSzSGca0Kyc1XJU0F
-	tAHV83nlOT/OzrO1V8hQpdXXxg0U/D1KGksfZg/I/Ipe3RZzYoAQ9FPpIqSyqEaLlgtq
-	19LA==
+	bh=T4v0Uc6U1VJce39/itTbvmx0fNrkvXojx6utmYvD9To=;
+	b=TrlCRFN2mfoPYPJVmjCYV79eR7h8C8ZnWicZvY4vDgcK8UZUiCPbHLb7LDdOA9lPaZ
+	9vmIN3LJV42yRbXKoovLM9CKcYWi64/GC1OrLHKyWSONgdOKNguIQG8kjN6nPLUwi0Zs
+	kX0rbDMsg7eWwfpD7Iu7S6lTQeZfQqj9OaaJjrBghcxgAR1c+u7oA635/JtQG0TX7Xiq
+	VtWLV5KfTX+tNtJqd0s3pM8GSD1TNm4N/b2F5NHe3tmcZnAXep5Q1h7dOd8cB2aipquw
+	hda/6FrELD/P3pJE0F+WS68leStobDw3gORLCP4x0T9bJH4cFUyy68B+ijy3bGTsqnVp
+	F+nA==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Thu, 4 Apr 2019 17:01:14 +0100
-Message-ID: <CAD2FfiFwuz+Oxdr+34Ct2Bux7wr4RYHve-Lq1G8ZU88h_HZxVQ@mail.gmail.com>
+Date: Fri, 5 Apr 2019 14:05:25 +0100
+Message-ID: <CAD2FfiEae0JTn5_WXxE1EmecTx71S7M+LzondrjaM-YWjw=AmA@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] New categories for firmware uploads
+Subject: [Lvfs-announce] New shell for the LVFS
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
 	features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>,
@@ -27,50 +27,29 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-I've just merged and deployed some new functionality to the LVFS that
-allows us to fix three classes of issues:
+As the LVFS grows we've gone from dozens of firmware files, to
+thousands and I'm expecting that number to grow to tens of thousands
+of files before the year is finished. As such, the UI was starting to
+starting to feel bloated and busy, and some pages were taking tens of
+seconds to load. To fix this, and to allow us to grow further, I've
+just merged and deployed a new shell for the LVFS. The UX is broadly
+similar, but notable changes are:
 
- * Some vendors submit multiple kinds of updates for the same
-hardware, and they are all presented as "duplicate" entries, for
-instance an ME update, an EC update and BIOS update all have the title
-"ThinkPad P50" on the LVFS and in GNOME Software
+* A landing page that is interactive and visually more engaging
 
-* Translator teams are frustrated that they cannot translate terms
-like "System Update"
+* The addition of a dashboard page which is used for logged in OEM
+users to quickly see what's happening to firmware they are responsible
+for
 
-* Users file bugs when they get 'weird' updates from "Logitech
-Logitech Unifying Receiver" or "AKiTiO Thunderbolt Firmware Update for
-AKiTiO Node Lite"
+* The addition of filtered firmware views, along with an internal
+search functionality
 
-By telling the LVFS the firmware category to use for the component the
-front end can correctly translate the update type in the UI. Also for
-this reason, firmware should not include the words ME, EC, BIOS,
-Firmware, Device or Update in the component name and they will be
-automatically removed if included.
+* Many panels have been split up into easy-to-understand sections
 
-The component category can be set as part of the metainfo.xml file or
-set from the LVFS web console. Most users will want to include the
-extra metadata to make the upload process quicker for QA engineers. To
-do this, add this to the metainfo file:
+* Many improvements when using mobile devices and older browsers
 
-  <categories>
-    <category>some-value-here</category>
-  </categories>
-
-Allowed values for category are currently: X-System, X-Device,
-X-EmbeddedController, X-ManagementEngine, X-Controller. Existing
-firmware has been converted to use the correct categories and correct
-name values, although if there are any mistakes please just correct
-them on the LVFS component view or ask me for help.
-
-Firmware uploaded now without <category> tags is still allowed,
-although it defaults to X-Device which may-or-may-not be what you
-want. In 2020 I'll make it an upload error to include firmware without
-<category> tags, so you all have 9 months to fix up various deployment
-scripts and firmware templates.
-
-If anyone needs any extra category values please email me so we can
-discuss the naming and also add translations for the various front
-ends. Thanks.
+If anyone finds a page where the rendering is broken or buttons don't
+do the expected action then please let me know and I'll fix it up
+straight away.
 
 Richard.
