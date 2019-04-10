@@ -1,19 +1,19 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:from:date:message-id:subject:to;
-	bh=T4v0Uc6U1VJce39/itTbvmx0fNrkvXojx6utmYvD9To=;
-	b=TrlCRFN2mfoPYPJVmjCYV79eR7h8C8ZnWicZvY4vDgcK8UZUiCPbHLb7LDdOA9lPaZ
-	9vmIN3LJV42yRbXKoovLM9CKcYWi64/GC1OrLHKyWSONgdOKNguIQG8kjN6nPLUwi0Zs
-	kX0rbDMsg7eWwfpD7Iu7S6lTQeZfQqj9OaaJjrBghcxgAR1c+u7oA635/JtQG0TX7Xiq
-	VtWLV5KfTX+tNtJqd0s3pM8GSD1TNm4N/b2F5NHe3tmcZnAXep5Q1h7dOd8cB2aipquw
-	hda/6FrELD/P3pJE0F+WS68leStobDw3gORLCP4x0T9bJH4cFUyy68B+ijy3bGTsqnVp
-	F+nA==
+	bh=d+a/JH2U55O3zMZMa9G2TD3PoR5r6Wn5udsnwRbf4+U=;
+	b=pTy5iIWbntLCoEdwMaCU8KHjR0ZnTBuqMsgHqz8M18VE6KmbQB3+tGxVk4AAOsM1RS
+	8eat88fv3DSf0Z+o0EcT92vG2qHqQf3hy/vhyAhUGYpLfEoW8o6Me9ymyJ8+wN052SoA
+	BZV6fjwlwjpPMpOr25z4MNsMUdNtbbpYcVA+iPXePmt5Ggw7NWUJpLGoZTR9y2FV7uDI
+	govYGF0RHcvCiteC4RU/cZJoVajem/Ljxa3pklRdHyHM1eFeMMBwM9R5+HomXz7FKdH9
+	JeoTFrTaLlgwnTolZ1+OUMG3f2WPoJq70Lifi6lz2HAhsDLY28WH9m/kbBZcERE2PLEW
+	Q9PA==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Fri, 5 Apr 2019 14:05:25 +0100
-Message-ID: <CAD2FfiEae0JTn5_WXxE1EmecTx71S7M+LzondrjaM-YWjw=AmA@mail.gmail.com>
+Date: Wed, 10 Apr 2019 21:21:21 +0100
+Message-ID: <CAD2FfiEHK0E9v_1c5-GJpHraURzd=MuW6Y6Ew6iRg0Vzbzfztw@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] New shell for the LVFS
+Subject: [Lvfs-announce] PCR0 requirement for UEFI Updates
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
 	features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>,
@@ -27,29 +27,30 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-As the LVFS grows we've gone from dozens of firmware files, to
-thousands and I'm expecting that number to grow to tens of thousands
-of files before the year is finished. As such, the UI was starting to
-starting to feel bloated and busy, and some pages were taking tens of
-seconds to load. To fix this, and to allow us to grow further, I've
-just merged and deployed a new shell for the LVFS. The UX is broadly
-similar, but notable changes are:
+From September I'd like to make the device checksum a requirement for
+UEFI capsules that are identified as system firmware (rather than ME
+or EC updates, for example). This requirement would work in the same
+way as the update severity, in that the firmware could not be pushed
+to testing or stable without the attestation information provided.
 
-* A landing page that is interactive and visually more engaging
+The attestation checksum can be used to verify that the installed
+firmware matches that supplied by the vendor and means the end user is
+confident the firmware has not been modified by a 3rd party. The PCR0
+value can easily be found using tpm2_pcrlist if the TPM is in v2.0
+mode, or cat /sys/class/tpm/tpm0/pcrs if the TPM is still in v1.2
+mode. It is also reported in the "fwupdmgr get-devices" output for
+versions of fwupd >= 1.2.2
 
-* The addition of a dashboard page which is used for logged in OEM
-users to quickly see what's happening to firmware they are responsible
-for
+The device checksums can be included in the metainfo.xml file or added
+using the LVFS website manually. It can even be set on the LVFS
+automatically if the vendor client certificate is uploaded and a valid
+report is uploaded. See
+https://blogs.gnome.org/hughsie/2019/04/10/using-a-client-certificate-to-set-the-attestation-checksum/
+for more information about the client certificate feature.
 
-* The addition of filtered firmware views, along with an internal
-search functionality
+More details about setting the attestation checksum in the metadata
+can be found here: https://fwupd.org/lvfs/docs/metainfo/protocol
 
-* Many panels have been split up into easy-to-understand sections
-
-* Many improvements when using mobile devices and older browsers
-
-If anyone finds a page where the rendering is broken or buttons don't
-do the expected action then please let me know and I'll fix it up
-straight away.
+If anyone has any comments or concerns, please let me know. Thanks.
 
 Richard.
