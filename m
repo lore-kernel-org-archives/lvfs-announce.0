@@ -1,19 +1,19 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:from:date:message-id:subject:to;
-	bh=d+a/JH2U55O3zMZMa9G2TD3PoR5r6Wn5udsnwRbf4+U=;
-	b=pTy5iIWbntLCoEdwMaCU8KHjR0ZnTBuqMsgHqz8M18VE6KmbQB3+tGxVk4AAOsM1RS
-	8eat88fv3DSf0Z+o0EcT92vG2qHqQf3hy/vhyAhUGYpLfEoW8o6Me9ymyJ8+wN052SoA
-	BZV6fjwlwjpPMpOr25z4MNsMUdNtbbpYcVA+iPXePmt5Ggw7NWUJpLGoZTR9y2FV7uDI
-	govYGF0RHcvCiteC4RU/cZJoVajem/Ljxa3pklRdHyHM1eFeMMBwM9R5+HomXz7FKdH9
-	JeoTFrTaLlgwnTolZ1+OUMG3f2WPoJq70Lifi6lz2HAhsDLY28WH9m/kbBZcERE2PLEW
-	Q9PA==
+	bh=vbNunvWwYs8neFjITXeo0sSZ5wGn+r7QG7I7RsggD98=;
+	b=ptFXbNPAQe4IGFDyIy3Rh/spEwlyda5eowU9VZm6YBE4FyAnS4uYhqVxZRnzMjn17J
+	jWPMzg+qaNWwWisPrD/IOqNyGAXYtaCTf0DOs/1mQ3kKFZBIzQJGM84C1ur37DwawT3u
+	jFE6MPxoEgaYHn6XI+VZ/D+7O4pzZ0m6OPyzrIFel/GjfaTH3dMUDN3tYb+j5IRD5JgU
+	YmiCdJL+L7mO05YjTxByq73NGH1MLxEOeYnocCA0cuSd2t9zeJp5JlNyOUvPo3/4CI/m
+	9woak4SR1Aur9J5VUJae/n9t/vlZtCrp0HghuiT0C69A0ErQc5jWWZy+8Z66jH7E8JWK
+	+7eg==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Wed, 10 Apr 2019 21:21:21 +0100
-Message-ID: <CAD2FfiEHK0E9v_1c5-GJpHraURzd=MuW6Y6Ew6iRg0Vzbzfztw@mail.gmail.com>
+Date: Tue, 16 Apr 2019 15:29:18 +0100
+Message-ID: <CAD2FfiFaYv=wBGNrmObWN-qw_LcqqHGgTf=XONaDwdCxgJ8bVA@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] PCR0 requirement for UEFI Updates
+Subject: [Lvfs-announce] Splitting the <name>
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
 	features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>,
@@ -27,30 +27,30 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-From September I'd like to make the device checksum a requirement for
-UEFI capsules that are identified as system firmware (rather than ME
-or EC updates, for example). This requirement would work in the same
-way as the update severity, in that the firmware could not be pushed
-to testing or stable without the attestation information provided.
+I've been looking at the firmware displayed on the LVFS from all
+vendors, and there seems to be some confusion about how to "encode"
+multiple supported systems for the same component, e.g. where there
+are two SKUs that have the same ESRT GUID because they share the same
+system board. Until we come up with a better solution, please use the
+following scheme:
 
-The attestation checksum can be used to verify that the installed
-firmware matches that supplied by the vendor and means the end user is
-confident the firmware has not been modified by a 3rd party. The PCR0
-value can easily be found using tpm2_pcrlist if the TPM is in v2.0
-mode, or cat /sys/class/tpm/tpm0/pcrs if the TPM is still in v1.2
-mode. It is also reported in the "fwupdmgr get-devices" output for
-versions of fwupd >= 1.2.2
+<name>Range Model1/Range Model2</name>
 
-The device checksums can be included in the metainfo.xml file or added
-using the LVFS website manually. It can even be set on the LVFS
-automatically if the vendor client certificate is uploaded and a valid
-report is uploaded. See
-https://blogs.gnome.org/hughsie/2019/04/10/using-a-client-certificate-to-set-the-attestation-checksum/
-for more information about the client certificate feature.
+So for instance, you SHOULD do this:
 
-More details about setting the attestation checksum in the metadata
-can be found here: https://fwupd.org/lvfs/docs/metainfo/protocol
+<name>ThinkPad T580/ThinkPad P52s</name>
 
-If anyone has any comments or concerns, please let me know. Thanks.
+and NOT do any of these:
+
+<name>ThinkPad T580/P52s</name>
+<name>FC30,NES30</name>
+<name>ColorHug2 &amp; ColorHug2.1</name>
+
+Using the forward slash in a consistent way means we can migrate
+existing firmware to a new database schema without breaking anything.
+Don't worry about existing firmware on the LVFS, nothing will break
+and there are no additional warnings or problems generated. This is
+more of a best-practice consistency thing rather than a new
+requirement.
 
 Richard.
