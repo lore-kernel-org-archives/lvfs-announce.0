@@ -1,19 +1,19 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:from:date:message-id:subject:to;
-	bh=qL7QQ+AsMLznSHv9fAIo8GnfTkl4aOcECQtZafGRz4c=;
-	b=NgyeW61lviE4O6xD27b4wIAC2BzzeQy8jTv+06RBPOFVr8fcYvDgUN1NBhyOlx5EOI
-	E5hxjADVqqwoEO9Or9BnzeP1N547MUiPOB/VR14XMao/F/jirinYXYf2+fTqyVpuuQA8
-	bmUN0llwDQ2V2lE9F3VRv2pg4lnMHys8e1K2nJ7ltFwQAUMTFsymOyzCJLffjlCd8ywO
-	wISFsmAXK06t9Lj7a2cDOknZb2plJmzgabOoCvLhK81ie+03yUnCtk5EXdKAKs0RonMh
-	WozvYfEWZ+YwNfcQ66zXjyVlypL7Pvi+lCDC5dHJ7FY6MjK0JNfUI1fBuCkIWmloFX3M
-	U6yQ==
+	bh=48rAc9NwlumhpVul6lo8MmT3JU0pcFz600T1ZWNuhgY=;
+	b=DiB//AJHTTqMpbsTyr/UO1vViBEhnqqKS3rp7YC6LHWbVVTjaBfGY55qGflctsMokf
+	T9idevmU72qAiSziGm6SbPqJNpaX1bKJ4kNu+tgLu7F+scCbeqSQll5LedMe4N5ljUiF
+	EPx/D+OeXbFzKBZwnsdC4zd2XmhvWIhXzrB2BSSkVPipYlsEjWIDN28zn0Vclk+kUXPp
+	msEOE3c/UayshLxsnniJsI9lJvhpdPci8azswJhV+O7gXz4ATDIcvi2pOZCg//WdaRop
+	EV7vnlLT5vCgwB2aBUZQDPfGY28eTEQwzZS3Avm7GoVleNdDu6CPNjz9nIo7v4lyVk67
+	Yb5A==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Thu, 16 May 2019 11:04:37 +0100
-Message-ID: <CAD2FfiHaAYW6xRaagrcWudKqBQhg7SJehNLuNifhJi5RAuKQog@mail.gmail.com>
+Date: Fri, 17 May 2019 16:43:47 +0100
+Message-ID: <CAD2FfiEZWKmdciNk71s1hVRM-xG9QJNXUCXbDHDyJicqsKVhew@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] LVFS Version 1.1.0 Released
+Subject: [Lvfs-announce] Unexpected downtime today
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
 	features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>,
@@ -25,17 +25,15 @@ List-Subscribe: <https://lists.linuxfoundation.org/mailman/listinfo/lvfs-announc
 	<mailto:lvfs-announce-request@lists.linuxfoundation.org?subject=subscribe>
 To: lvfs-announce@lists.linuxfoundation.org
 
-This release adds the following features:
+Hi all,
 
-* Run CHIPSEC on all UEFI firmware files
-* Show details of UEFI firmware volumes for capsule updates
-* Show checksum differences between public revisions of firmware
-* Provide some extra information about detected firmware shards
-
-This release fixes the following bugs:
-
-* Only decompress the firmware once when running tests
-* Make the component detail page a bit less monolithic
-* Never leave tests in the running state if a plugin crashes
+Today the fwupd.org server was down for over two hours. This was due
+to the Scaleway AMS datacenter loosing connectivity with the resr of
+the world, and affected thousands of other people. If you tried to use
+the LVFS in the last few hours, you'll be pleased to know it's all
+back to normal now. There is no root cause analysis provided by
+Scaleway yet, but longer term we're moving to a more robust hosting
+arrangement, with failovers for this kind of issue. Sorry for any
+inconvenience.
 
 Richard.
