@@ -1,19 +1,19 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:from:date:message-id:subject:to;
-	bh=48rAc9NwlumhpVul6lo8MmT3JU0pcFz600T1ZWNuhgY=;
-	b=DiB//AJHTTqMpbsTyr/UO1vViBEhnqqKS3rp7YC6LHWbVVTjaBfGY55qGflctsMokf
-	T9idevmU72qAiSziGm6SbPqJNpaX1bKJ4kNu+tgLu7F+scCbeqSQll5LedMe4N5ljUiF
-	EPx/D+OeXbFzKBZwnsdC4zd2XmhvWIhXzrB2BSSkVPipYlsEjWIDN28zn0Vclk+kUXPp
-	msEOE3c/UayshLxsnniJsI9lJvhpdPci8azswJhV+O7gXz4ATDIcvi2pOZCg//WdaRop
-	EV7vnlLT5vCgwB2aBUZQDPfGY28eTEQwzZS3Avm7GoVleNdDu6CPNjz9nIo7v4lyVk67
-	Yb5A==
+	bh=zEW3PWFMOl4DpYuiLyVZZRtoxbHoUxxurmPZNqN27zY=;
+	b=Kxn2FB24PKfwZowNAHq6muAPKebncSdoOd+1Z/7ZYNy2xrgExDJUyFseWeCuWWhI1H
+	+hLEhzaluZYh563KUPOG60qQNuDmo0LCl3AUvFF1xPV3JDgKWRnFiD8vcdoJn8n7a7im
+	Lp9A9DcJoBgqve+3j7ia85Ov9gEv5RF60eWNr2dc7xo3qzi299Sq/muKgB4+z+mJDNSP
+	OZPR9gIG6Bz879P2lNMNU90eKNm0seGx3bLyaQ/M5ODN5vptrem79fwFsFxeGzK/GlZ7
+	eV1iEFCZx0lhwylMH8UN7mPAJ6vG2F+le94IG12XDLJl0NWBJ69hMryXBtuDgOjyP69j
+	rsdw==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Fri, 17 May 2019 16:43:47 +0100
-Message-ID: <CAD2FfiEZWKmdciNk71s1hVRM-xG9QJNXUCXbDHDyJicqsKVhew@mail.gmail.com>
+Date: Mon, 20 May 2019 09:46:19 +0100
+Message-ID: <CAD2FfiHV1oWoL+r-3iO6EVtxBVt0i_TYsao9dbnkxSBRAy7oxA@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] Unexpected downtime today
+Subject: [Lvfs-announce] Consumer and Corporate Management Engine Updates
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
 	features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>,
@@ -27,13 +27,33 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-Today the fwupd.org server was down for over two hours. This was due
-to the Scaleway AMS datacenter loosing connectivity with the resr of
-the world, and affected thousands of other people. If you tried to use
-the LVFS in the last few hours, you'll be pleased to know it's all
-back to normal now. There is no root cause analysis provided by
-Scaleway yet, but longer term we're moving to a more robust hosting
-arrangement, with failovers for this kind of issue. Sorry for any
-inconvenience.
+I've added two new optional category groups. If your vendor has a
+distinction between consumer (no vPRO) and corporate (with vPRO) ME
+updates this email might be interesting, otherwise you can delete it
+without reading any further. If this applies, for future uploads, you
+can use this in the corporate metainfo.xml file:
+
+  <categories>
+    <category>X-CorporateManagementEngine</category>
+    <category>X-ManagementEngine</category>
+  </categories>
+
+...and in the consumer one:
+
+  <categories>
+    <category>X-ConsumerManagementEngine</category>
+    <category>X-ManagementEngine</category>
+  </categories>
+
+...and where there is no distinction, continue to use:
+
+  <categories>
+    <category>X-ManagementEngine</category>
+  </categories>
+
+It's important to include the "generic" X-ManagementEngine in the two
+new types to maintain backwards compatibility for translations. It's
+also important to list the "preferred" type first. If anyone wants me
+to mass-update existing firmware components on the LVFS let me know.
 
 Richard.
