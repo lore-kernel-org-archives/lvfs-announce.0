@@ -1,19 +1,19 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:from:date:message-id:subject:to;
-	bh=zEW3PWFMOl4DpYuiLyVZZRtoxbHoUxxurmPZNqN27zY=;
-	b=Kxn2FB24PKfwZowNAHq6muAPKebncSdoOd+1Z/7ZYNy2xrgExDJUyFseWeCuWWhI1H
-	+hLEhzaluZYh563KUPOG60qQNuDmo0LCl3AUvFF1xPV3JDgKWRnFiD8vcdoJn8n7a7im
-	Lp9A9DcJoBgqve+3j7ia85Ov9gEv5RF60eWNr2dc7xo3qzi299Sq/muKgB4+z+mJDNSP
-	OZPR9gIG6Bz879P2lNMNU90eKNm0seGx3bLyaQ/M5ODN5vptrem79fwFsFxeGzK/GlZ7
-	eV1iEFCZx0lhwylMH8UN7mPAJ6vG2F+le94IG12XDLJl0NWBJ69hMryXBtuDgOjyP69j
-	rsdw==
+	bh=N9oyQ8dnPV+QDTwV+hA7kfsar96cNNZ6DhKlCbqqu0w=;
+	b=JgyKrbzifSpdhcJpPALULvCITwHoo89xX45EuOCew9HIweapeUXS6IheMuO/yU/N2o
+	M5uk7UydUeL3bcJ7QJagkmEPLgZ1L4zg0a5r7wmnLYcKadJrhDbVSwltSNBb5AlWH60O
+	FS8ZPvppaQvW0eij4OEUmPVgHGW/kZITuI+igLxWRTjTn/DT0dOOTEgb9IEVyF/uPeu/
+	DE7+Lv1W+Xqb3P208jL3gZNddvc2dMcgNga3jpZttu1EgxHYPolBA6b0FGfrf6gExhsd
+	arTn7TShtgL6vTp+4HaAvgf9zudcqp4pMHK5B8ePpb3MRGL/Sz8roTpzGj+ITr+DcAx4
+	WCFg==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Mon, 20 May 2019 09:46:19 +0100
-Message-ID: <CAD2FfiHV1oWoL+r-3iO6EVtxBVt0i_TYsao9dbnkxSBRAy7oxA@mail.gmail.com>
+Date: Mon, 3 Jun 2019 12:34:21 +0100
+Message-ID: <CAD2FfiE47RawaQQ+eDcvzZioJ-ggfH8x_MjhTHNjXpKRPgEn-Q@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] Consumer and Corporate Management Engine Updates
+Subject: [Lvfs-announce] LVFS Version 1.1.2 Released
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
 	features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>,
@@ -25,35 +25,25 @@ List-Subscribe: <https://lists.linuxfoundation.org/mailman/listinfo/lvfs-announc
 	<mailto:lvfs-announce-request@lists.linuxfoundation.org?subject=subscribe>
 To: lvfs-announce@lists.linuxfoundation.org
 
-Hi all,
+This release adds the following features:
 
-I've added two new optional category groups. If your vendor has a
-distinction between consumer (no vPRO) and corporate (with vPRO) ME
-updates this email might be interesting, otherwise you can delete it
-without reading any further. If this applies, for future uploads, you
-can use this in the corporate metainfo.xml file:
+* Add a new plugin to check portable executable files
+* Save the shards in an on-disk cache which allows re-running tests at
+a later date
+* Add a failure for any firmware that is signed with a 3-year expired
+certificate
+* Add shard certificates to the database and show them in the component view
 
-  <categories>
-    <category>X-CorporateManagementEngine</category>
-    <category>X-ManagementEngine</category>
-  </categories>
+This release fixes the following bugs:
 
-...and in the consumer one:
+* Make it easier to enter multiline text as plugin settings
 
-  <categories>
-    <category>X-ConsumerManagementEngine</category>
-    <category>X-ManagementEngine</category>
-  </categories>
-
-...and where there is no distinction, continue to use:
-
-  <categories>
-    <category>X-ManagementEngine</category>
-  </categories>
-
-It's important to include the "generic" X-ManagementEngine in the two
-new types to maintain backwards compatibility for translations. It's
-also important to list the "preferred" type first. If anyone wants me
-to mass-update existing firmware components on the LVFS let me know.
+Specifically, firmware is now being checked for expired Authenticode
+certificates which expired more than 3 years before the upload date of
+the firmware. The LVFS is also looking for test signing certificates
+that really should not exist in production firmware. All existing
+firmware on the LVFS is being tested, and the test backlog should be
+complete by this afternoon. All test failures are currently waivable.
+If you have any questions or concerns, let me know.
 
 Richard.
