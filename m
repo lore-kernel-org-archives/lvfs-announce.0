@@ -1,19 +1,19 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:from:date:message-id:subject:to;
-	bh=N9oyQ8dnPV+QDTwV+hA7kfsar96cNNZ6DhKlCbqqu0w=;
-	b=JgyKrbzifSpdhcJpPALULvCITwHoo89xX45EuOCew9HIweapeUXS6IheMuO/yU/N2o
-	M5uk7UydUeL3bcJ7QJagkmEPLgZ1L4zg0a5r7wmnLYcKadJrhDbVSwltSNBb5AlWH60O
-	FS8ZPvppaQvW0eij4OEUmPVgHGW/kZITuI+igLxWRTjTn/DT0dOOTEgb9IEVyF/uPeu/
-	DE7+Lv1W+Xqb3P208jL3gZNddvc2dMcgNga3jpZttu1EgxHYPolBA6b0FGfrf6gExhsd
-	arTn7TShtgL6vTp+4HaAvgf9zudcqp4pMHK5B8ePpb3MRGL/Sz8roTpzGj+ITr+DcAx4
-	WCFg==
+	bh=5kWxiF5oTb1KI8XyoM6wauhwdVLSKVjQ06jlvPQ43Sw=;
+	b=daa41wpJ6d1ZEy/mfD0OJtoP/4AjUWKT4oN9wNfLGyBcM7jmon7xxNPneqiMeEigQt
+	3OaoNTBAf9romsVDTKp9belIDoIJaP/bbKV+K7umpqSqqpHSNrbmuDN440IPxlD5Munl
+	csBwmbVvkdpSlayw6FmwLF1zIcQqLHH+aI3kzOafVYjL6e5vYLf7LtF3PSdOMp/cbJ6d
+	kvrQGp0++ce9YkjgJSjOw/PBLuOMRxLiur5OAu3YoE6K7TeJtvj6w5XMhYRYJ3T9k2gp
+	u/aX/wiwrdrkAN86r111MrmktR0y+KOSflcLQV9DnaiEqR5yV9DAWgJLixOv6l8wiyaf
+	g92g==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Mon, 3 Jun 2019 12:34:21 +0100
-Message-ID: <CAD2FfiE47RawaQQ+eDcvzZioJ-ggfH8x_MjhTHNjXpKRPgEn-Q@mail.gmail.com>
+Date: Thu, 20 Jun 2019 09:18:37 +0100
+Message-ID: <CAD2FfiE+2Kj+ZKtJt-ZF0S7UAWd7LAYK23p7UUQUB-O6Vr9zDA@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] LVFS Version 1.1.2 Released
+Subject: [Lvfs-announce] New LVFS version being deployed today
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
 	features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>,
@@ -25,25 +25,26 @@ List-Subscribe: <https://lists.linuxfoundation.org/mailman/listinfo/lvfs-announc
 	<mailto:lvfs-announce-request@lists.linuxfoundation.org?subject=subscribe>
 To: lvfs-announce@lists.linuxfoundation.org
 
-This release adds the following features:
+Hi all,
 
-* Add a new plugin to check portable executable files
-* Save the shards in an on-disk cache which allows re-running tests at
-a later date
-* Add a failure for any firmware that is signed with a 3-year expired
-certificate
-* Add shard certificates to the database and show them in the component view
+I'm deploying a new LVFS version today so there might be a few minutes
+downtime getting everything set up. The new version primarily consists
+of changes making the LVFS easier to deploy and making it more
+maintainable going forward.
+If any uploads fail or anyone notices any weirdness please let me know
+offlist and I'll fix it up right away. All the CI tests pass so I'm
+fairly confident it should be utterly transparent.
 
-This release fixes the following bugs:
+As a reminder to everyone, in the next few months we'll be:
 
-* Make it easier to enter multiline text as plugin settings
+* Requiring a <category> value for all firmware:
+https://www.fwupd.org/lvfs/docs/metainfo/category
+* Requiring an LVFS::UpdateProtocol value for all firmware:
+https://www.fwupd.org/lvfs/docs/metainfo/protocol
+* Banning including words like "Device Update" and "System Update" in
+the <name> -- these are already added by the LVFS automatically using
+the category
 
-Specifically, firmware is now being checked for expired Authenticode
-certificates which expired more than 3 years before the upload date of
-the firmware. The LVFS is also looking for test signing certificates
-that really should not exist in production firmware. All existing
-firmware on the LVFS is being tested, and the test backlog should be
-complete by this afternoon. All test failures are currently waivable.
-If you have any questions or concerns, let me know.
+If anyone has any questions please just email me for more details.
 
 Richard.
