@@ -1,19 +1,19 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:from:date:message-id:subject:to;
-	bh=5kWxiF5oTb1KI8XyoM6wauhwdVLSKVjQ06jlvPQ43Sw=;
-	b=daa41wpJ6d1ZEy/mfD0OJtoP/4AjUWKT4oN9wNfLGyBcM7jmon7xxNPneqiMeEigQt
-	3OaoNTBAf9romsVDTKp9belIDoIJaP/bbKV+K7umpqSqqpHSNrbmuDN440IPxlD5Munl
-	csBwmbVvkdpSlayw6FmwLF1zIcQqLHH+aI3kzOafVYjL6e5vYLf7LtF3PSdOMp/cbJ6d
-	kvrQGp0++ce9YkjgJSjOw/PBLuOMRxLiur5OAu3YoE6K7TeJtvj6w5XMhYRYJ3T9k2gp
-	u/aX/wiwrdrkAN86r111MrmktR0y+KOSflcLQV9DnaiEqR5yV9DAWgJLixOv6l8wiyaf
-	g92g==
+	bh=4K8ORUyt5oMNek51WVZhG2doflkn4gFIdnx+K3XvcWg=;
+	b=aM/8qHW9pTpqsHfyz+UyAzcnbmAhxvXn0K4CL8wMJ+qLXSkAJol2QcB9eZxNsu+6fj
+	MydtXlINyiXn25VSE/esyh8xS/xgezQkTeixMmUAUi0OKcGVYUk2W2jX6A8v91wax1Ao
+	dbBQte/JNUtR6FXftkalORGgpZ2QgB/BYNQbkkVlS1zpHktsYpvbD2hVJkjmeGlvs3Y7
+	mH0HctwY7UkW9F+DXWh3kLdpNow/tQdXzImt1H79xHosNZjPl8YK1AYOUF07qVK738QK
+	jMzrITM2RCxQ9a1xIYle9e3UTQEgxJPcphQ72oDN8aPifSdVlLWCLIButIwk+xEpfA6a
+	XEzA==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Thu, 20 Jun 2019 09:18:37 +0100
-Message-ID: <CAD2FfiE+2Kj+ZKtJt-ZF0S7UAWd7LAYK23p7UUQUB-O6Vr9zDA@mail.gmail.com>
+Date: Thu, 11 Jul 2019 10:26:18 +0100
+Message-ID: <CAD2FfiHMfsa3x1OCdag3ZWY-246Smx4gE9ZKtdsG3CkdRmgXJQ@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] New LVFS version being deployed today
+Subject: [Lvfs-announce] New LVFS feature: Automatic Demotion of Firmware
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
 	features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>,
@@ -27,24 +27,44 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-I'm deploying a new LVFS version today so there might be a few minutes
-downtime getting everything set up. The new version primarily consists
-of changes making the LVFS easier to deploy and making it more
-maintainable going forward.
-If any uploads fail or anyone notices any weirdness please let me know
-offlist and I'll fix it up right away. All the CI tests pass so I'm
-fairly confident it should be utterly transparent.
+I've just deployed a new feature to the LVFS: Automatic Demotion
 
-As a reminder to everyone, in the next few months we'll be:
+As some of you know, firmware updates on the LVFS are applied by
+users, who can then optionally send a "success" or "failure" report
+back to the LVFS. Most firmwares have a success percentage close to
+100% (which is good!) and "known failures" like too-low battery level
+are returned back to the user as a message so they know what's gone
+wrong. Now the LVFS is shipping nearly a million firmware files per
+month to end-users (and most devices are updated within 48 hours of
+the firmware appearing in stable), the potential for an accidentally
+bad update causing a lot of problems very quickly is a very real
+concern. A lot of vendors also don't use the download limits feature
+of the LVFS, which restricts for instance one firmware version to
+10,000 downloads per day.
 
-* Requiring a <category> value for all firmware:
-https://www.fwupd.org/lvfs/docs/metainfo/category
-* Requiring an LVFS::UpdateProtocol value for all firmware:
-https://www.fwupd.org/lvfs/docs/metainfo/protocol
-* Banning including words like "Device Update" and "System Update" in
-the <name> -- these are already added by the LVFS automatically using
-the category
+It seems a very good idea to roll back updates that have been pushed
+to stable that have a lot of reported problems. In this case, any
+firmware that has a success percentage less than 70%, and has had more
+than 5 "it's not working" reports will be pushed back into the embargo
+remote from stable. As the firmware uploader or owner you can get
+notification of this event, but it's opt-in for various reasons. By
+visiting https://www.fwupd.org/lvfs/profile there is now a
+"Notifications" area where you can enable the email.
 
-If anyone has any questions please just email me for more details.
+I've retrospectively enabled this for all existing firmware. You can
+change the limit (e.g. increasing the failure percentage to 95%, or to
+raise the number of failed reports to 50) by visiting the individual
+firmware "Limits" section. If you want to change the limit for all
+firmwares you're already uploaded ask me and I can do this for you
+easily.
 
-Richard.
+If there is any firmware that is demoted, it can still be promoted
+back to stable, although the failures will need to be addressed. If
+there are any false positive failures not covered by the existing
+"known issues" rules you can either create your own vendor-specific
+issue or ask me for help where I can create a known issue for all
+vendors.
+
+Off-list questions very welcome.
+
+Richard
