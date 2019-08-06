@@ -1,19 +1,19 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:from:date:message-id:subject:to;
-	bh=4K8ORUyt5oMNek51WVZhG2doflkn4gFIdnx+K3XvcWg=;
-	b=aM/8qHW9pTpqsHfyz+UyAzcnbmAhxvXn0K4CL8wMJ+qLXSkAJol2QcB9eZxNsu+6fj
-	MydtXlINyiXn25VSE/esyh8xS/xgezQkTeixMmUAUi0OKcGVYUk2W2jX6A8v91wax1Ao
-	dbBQte/JNUtR6FXftkalORGgpZ2QgB/BYNQbkkVlS1zpHktsYpvbD2hVJkjmeGlvs3Y7
-	mH0HctwY7UkW9F+DXWh3kLdpNow/tQdXzImt1H79xHosNZjPl8YK1AYOUF07qVK738QK
-	jMzrITM2RCxQ9a1xIYle9e3UTQEgxJPcphQ72oDN8aPifSdVlLWCLIButIwk+xEpfA6a
-	XEzA==
+	bh=9jxQVpLw1yeR0ynwWB/ecTNvVJRw2wrbGKHcmYd6CSc=;
+	b=sp9kpDyw1Z7owZ6gvf4hUY/a7bFuOmepuIeFn3+QHDIHyLh3TO7D2DWI0DH03vnzAO
+	DbkCn41W4imC+C7huBrk7c3z/kA5ffWAjeRl+F3s9OFjIqu6ITi70C7xKYI3ZYo3/q79
+	tAx8FnPc0f0S8MCVqoYbWE7XtODMdkPcGpoOxHYPsrrd6PYemU0psCdMg5m28Jf7O/Zr
+	/yf8EtU/pUaitpJj17STLvuIVNyVquAD0hZlnvW5Y7R6NznE98aAEPNeVpj781ARW6G7
+	zuvx59cQ5fceKgGW77/m6ZfbUuUkatAV6nxrFC/AVkXXqV/cxq2iGW+17BFgsmaYKUtO
+	4Deg==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Thu, 11 Jul 2019 10:26:18 +0100
-Message-ID: <CAD2FfiHMfsa3x1OCdag3ZWY-246Smx4gE9ZKtdsG3CkdRmgXJQ@mail.gmail.com>
+Date: Tue, 6 Aug 2019 09:29:00 +0100
+Message-ID: <CAD2FfiHQZk41wZ4LJMu_BTMTL1Oi982pqTCKz-1Vr8uTMFhwXA@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] New LVFS feature: Automatic Demotion of Firmware
+Subject: [Lvfs-announce] Thunderbolt controller firmware updates
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
 	features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>,
@@ -27,44 +27,20 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-I've just deployed a new feature to the LVFS: Automatic Demotion
+For Thunderbolt controller updates, please include this in the
+metainfo.xml file:
 
-As some of you know, firmware updates on the LVFS are applied by
-users, who can then optionally send a "success" or "failure" report
-back to the LVFS. Most firmwares have a success percentage close to
-100% (which is good!) and "known failures" like too-low battery level
-are returned back to the user as a message so they know what's gone
-wrong. Now the LVFS is shipping nearly a million firmware files per
-month to end-users (and most devices are updated within 48 hours of
-the firmware appearing in stable), the potential for an accidentally
-bad update causing a lot of problems very quickly is a very real
-concern. A lot of vendors also don't use the download limits feature
-of the LVFS, which restricts for instance one firmware version to
-10,000 downloads per day.
+  <categories>
+    <category>X-ThunderboltController</category>
+    <category>X-Controller</category>
+  </categories>
 
-It seems a very good idea to roll back updates that have been pushed
-to stable that have a lot of reported problems. In this case, any
-firmware that has a success percentage less than 70%, and has had more
-than 5 "it's not working" reports will be pushed back into the embargo
-remote from stable. As the firmware uploader or owner you can get
-notification of this event, but it's opt-in for various reasons. By
-visiting https://www.fwupd.org/lvfs/profile there is now a
-"Notifications" area where you can enable the email.
+This allows the front end to show a localised version in the users
+language and is more descriptive than "Foo Device Update". Some
+languages want to translate the words "out of order" and so you can't
+just append a localised "Controller" on the end of the string in all
+locales. I think I've fixed all the existing firmware on the LVFS.
 
-I've retrospectively enabled this for all existing firmware. You can
-change the limit (e.g. increasing the failure percentage to 95%, or to
-raise the number of failed reports to 50) by visiting the individual
-firmware "Limits" section. If you want to change the limit for all
-firmwares you're already uploaded ask me and I can do this for you
-easily.
+Thanks!
 
-If there is any firmware that is demoted, it can still be promoted
-back to stable, although the failures will need to be addressed. If
-there are any false positive failures not covered by the existing
-"known issues" rules you can either create your own vendor-specific
-issue or ask me for help where I can create a known issue for all
-vendors.
-
-Off-list questions very welcome.
-
-Richard
+Richard.
