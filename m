@@ -1,19 +1,19 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:from:date:message-id:subject:to;
-	bh=9jxQVpLw1yeR0ynwWB/ecTNvVJRw2wrbGKHcmYd6CSc=;
-	b=sp9kpDyw1Z7owZ6gvf4hUY/a7bFuOmepuIeFn3+QHDIHyLh3TO7D2DWI0DH03vnzAO
-	DbkCn41W4imC+C7huBrk7c3z/kA5ffWAjeRl+F3s9OFjIqu6ITi70C7xKYI3ZYo3/q79
-	tAx8FnPc0f0S8MCVqoYbWE7XtODMdkPcGpoOxHYPsrrd6PYemU0psCdMg5m28Jf7O/Zr
-	/yf8EtU/pUaitpJj17STLvuIVNyVquAD0hZlnvW5Y7R6NznE98aAEPNeVpj781ARW6G7
-	zuvx59cQ5fceKgGW77/m6ZfbUuUkatAV6nxrFC/AVkXXqV/cxq2iGW+17BFgsmaYKUtO
-	4Deg==
+	bh=+Xv3Jcfwl3LaQldX+FNv2nYWa1YX/D8dFK8x4rhrQ/4=;
+	b=ZTROrUAMpk9tyIGe40mGK3ckOXedXnOBAHLLS5ZmW+ajaH9mXacr2Ir7ZOYWfh1QhQ
+	LD21L+CfscK4V9yQV5QzwrHnbFfy7eOaQiA4W750t1OBPUSpmtfRF8s1J/r+qXgothHZ
+	ZLgjEEDuy/VQXmscGB1njixXcvln8PpHH4NRJ9Nn63chtKgr5SXJZeI49fyt2+U8sIJs
+	leuozKNtTOTTrNiFHifldZ8WSbpffIBfYzeVeY1e7KMVVJ5J4PCJMZ4UPVc1qLWHLOJt
+	hYXpUwZ/AChKB7KUnabO9ds2FakabHPRjS62bQTYCGzyrMb9IgnZM2q70WUeam+P9z43
+	hwWQ==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Tue, 6 Aug 2019 09:29:00 +0100
-Message-ID: <CAD2FfiHQZk41wZ4LJMu_BTMTL1Oi982pqTCKz-1Vr8uTMFhwXA@mail.gmail.com>
+Date: Tue, 6 Aug 2019 15:20:10 +0100
+Message-ID: <CAD2FfiFpMzB=HdvdQB7R4B7TXqQpXzfFR+_jNrX01MUJOEYKVg@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] Thunderbolt controller firmware updates
+Subject: [Lvfs-announce] Version 1.1.3 Released
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
 	features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>,
@@ -25,22 +25,23 @@ List-Subscribe: <https://lists.linuxfoundation.org/mailman/listinfo/lvfs-announc
 	<mailto:lvfs-announce-request@lists.linuxfoundation.org?subject=subscribe>
 To: lvfs-announce@lists.linuxfoundation.org
 
-Hi all,
+This release adds the following features:
 
-For Thunderbolt controller updates, please include this in the
-metainfo.xml file:
+ * Show a nag message for admin or manager account without 2FA
+ * Do not use AppStream-glib to parse the metainfo file
+ * Automatically demote firmware with more than 5 failures and a
+success rate of <70%
+ * Allow firmware or vendors to enable DoNotTrack functionality
+ * Show the user capabilities in the headerbar
+ * Protect all forms against CSRF
 
-  <categories>
-    <category>X-ThunderboltController</category>
-    <category>X-Controller</category>
-  </categories>
+This release fixes the following bugs:
 
-This allows the front end to show a localised version in the users
-language and is more descriptive than "Foo Device Update". Some
-languages want to translate the words "out of order" and so you can't
-just append a localised "Controller" on the end of the string in all
-locales. I think I've fixed all the existing firmware on the LVFS.
-
-Thanks!
+ * Retry all existing tests if the category or protocol is changed
+ * Do not allow forward slashes in AppStream ID values
+ * Use a proper AppStream ID for the CHIPSEC shards
+ * Show flashed messages on the landing page
+ * Better support firmware requires without conditions or versions
+ * Do not allow AppStream markup in non description elements
 
 Richard.
