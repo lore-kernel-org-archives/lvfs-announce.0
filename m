@@ -1,19 +1,20 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:from:date:message-id:subject:to;
-	bh=qtA5TCjuwLpU+R6ZNy1M63kLCTHbrTM+R+KArh1lQRk=;
-	b=R0PO9EH+KroFJOZbN6gXRCkXgRZJZRmvLaQEukGeJsuuywa2XI4Y97XvlrQqsMtUw5
-	dDxMofWWTtvQM+0qd1fje/6ff7xfEMM88TCSnWPMTec8UM7JAyaWcm3tqwxykE6vgsnG
-	KCmsYmc8wQf2ne0JytQ8iuydkyXW6KEnuuMmTvfMUoTYGqvngrWio9Z1AyahMfOS207e
-	LqTyVQ6Ma7N7jogvE1JMFw+lc1PDrGyN63AvXGo+D+9cYxdu78KzfEkHOaEZkBs4DX//
-	r54G4Opt5UhqwKVlQLLnWGjey7SKLoEjxFOkhyS5lCstGctjF7oveiccvPoEMEPaRaFa
-	lxwA==
+	bh=E+JZoofd23hm69w84XH0N1CfsAJlsyC2LwGjt2/KKf8=;
+	b=KWXbOPVdaO0IoWM4NbsfJgmWPEaRZNGbjs+nW3y+mT0ldvAL7I/dzKstvE2IHbeP8H
+	jyWbYSh//Axgy6he19Ib30jWBjNawZW2D0OnXlMqox2pVbSfU1NT9gP22hTHOAkHXW7B
+	D1eji0Vfs3iFmxWQEaKmnuU8OOkdoyPAL3o6KgzFtDScoiv+nwhCSp5vcvOHP3v0mdtS
+	nvKRHw/heyrah/4/+G/dnhHlS8T+yHBO31PgeIUvK2DYoC27yxATWB14wBX384o1UVIK
+	HwdpPyqVXQJDyQwZDfif74VxUF1VTg65ZHGfgFd/NVc6nqj1WONHeVCuvxWWP2S5vOEi
+	MiFA==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Tue, 17 Sep 2019 14:21:35 +0100
-Message-ID: <CAD2FfiH0WsCXsBYv3E69Jwqgi4idxnS+R=YcVt74cy8s5CJ7=Q@mail.gmail.com>
+Date: Fri, 27 Sep 2019 10:38:54 +0100
+Message-ID: <CAD2FfiFdBmFD9vVfzJset24AH+V_qeya-irmDkpFzeccjepFQQ@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] Adding CVEs to firmware updates
+Subject: [Lvfs-announce] New feature to disambiguate firmware with the same
+	name
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
 	features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>,
@@ -27,52 +28,44 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-At the moment a lot of firmware updates reference CVEs in the update
-description. This is a broadly a good thing, as users can which
-security issues are fixed with each update.
+Today I've deployed a new version of the LVFS that includes support
+for the <name_variant_suffix> metainfo tag.
 
-The problem with putting the CVE items in the update description is
-that you can't very well search for the update that fixes a specific
-CVE as it would be an untokenised free text search across all firmware
-on the LVFS. The update description is sometimes 70% CVE-XXXX-XXXXX
-values, and this also makes it very hard to show it in a nice way for
-end users. You also can't display the update description with
-clickable links to the CVEs when it's plain text.
+This optional tag isn't useful for most vendors or most devices, and
+is only useful in the case where there are multiple variants of a
+device with a different <id> and the same <name>.
 
-This afternoon I'm going to deploy a new version of the LVFS that
-allows you to add the CVEs in a separate section to the update
-description. You can paste in values like
-CVE-2019-12345,CVE-2019-54321 into the new "Issues" tab in the
-component view, or you can even import the CVE numbers automatically
-from the update details panel. When they are autoimported the CVE
-numbers are removed from the update description and some minor fixup
-to the prose may be required.
+This is most typical when there are two different SKUs for one device,
+for instance one for the China market, and one for the US market but
+where they have the same marketing name. In this case the name variant
+suffix can be used to tell the firmware apart. The suffix is appended
+to the name in brackets, so for instance Logitech could use it for the
+RQR24 and RQR12 variants of the Unifying Receiver so that there are
+not two "identical" names in the device list:
+https://www.fwupd.org/lvfs/devicelist
 
-For firmware not yet in testing or stable the CVE numbers need to be
-moved out of the update text. This doesn't affect firmware already in
-stable, although I'll fix up the most popular firmware that's being
-shown to users now. If you're including the update descriptions in the
-metainfo.xml rather than adding them "online" then you can include
-them like so:
+Some notes about the <name_variant_suffix> tag:
 
-    <release>
-      <issues>
-        <issue type="cve">CVE-2016-00000</issue>
-        <issue type="cve">CVE-2017-00000</issue>
-      </issues>
-    </release>
+* Only use this optional tag if the <name> would be duplicated, e.g.
+if there are two variants of the same hardware. In 99.9% of cases you
+do *not* need to use this tag.
 
-Although the CVE data is stored in a different table in the database,
-we are merging it back in to the update description during remote
-generation at the moment. When most clients like gnome-software and
-gnome-firmware are capable of processing the new <issues> metadata
-correctly we can switch over to not adding it to the update
-description. This will probably be many months given how slow some
-distros are at updating the GUI clients and fwupd itself.
+* If you have to use this tag, use a short string, as it will be
+appended to the visible name with brackets *if required* to
+disambiguate a list
 
-This should be uncontroversial and fairly easy to understand, but if
-anyone has any problems or concerns, please email me off list.
+* Don't duplicate any part of the name in the suffix as this will just look odd
 
-Thanks,
+* You can add the name variant suffix on existing firmware (even in
+stable) on the WebUI with the appropriate permissions. You do not have
+to release new firmware or re-upload existing firmware with a new
+metainfo.xml file. If you add a variant suffix using the LVFS it will
+take the usual 4 hours to regenerate and be visible in the stable
+metadata. If you're experimenting with this new feature, please use a
+firmware in embargo.
+
+I think there are two vendors interested in this, and everyone else
+can just ignore this email. If anyone does have questions about the
+use of this new tag, please ask me off-list for advice. Thanks.
 
 Richard.
