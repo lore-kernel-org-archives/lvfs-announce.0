@@ -1,20 +1,21 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:from:date:message-id:subject:to;
-	bh=E+JZoofd23hm69w84XH0N1CfsAJlsyC2LwGjt2/KKf8=;
-	b=KWXbOPVdaO0IoWM4NbsfJgmWPEaRZNGbjs+nW3y+mT0ldvAL7I/dzKstvE2IHbeP8H
-	jyWbYSh//Axgy6he19Ib30jWBjNawZW2D0OnXlMqox2pVbSfU1NT9gP22hTHOAkHXW7B
-	D1eji0Vfs3iFmxWQEaKmnuU8OOkdoyPAL3o6KgzFtDScoiv+nwhCSp5vcvOHP3v0mdtS
-	nvKRHw/heyrah/4/+G/dnhHlS8T+yHBO31PgeIUvK2DYoC27yxATWB14wBX384o1UVIK
-	HwdpPyqVXQJDyQwZDfif74VxUF1VTg65ZHGfgFd/NVc6nqj1WONHeVCuvxWWP2S5vOEi
-	MiFA==
+	h=mime-version:from:date:message-id:subject:to
+	:content-transfer-encoding;
+	bh=pkRneejzizUy5gvt4R8JAvx6JobhvTfY9Lk/k612xdE=;
+	b=cU9lZk2ZNW72yrwsBzhQ9gov2ouvh1ytAHoo1H18zPliG6HcpWDbReYVKDJrlQmilN
+	CRk1oD7a1pEg4nKPLzcuz6ZrPy74zUCHnPryKQYhedISORlYm+GdwyBuSaVS+85MP42t
+	G0P6GXi4ylDpKZr0YtLapPJ+WdyQfrvJ/73VQee2wbVuj7m04qk/jealAASayuiizcQV
+	RK6bfHxbUAAEv1GypIEh1UfpS1SEKsbjqv3FTNzbOv0oC8o20RmaAC8+M61JFzcAlxDi
+	ichE9LNgLjTctN/f4488w94N5cBNc0p3CcjkhO+rtczTDHUIVVB14CT8qPtHzNj5plYn
+	UQ9A==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Fri, 27 Sep 2019 10:38:54 +0100
-Message-ID: <CAD2FfiFdBmFD9vVfzJset24AH+V_qeya-irmDkpFzeccjepFQQ@mail.gmail.com>
+Date: Tue, 1 Oct 2019 19:08:51 +0100
+Message-ID: <CAD2FfiG=EdAbH0eLDTms14kBCsgQ57QjaY7qW2oHGqDG6QaKuQ@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] New feature to disambiguate firmware with the same
-	name
+Content-Transfer-Encoding: quoted-printable
+Subject: [Lvfs-announce] Adding countries to the export control list
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
 	features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>,
@@ -28,44 +29,28 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-Today I've deployed a new version of the LVFS that includes support
-for the <name_variant_suffix> metainfo tag.
+Today one large OEM informed me that we should block firmware updates
+uploaded by them from distribution to Cuba, Iran, North Korea, Sudan
+and Syria due to export control restrictions.
 
-This optional tag isn't useful for most vendors or most devices, and
-is only useful in the case where there are multiple variants of a
-device with a different <id> and the same <name>.
+Although there is a specific export exception for =E2=80=9Csoftware updates=
+=E2=80=9D
+in EAR, I do think it should be up to the legal team of the OEM to
+make this decision themselves. This can currently be controlled on the
+LVFS either per-vendor or even per-firmware where required.
+Per-firmware is useful where a specific firmware is explicitly covered
+under export control, for instance updating a model only designed for
+the US military.
 
-This is most typical when there are two different SKUs for one device,
-for instance one for the China market, and one for the US market but
-where they have the same marketing name. In this case the name variant
-suffix can be used to tell the firmware apart. The suffix is appended
-to the name in brackets, so for instance Logitech could use it for the
-RQR24 and RQR12 variants of the Unifying Receiver so that there are
-not two "identical" names in the device list:
-https://www.fwupd.org/lvfs/devicelist
+I=E2=80=99m asking you to ask your legal teams for export control advice if
+you have not done so already. If action is required, any vendor
+manager can edit the per-vendor export control list, or they can ask
+me to add the correct countries for them. The country list is
+specified according to ISO3166, which would be =E2=80=9CCU,IR,KP,SD,SY=E2=
+=80=9D for
+the above example. If anyone has any questions please email me off
+list.
 
-Some notes about the <name_variant_suffix> tag:
-
-* Only use this optional tag if the <name> would be duplicated, e.g.
-if there are two variants of the same hardware. In 99.9% of cases you
-do *not* need to use this tag.
-
-* If you have to use this tag, use a short string, as it will be
-appended to the visible name with brackets *if required* to
-disambiguate a list
-
-* Don't duplicate any part of the name in the suffix as this will just look odd
-
-* You can add the name variant suffix on existing firmware (even in
-stable) on the WebUI with the appropriate permissions. You do not have
-to release new firmware or re-upload existing firmware with a new
-metainfo.xml file. If you add a variant suffix using the LVFS it will
-take the usual 4 hours to regenerate and be visible in the stable
-metadata. If you're experimenting with this new feature, please use a
-firmware in embargo.
-
-I think there are two vendors interested in this, and everyone else
-can just ignore this email. If anyone does have questions about the
-use of this new tag, please ask me off-list for advice. Thanks.
+Thanks,
 
 Richard.
