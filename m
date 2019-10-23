@@ -1,21 +1,19 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:from:date:message-id:subject:to
-	:content-transfer-encoding;
-	bh=pkRneejzizUy5gvt4R8JAvx6JobhvTfY9Lk/k612xdE=;
-	b=cU9lZk2ZNW72yrwsBzhQ9gov2ouvh1ytAHoo1H18zPliG6HcpWDbReYVKDJrlQmilN
-	CRk1oD7a1pEg4nKPLzcuz6ZrPy74zUCHnPryKQYhedISORlYm+GdwyBuSaVS+85MP42t
-	G0P6GXi4ylDpKZr0YtLapPJ+WdyQfrvJ/73VQee2wbVuj7m04qk/jealAASayuiizcQV
-	RK6bfHxbUAAEv1GypIEh1UfpS1SEKsbjqv3FTNzbOv0oC8o20RmaAC8+M61JFzcAlxDi
-	ichE9LNgLjTctN/f4488w94N5cBNc0p3CcjkhO+rtczTDHUIVVB14CT8qPtHzNj5plYn
-	UQ9A==
+	h=mime-version:from:date:message-id:subject:to;
+	bh=GYjJj8cKPzM5wEuLMiItFE6ZKp6bnatTZNufTHfGtTk=;
+	b=r9OgI7IZK0dpbcFt8hvrgZIUqI74gSKLupwDCbDPp4TFj5+UZhimrTzB8/jqe4jZAj
+	8NR2qEcPZiSqn6Wp590z2Npt1oHi841ouUfnvPU75pCGntzgGygjByYrKc3brehYPGX/
+	sUf5eFIBIeWvWtClkLjQ5LZ6avDA2S6OvJniTAJ2bSElHWSe+YnmlLxqtZCMZzCp5NDT
+	8ffPDlrx1OJCYKpQRKcn2siOSDbUsN7lkeFjiFoNxdBOwwk7ApaNupNAfCuxUWwSAHco
+	In++IJMQ9uWvY4I8hk+srTekblgUjEd2G8yVCpqhyXRWjA/pbrgdW56Jq+CFE+c7/Cx4
+	MgoQ==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Tue, 1 Oct 2019 19:08:51 +0100
-Message-ID: <CAD2FfiG=EdAbH0eLDTms14kBCsgQ57QjaY7qW2oHGqDG6QaKuQ@mail.gmail.com>
+Date: Wed, 23 Oct 2019 09:27:33 +0100
+Message-ID: <CAD2FfiH7FFNaz7sLe8R9WWf0U77k7cQJWxRv3bRug2bi_9vCYQ@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Subject: [Lvfs-announce] Adding countries to the export control list
+Subject: [Lvfs-announce] Proposal to drop UEFI UX Capsule generation in fwupd
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
 	features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>,
@@ -27,30 +25,14 @@ List-Subscribe: <https://lists.linuxfoundation.org/mailman/listinfo/lvfs-announc
 	<mailto:lvfs-announce-request@lists.linuxfoundation.org?subject=subscribe>
 To: lvfs-announce@lists.linuxfoundation.org
 
-Hi all,
+Hi,
 
-Today one large OEM informed me that we should block firmware updates
-uploaded by them from distribution to Cuba, Iran, North Korea, Sudan
-and Syria due to export control restrictions.
-
-Although there is a specific export exception for =E2=80=9Csoftware updates=
-=E2=80=9D
-in EAR, I do think it should be up to the legal team of the OEM to
-make this decision themselves. This can currently be controlled on the
-LVFS either per-vendor or even per-firmware where required.
-Per-firmware is useful where a specific firmware is explicitly covered
-under export control, for instance updating a model only designed for
-the US military.
-
-I=E2=80=99m asking you to ask your legal teams for export control advice if
-you have not done so already. If action is required, any vendor
-manager can edit the per-vendor export control list, or they can ask
-me to add the correct countries for them. The country list is
-specified according to ISO3166, which would be =E2=80=9CCU,IR,KP,SD,SY=E2=
-=80=9D for
-the above example. If anyone has any questions please email me off
-list.
-
-Thanks,
+We're considering dropping the UX capsule support in fwupd. None of
+the OEMs seem to be using it, and nobody has told me they're planning
+to support it. Dropping the code would reduce the fwupd plugin
+complexity quite a bit and so a proposal has been put forward to stop
+doing something that nothing seems to be using. If you're using the UX
+capsule, or am planning to use it, please reply to me privately
+off-list. Thanks.
 
 Richard.
