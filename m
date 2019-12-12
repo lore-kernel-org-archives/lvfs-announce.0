@@ -1,21 +1,22 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:from:date:message-id:subject:to
- :content-transfer-encoding;
- bh=ZDOWJVDrb4K3Y1yEpUjr6VZcpdG+g18eRDSlzkDmQj4=;
- b=iA8U9lksjjIIv8mksjpuNrTM/PeOby3xpIER3v3SgGo7O9VFuc05fkX5tJZ6dyIXX0
- yMRUuY884+6BYPIw3ZE5cl0xCW4emKWLSNy8Q2jqtr63Wxl51EN9mN5nahTtLwMTXPkl
- mKVV+ZyUmL00YqikNk++xsm25yM6fMDAEEP3ouR3NTlG4FWWfzoCnJg+k21fxInqxWWD
- Uptt2uyUJbNGHb8ugQFVzVMYs5Dg+I/gG3Or52fYhqNkmfSHw1d48tWkGoTGLMSp135f
- 1w6lTKJwS5msIYoghn24gzefHmPyY35JgRCZX9ZgE2o1Czl4cMdE7hw7FRM/2y94V6Vp
- oRDQ==
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+ :cc; bh=WS/r28fCQfa8yWhuI56iC24AmJnh9/ycmVQQS9yJRoQ=;
+ b=B5ZucqbJegDVbKWEOsNyrI4unsrL4prEN31XC0Is5bm2fPC+zKauvJhNcDfyDlvtVF
+ 9kGc5xR+3RborRbSBF0YVnC2VRvDmmiVJNv6bB59RuUNVMqCqQ9/b/XmAiBnbZ9S3AUN
+ er+eylGQbOnr0p2XpYmpRsQZnOb6xTFr0V+92YJQCTq/8YyhX14mG9QOzqS3c8RkSSCO
+ te2sunPZBuAZ5wMIo3OAmd4/uTlmwJCXgP+g5FzoMkSTk6EqLZ3m3xWi6SvBfaTOmY6L
+ kwru/up8zwQqvKMpX2EYHN7AJy55MHBac1EGRxYNrC+h6urzwDAs9JsxZCzoKRFhBqep
+ 9uCA==
 MIME-Version: 1.0
+References: <CAD2FfiGVx4Bsst9CE_ADrVccb=Zzxb-Gq1xEnRFMHLAxWMaVhg@mail.gmail.com>
+ <a3ef38b9da1d431aa5d951b958d5eae7@AUSX13MPC105.AMER.DELL.COM>
+In-Reply-To: <a3ef38b9da1d431aa5d951b958d5eae7@AUSX13MPC105.AMER.DELL.COM>
 From: Richard Hughes <hughsient@gmail.com>
-Date: Thu, 12 Dec 2019 18:36:15 +0000
-Message-ID: <CAD2FfiGVx4Bsst9CE_ADrVccb=Zzxb-Gq1xEnRFMHLAxWMaVhg@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Subject: [Lvfs-announce] Improving the security model of the LVFS
+Date: Thu, 12 Dec 2019 19:21:04 +0000
+Message-ID: <CAD2FfiGOBawz7wXx5YT9puggBT_9AXYEbz7bkocRyxYPzmG=Aw@mail.gmail.com>
+Content-Type: multipart/alternative; boundary="000000000000270bb2059986a692"
+Subject: Re: [Lvfs-announce] Improving the security model of the LVFS
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
  features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>, 
@@ -25,66 +26,37 @@ List-Post: <mailto:lvfs-announce@lists.linuxfoundation.org>
 List-Help: <mailto:lvfs-announce-request@lists.linuxfoundation.org?subject=help>
 List-Subscribe: <https://lists.linuxfoundation.org/mailman/listinfo/lvfs-announce>, 
  <mailto:lvfs-announce-request@lists.linuxfoundation.org?subject=subscribe>
-To: lvfs-announce@lists.linuxfoundation.org
+To: Mario Limonciello <Mario.Limonciello@dell.com>
+Cc: lvfs-announce@lists.linuxfoundation.org
 
-Hi all,
+--000000000000270bb2059986a692
+Content-Type: text/plain; charset="UTF-8"
 
-There are lots of layers of security in the LVFS and fwupd design,
-including restricted account modes, 2FA, and server side AppStream
-namespaces. The most powerful one is the so-called vendor-id that the
-vendors cannot assign themselves, and is assigned by me when creating
-the vendor account on the LVFS. The way this works is that all
-firmware from the vendor is tagged with one (or many) vendor-id
-strings like =E2=80=9CUSB:0x056A=E2=80=9D which in this case matches the US=
-B
-consortium vendor assigned ID. Client side, the vendor-id from the
-signed metadata is checked against the physical device and the
-firmware is updated only if the ID matches. This ensures that
-malicious or careless users on the LVFS can never ship firmware
-updates for other vendors hardware. About 95% of the relevant vendors
-on the LVFS are already locked down with this mechanism.
+On Thu, 12 Dec 2019 at 18:41, <Mario.Limonciello@dell.com> wrote:
 
-Some vendors must also have USB vendor IDs that they don=E2=80=99t actually
-own, a good example here is for a DFU device like the 8bitdo
-controllers. In runtime mode they use the USB-assigned 8bitdo VID, but
-in bootloader mode they use a generic VID which is assigned to ARM as
-they are using the reference bootloader. This is obviously fine, and
-both vendor IDs are added for 8bitdo on the LVFS for this reason.
-Another example is where Lenovo is responsible for updating
-Lenovo-specific NVMe firmware, but where the NVMe vendor isn=E2=80=99t alwa=
-ys
-Lenovo=E2=80=99s PCI ID.
+> Something that might be useful is to detect this specific circumstance of
+> XXX:NEVER_GOING_TOMATCH in a newer fwupd daemon and in the error
+> point people at a web page explaining what's up and what to do.
+>
 
-Anyway, to the point of this email: I=E2=80=99ve deployed some new
-functionality to the LVFS which changes the vendor default from 100%
-trusted to completely untrusted. I think I=E2=80=99ve already emailed all t=
-he
-affected vendor managers, and for most people no further action is
-required. The OEMs shipping UEFI firmware should already have a
-vendor-id of =E2=80=9C*=E2=80=9D (due to now-fixed client issues) which mea=
-ns the
-metadata is completely unchanged and this email can be mostly ignored.
-I=E2=80=99ll be asking those OEMs to actually do something in about 6 month=
-s
-time, but relax for now.
-
-If you=E2=80=99re shipping NVMe or USB firmware and you ignored my email, y=
-ou
-might be getting an install error about the vendor ID being invalid
-=E2=80=9Ci.e. you see XXX:NEVER_GOING_TO_MATCH=E2=80=9D in the CLI during =
-=E2=80=9Cfwupd
-update=E2=80=9D please let me know and I can fix things straight away for y=
-ou.
-The data I=E2=80=99ll need is the output of =E2=80=9Cfwupdmgr get-devices =
-=E2=80=93verbose=E2=80=9D
-with your device plugged in. The vendor ID will be of the form
-=E2=80=9CUSB:0x1234=E2=80=9D or =E2=80=9CNVME:0x5678=E2=80=9D.
-
-If anyone has comments or concerns, please let me know. In case anyone
-is curious this vendor-id behaviour change is mostly due to me not
-always onboarding vendors consistently, rather than any security bug
-in the architecture. The LVFS has grown amazingly in 2019, and I=E2=80=99m
-still humbled by the ongoing success of the project. I hope you all
-have a great Christmas.
+I wonder if it will be in the user submitted report data...
 
 Richard.
+
+--000000000000270bb2059986a692
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail=
+_attr">On Thu, 12 Dec 2019 at 18:41, &lt;<a href=3D"mailto:Mario.Limonciell=
+o@dell.com">Mario.Limonciello@dell.com</a>&gt; wrote:<br></div><blockquote =
+class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px sol=
+id rgb(204,204,204);padding-left:1ex">Something that might be useful is to =
+detect this specific circumstance of<br>
+XXX:NEVER_GOING_TOMATCH in a newer fwupd daemon and in the error<br>
+point people at a web page explaining what&#39;s up and what to do.<br>
+</blockquote><div><br></div><div>I wonder if it will be in the user submitt=
+ed report data...</div><div><br></div><div>Richard.</div><div><br></div></d=
+iv></div>
+
+--000000000000270bb2059986a692--
