@@ -1,22 +1,19 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:from:date:message-id:subject:to
- :content-transfer-encoding;
- bh=bbn6jJFsNmd5EET/sMq/tv3hvgUeq3OcGUCiPU76ylc=;
- b=UvTC+qdZulZWhEpjU0ZmPHBjc8JF6U6IFqRVWwiyjBcwFqKFTjVBBsELhSWWMUPq3y
- naC3OgM6t5T0mrsR7kZKTKEKfnWTJp5VBLCxKYoH8yrPb4308npKqHApQufiM5dfTUt0
- NSJpwHK3HlW5y/pxX+TVsyYZR3wiSDINi6LSvzQNGTyyWyKLbc8NkFc2+X3Hq0KyvO0b
- i2WaMN/nj8ch95wJ4WdNsMhOXYcYGDZcre23jdXmv02E1Bw50XMwfTyo/lU3Ur4F0yfA
- gr+99PEj6wcVcWm645IeiOWTP0J6oks+T0IouxRBAMKP4wGCqQQCZj3qrSw4M3DGrcnn
- 5bgQ==
+ h=mime-version:from:date:message-id:subject:to;
+ bh=8SSvinWu9B2m4+DpMZDEbuOScRrxD9+NsfwdStV1u1Y=;
+ b=OXqj5Qa15iXvCUAsDujCg60Tem7qGim3m1a/MG/OeIVzOOfbXMXgdOdM15xi2DS8Kt
+ uerzt/5J4z7IJrh9t+h3ViZ3uXtaoca5mHIo6pl/Yh8gKxq3vMjS4ybibz/6cAeo1RX+
+ dNQSM9+2qVimpqiOU1HuboFFD0UvOiUV+jCZzaFCfHJTQIh6RdkEQIhPev/me5c6EIuN
+ PsA3Nh+6pRZ3r38dX6SourlGfhijG8pBVa3vjPJQUV6LA5BwBn5yosur1Crei/q5qj85
+ ezUm3ZVR2zNaARCBQ/loVwHTO19DT9a/qRs92GKhGsybNy4dw3RNnlAyehlY9Q8kBh1p
+ Ngmg==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Tue, 3 Mar 2020 15:35:39 +0000
-Message-ID: <CAD2FfiHM02_vumLvMyTL0bK3i2VTOq-rQTZzVv4cKt7GtPJxww@mail.gmail.com>
+Date: Sun, 10 May 2020 21:14:20 +0100
+Message-ID: <CAD2FfiGT5V86EBS5_mz603X0_OTYnNhcaQ0dcYp2hBznUsP+8g@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Subject: [Lvfs-announce] Rewriting the firmware.metainfo.xml when signing
-	firmware
+Subject: [Lvfs-announce] New GDPR account compliance requirements
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
  features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>, 
@@ -30,68 +27,31 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-One of the common tripping points for OEMs and ODMs is that the
-uploaded firmware.metainfo.xml does not get rewritten if requirements
-are added or other changes are made on the LVFS UI. For instance, if a
-vendor QA user adds a requirement of =E2=80=9Cfwupd > 1.3.0=E2=80=9D to the=
- LVFS admin
-panel, that stops the automated deployment to older fwupd versions,
-but doesn=E2=80=99t stop the user downloading the .cab archive manually and
-then doing `fwupdmgr install firmware.cab` on the command line =E2=80=93 as
-the original unchanged firmware.metadata.xml is the one that remains
-in the archive. This has been confusing for both hardware vendors and
-end users, but fixing the issue without causing regressions depended
-on lots of other smaller incremental fixes. By rewriting the metainfo
-inside the archive every time the firmware is changed on the LVFS we
-can ensure the two information sources match every time.
+Users with an LVFS account will now have to log in at least once per
+year to keep their account active. If this affects you then a
+notification will be sent via email on Monday. If you have not used
+the LVFS in the last year you will need to log into the LVFS within
+the next 6 weeks to keep your account from being automatically
+disabled. If you have used the LVFS within the last year no action is
+required.
 
-Rewriting the metainfo also allows us to automatically include the
-SHA-256 checksum of the firmware blob itself, which unlocks other more
-interesting functionality which I=E2=80=99ll explain in the future, once it=
-=E2=80=99s
-all finished.
+We've made this small change on the LVFS primarily for GDPR compliance
+reasons, but also because it makes the LVFS more secure by not having
+accounts left active for users long moved to other companies. User
+names and display names can also be considered "PII" and we can't
+store them indefinitely without consequence. Disabled users cannot
+login and will have their display name set to "Disabled User" but they
+are *not* removed from the database, and any firmware uploaded by them
+is also *not* deleted. Disabled user accounts can be re-enabled by the
+LVFS administrator, or a new user can just be created with the
+original user email address by a vendor manager.
 
-Changing the archive does of course change the downloaded file
-checksum, but this is not being served by the CDN so is not a huge
-concern. It=E2=80=99s also not possible to change the archive when the
-firmware is in =E2=80=9Ctesting=E2=80=9D or =E2=80=9Cstable=E2=80=9D. I=E2=
-=80=99ve deployed this and enabled
-the rewriting for any new firmware uploaded to the LVFS, but the
-existing files remain unchanged. I=E2=80=99ve been testing this for a few d=
-ays
-and I=E2=80=99ve spotted no regressions and an awful lot of fixes. If you w=
-ant
-to opt-in and =E2=80=9Csync=E2=80=9D a specific firmware which you know is =
-affected by
-this de-sync issue, please let me know. I=E2=80=99ll be keeping an eye on t=
-he
-server for the next few days to make sure the metainfo.xml re-writes
-continue to operate correctly.
+As a reminder, as a vendor manager on the LVFS it is your
+responsibility to disable users when people leave the group
+responsible for uploading firmware. When users leave your company it
+should be part of standard procedure to also deactivate their LVFS
+account if you are also not using Azure AD for LVFS login.
 
-For instance, these are two examples I've seen:
-
- <?xml version=3D"1.0" encoding=3D"UTF-8"?>
- <component type=3D"firmware">
-   <id>com.logitech.Unifying.RQR24.signed.firmware</id>
-   <name>Unifying Receiver</name>
-+  <name_variant_suffix>Signed RQR24</name_variant_suffix>
-   <summary>Firmware for the Logitech Unifying Receiver (RQR24.xx)</summary=
->
-   <description>
-
-and
-
-   <developer_name>Hughski Limited</developer_name>
-+  <categories>
-+    <category>X-Device</category>
-+  </categories>
-+  <custom>
-+    <value key=3D"LVFS::VersionFormat">triplet</value>
-+    <value key=3D"LVFS::UpdateProtocol">com.hughski.colorhug</value>
-+  </custom>
-   <releases>
-
-It should all "just work" like before, but questions welcome off list pleas=
-e.
+Any questions welcome off list, thanks.
 
 Richard.
