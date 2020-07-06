@@ -1,19 +1,21 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:from:date:message-id:subject:to;
- bh=jdbe9Fi+NZgx9Rd/z7+sEsr1BAoCKBNgMaWKfBKo998=;
- b=YVQq9eRaqxhRxRJmCE4zle8K+s0SPHUd8ETUtG7JlQbrDqI6l2g9ya5/0lx11r10hW
- 7dA/b/pGUH/O+ga65hsnhs/NmUzQMqTNrtGFGmn0Fd+cijlnWU2fwR9eyDnrvVpn8vYX
- sp5SpQ23VngjC3j696V2Mri4R796i+++ABzSHHGUmVk4rt8NQpAGEFrt8jzb7K3WdPh0
- vP4OIuoOgAEseUd9mJ+eMUHbVCdkKJZJHKJpKR3OgosNdqLVcImeAbPQlPjVF11VUJUr
- lYwB9yNR/azQQMEEvPciiWqwMTQralM4I6O0HZnMDGjk6jP3ik4PCLb2AxpiA9ewvEtv
- 9gew==
+ h=mime-version:from:date:message-id:subject:to
+ :content-transfer-encoding;
+ bh=HQjoW6U+S6LLftRhK24Pmz4Lk1M7uez7gXT890VSJxk=;
+ b=EiprhjY5oqwF5RLJvpgvej1AH1fpMISahCV+Uj0WnxJyadSQwggrwqZoxOk6aCidk6
+ UuH+Qonmj5jwcPOqqz6Sp1stoahrPMVH/e6ykWWUS+QhZRf5dgn3o9v8tuyNUGEHOhln
+ qgFIB2kQuPJtEbjeIa+pxcjP23NdSm/BS4nWHZWz3CNuv1S5EdNcjXnL1h75JuUDCMBd
+ jxY1fyJokZLFv6BFd8I0q62ageDpnze9H6Yvh6ceUmEvuk4HKNea5NmPTyraofNpPS2O
+ /11DlRiZ7xxGIN8c56xG01ajYgR0NH8kdhm2pLuq9n5zR6iKlEjyxVlEoZK5DAXrXS8f
+ tYWQ==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Tue, 9 Jun 2020 17:08:54 +0100
-Message-ID: <CAD2FfiE1Y8-egMY+U2u8CGkV_Z+v9Fvx3CYoaWVgio1Ta6Usmg@mail.gmail.com>
+Date: Mon, 6 Jul 2020 13:33:03 +0100
+Message-ID: <CAD2FfiHahLH55_ZHFD4RBdyxWfv8nWR+MVtc9MLkMvCgNn9n1Q@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] LVFS 1.2.0
+Content-Transfer-Encoding: quoted-printable
+Subject: [Lvfs-announce] Meeting to discuss LVFS and fwupd?
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
  features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>, 
@@ -27,29 +29,22 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-First, a big thank you: Last week we hit the 16 million downloads mark
-on the LVFS, which is awesome. The number of downloads and also the
-number of OEM uploads is increasing linearly month-on-month and we now
-have over 80 vendors that have uploaded over 4000 firmware files, of
-which ~2000 are available to the public. That's >25GB of firmware!
+I already have monthly "syncs" with some vendors, and I wanted to
+extend the invite to any of the other companies using (or soon to be
+using) the LVFS. Some of the things we discuss are new features that
+could be added and also explaining some of the more peculiar quirks of
+the way the LVFS works. I'm also happy to give presentations about the
+LVFS, either 40,000ft high level overviews for managers or in-depth
+technical dives into how parts of fwupd and the LVFS work. For
+instance Yara queries, reviews telemetry or AppStream component
+merging are all things that are useful to know about. I can also
+introduce some of the Host Security ID specifications that are
+currently being worked on behind the scenes. It=E2=80=99s also good time to
+ask questions about new or planned hardware if you don=E2=80=99t already do
+this as part of the Red Hat TRF program.
 
-I've tagged 1.2.0 of the lvfs-website code. Whilst tagged releases for
-webapps are not terribly useful to end-users (as we tend to deploy
-straight away to fix serious bugs) having the release checkpointed
-does make verifying things like corporate deployment upgrades much
-easier. The main thing of note is that we've now moved away from cron
-jobs and are using celery for async operations. From a user point of
-view the only change will be that a lot of the actions that you used
-to wait 5 minutes to complete are now done almost instantly. The
-restrictions on regenerating stable and testing remotes are still in
-place for CDN performance reasons.
-
-If anyone notices anything that's not working correctly (e.g. firmware
-that's not being signed within a few seconds, or tests that get
-"stuck" for more than a few minutes) please let me know. As we scale
-up I'll be adding more workers to the pool so that tasks like the yara
-queries can happen on a completely different (and more powerful)
-machine. The detailed changelog can be found here:
-https://lvfs.readthedocs.io/en/latest/news.html
+If this sounds useful, please send me a reply offlist and we can set
+up a convenient time. I work roughly GMT 0900 to GMT 1900 but I can
+make exceptions if required for different timezones. Thanks!
 
 Richard
