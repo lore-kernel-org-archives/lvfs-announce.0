@@ -1,19 +1,21 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:from:date:message-id:subject:to;
- bh=EbTpxrvYP7kEgnTOKn1pbH+6hzv2fybmUW98z9o7Spg=;
- b=c6HzwYR1hiFShU4E7lyjqamJLD/ff+MmVUKXJhPIEMhNUMRFO4iCrlQSyazdDXqQOY
- rlIAgprhc/MqP4KWB5CduGV+9qwq7hnm1R/MZgUsSUPJ/NSilRGF5LPhdBTykAs2BBaK
- f6agr8WrgbALj6WP6Q/pjdqzt3B9JpfD0aXdpKc38k9JSiT440d7Lq0YE3TkXKlT/aMV
- uSObk6AD1xtNaIKLWXvzTLyr5WmRTL/mSYAlke0+hzKHQYgWLV8bFSiwBS0Sr75sPBy5
- gQfbU7+d2d1pkgu5/zTm9jBe/F0EuWZ4rrMgkt5xKQhOMAwfHuKsyX7psfPQI7DKCYGE
- SdfQ==
+ h=mime-version:from:date:message-id:subject:to
+ :content-transfer-encoding;
+ bh=0bXhQL1AyXX5NGohQQVKL9M2NkAPE4dcOZWN0tkeYtY=;
+ b=PnCAWJf+u7fV116YKrKNg29fyz3Kx2imQqi7DTxPMAn+TZzkjCQbjoLDx+ONd+9Xjq
+ P0NpEIs0rcmrah+ZTPIGNHE4QhM3nRbR0oi6CQr9A3+ieJPq4Wxkpg2853jNSRGG9FoC
+ 48mZkEDpFU4oah0r6ccx/xjYpbjitkl6+PBnWjPrzHVc2mgazMnBT/qZ7J+xDyvfFNBm
+ aFIFD0DAA9oUlcTqrugruZu6jgGJ4F4EavarlWvajZJMeFGY+Ui+SU+evZMpcvPaijTV
+ 2g7psV4dS4EjCCL4BhyDKdNbiGl8I2CYt+cSjFaV0tS0P4XL+Z8VXJWyv6N08pRA8eP6
+ d9Bg==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Fri, 30 Oct 2020 16:43:44 +0000
-Message-ID: <CAD2FfiEuVp-yZNngA0AOq12A_5FOfGAnJB2a1DS-g32qTaP_Kw@mail.gmail.com>
+Date: Thu, 5 Nov 2020 16:06:49 +0000
+Message-ID: <CAD2FfiFNQjNNXkJLbSXF6Zm0xsiwp-GC=_FsPJnOj6QuUvUxBg@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] Managing many devices on the LVFS
+Content-Transfer-Encoding: quoted-printable
+Subject: [Lvfs-announce] Enforcing release tags
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
  features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>, 
@@ -27,33 +29,54 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-One of the common complaints from users is the fact that updates are
-available on the vendor website before they're pushed on the LVFS.
-Sometimes this is just because the vendor has pushed the same update
-out to a dozen or more devices successfully, but forgotten to push
-just one model out of embargo or testing!
+Today I merged and deployed some new functionality to the LVFS that
+allows per-vendor control of the release tag.
 
-To help, I've created https://fwupd.org/lvfs/devices/status which
-shows the version number of all updates on the LVFS uploaded by your
-vendor group. It's most useful if you have "qa" ACL for your vendor
-group, i.e. the "Read only access to all firmware uploaded to your
-group" option on your vendor manager user page. Without the qa ACL you
-will only be able to see the firmware you uploaded yourself.
+The release tag is usually specified in the metainfo.xml file, for
+example: <release tag=3D"N1NET43W" =E2=80=A6> but can also be specified in =
+the
+component overview page on the LVFS. In most cases the vendor calls
+the release tag, well, a "release tag" and it was optional to add for
+each component and for most vendors this behaviour will continue as
+before.
 
-On the new page you can filter by category, e.g. only showing firmware
-with the embedded controller category. Feedback and suggestions
-welcome off list. Please remember the LVFS is designed to be easy to
-use and if there's something that's causing you unnecessary work
-please let me know as other vendors are probably having exactly the
-same problem.
+The string attribute value is supposed to match the internal tag used
+by the vendor for the deliverable, for instance the "Build Package
+Name" used by Lenovo and the "External release Software ID" used by
+Dell.
 
-In related news, the LVFS will soon be moving from the little VM in
-AMS to a proper scalable architecture managed by the Linux Foundation.
-This hopefully means we can provide more of a 24/7 "uptime SLA" as I
-won't be responsible for actual sysadmin responsibilities (which is a
-good thing). When the migration is fully tested and we have a date
-planned I'll email again. On changeover day the downloads for users
-will continue like normal, but the ODM/OEM logins will be unavailable
-for several hours.
+Setting the value for the LVFS is really helpful, as it allows four
+things to happen:
+
+ * Automatic details URL generation using the release version and/or tag
+
+ * Better matching up of updates with Windows Update, which allows
+providing more information to the vendor QA users
+
+ * We can optionally show the same version string (e.g. N1CET75W) as
+is shown on the vendor homepage
+
+ * Users can search for the tags to go to a specific firmware release
+for the correct hardware
+
+ The new functionality is specified per-vendor, per-category. So it's
+possible to add 3 inclusive rules for a vendor, for example:
+
+  * All ME updates _require_ a "SKU" before being promoted, example
+"SKUMEXXXXXX"
+
+  * All BIOS updates can _optionally_ provide a "SKU", example "SKUBIOSXXX"
+
+  * All updates of any category default to a details URL of
+https://foo.com/download/$TAG$/details
+
+I've set this up for a couple of OEMs already on the LVFS and it seems
+to work fine. If this sounds something that would be useful please let
+me know and I'll add the required VendorTag attributes on your
+account. At the moment only the admin team can add, remove or modify
+vendor tag rules -- but if this is interesting for the vendor manager
+to control please let me know.
+
+Questions or comments off list please, thanks.
 
 Richard.
