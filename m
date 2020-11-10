@@ -2,20 +2,20 @@ Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
  h=mime-version:from:date:message-id:subject:to
  :content-transfer-encoding;
- bh=0bXhQL1AyXX5NGohQQVKL9M2NkAPE4dcOZWN0tkeYtY=;
- b=PnCAWJf+u7fV116YKrKNg29fyz3Kx2imQqi7DTxPMAn+TZzkjCQbjoLDx+ONd+9Xjq
- P0NpEIs0rcmrah+ZTPIGNHE4QhM3nRbR0oi6CQr9A3+ieJPq4Wxkpg2853jNSRGG9FoC
- 48mZkEDpFU4oah0r6ccx/xjYpbjitkl6+PBnWjPrzHVc2mgazMnBT/qZ7J+xDyvfFNBm
- aFIFD0DAA9oUlcTqrugruZu6jgGJ4F4EavarlWvajZJMeFGY+Ui+SU+evZMpcvPaijTV
- 2g7psV4dS4EjCCL4BhyDKdNbiGl8I2CYt+cSjFaV0tS0P4XL+Z8VXJWyv6N08pRA8eP6
- d9Bg==
+ bh=uDsTWZ5dsQWi8Rem4505PIQtMoX9fNO9IPYxPajY8Sw=;
+ b=fe5/pe04r8m8x2FCyQKAZ8PSHIiGIVFPUNKQr0Ex8GaEeEEi+dvYFgy4mm0Ru3Wa6j
+ DRHQpUWHlG/v4njqyNNcSA7QcjgZIWCG5g9ACMWcIsDsJAE4O1xIEJaS9NYrcx0qgbVr
+ oeScV77k/ylk6E3oHHEytbo2uGRr2HiiJnCaqJyE+X1S90WTiFeHBVH6Kdtx/JOktLSt
+ hSzD5Bk5eG0eQFuTcCojg+1ftGqb433ggjvUh0rOnZOhyvEyKZASrwebX6KF7XmLS8XH
+ gaEjKV9dDfEZZTOg59vJSOar8FK/OyoO2gwyHfYsJguymMk8nLo8P+6/oHTXKQoHMx/1
+ 8biA==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Thu, 5 Nov 2020 16:06:49 +0000
-Message-ID: <CAD2FfiFNQjNNXkJLbSXF6Zm0xsiwp-GC=_FsPJnOj6QuUvUxBg@mail.gmail.com>
+Date: Tue, 10 Nov 2020 10:42:08 +0000
+Message-ID: <CAD2FfiGB3=xx5p-xG7fFXOgQAWNi8yW-=gzQpX=nb9=-fQ7aPA@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Subject: [Lvfs-announce] Enforcing release tags
+Subject: [Lvfs-announce] LVFS Planned Downtime Tomorrow
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
  features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>, 
@@ -29,54 +29,36 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-Today I merged and deployed some new functionality to the LVFS that
-allows per-vendor control of the release tag.
+As some of you already know, the LVFS will be unavailable at 1500 UTC
+for several hours on 2020-11-11 to migrate to a new server. We=E2=80=99ve
+moving from a single VM in AMS to a scalable modern architecture
+managed by the Linux Foundation. The website, user and vendor accounts
+will continue to work exactly as before.
 
-The release tag is usually specified in the metainfo.xml file, for
-example: <release tag=3D"N1NET43W" =E2=80=A6> but can also be specified in =
-the
-component overview page on the LVFS. In most cases the vendor calls
-the release tag, well, a "release tag" and it was optional to add for
-each component and for most vendors this behaviour will continue as
-before.
+User downloads of firmware should be unaffected as we=E2=80=99ll do an
+instantaneous DNS cut-over, but you may find your account has been
+disabled until the new servers are all online. You might also find a
+few minutes of download count logging has been lost during the
+transition. The transfer of data should take less than 10 minutes, but
+please be prepared that the migration might take up to several hours
+to be fully working. If anything goes seriously wrong we=E2=80=99ll reactiv=
+ate
+the old server and abandon the migration. I=E2=80=99ll send another
+announcement when we=E2=80=99ve done the cut-over and done all the required
+testing.
 
-The string attribute value is supposed to match the internal tag used
-by the vendor for the deliverable, for instance the "Build Package
-Name" used by Lenovo and the "External release Software ID" used by
-Dell.
+Again, apologies for the disruption: If the migration goes smoothly
+then we=E2=80=99ll have a new scalable architecture that has redundancy acr=
+oss
+two datacenters and almost unlimited storage capacity. It also means
+we can deploy new LVFS versions daily without the few seconds of
+downtime that are sometimes noticed. The professional sysadmin team at
+the Linux Foundation can fix problems without everything relying on me
+being able to SSH into a server.
 
-Setting the value for the LVFS is really helpful, as it allows four
-things to happen:
+We=E2=80=99ve been working on this for a few months, and tested migration m=
+ore
+than once. If something is not working tomorrow after about 1700 UTC
+please let me know off list.
 
- * Automatic details URL generation using the release version and/or tag
-
- * Better matching up of updates with Windows Update, which allows
-providing more information to the vendor QA users
-
- * We can optionally show the same version string (e.g. N1CET75W) as
-is shown on the vendor homepage
-
- * Users can search for the tags to go to a specific firmware release
-for the correct hardware
-
- The new functionality is specified per-vendor, per-category. So it's
-possible to add 3 inclusive rules for a vendor, for example:
-
-  * All ME updates _require_ a "SKU" before being promoted, example
-"SKUMEXXXXXX"
-
-  * All BIOS updates can _optionally_ provide a "SKU", example "SKUBIOSXXX"
-
-  * All updates of any category default to a details URL of
-https://foo.com/download/$TAG$/details
-
-I've set this up for a couple of OEMs already on the LVFS and it seems
-to work fine. If this sounds something that would be useful please let
-me know and I'll add the required VendorTag attributes on your
-account. At the moment only the admin team can add, remove or modify
-vendor tag rules -- but if this is interesting for the vendor manager
-to control please let me know.
-
-Questions or comments off list please, thanks.
-
-Richard.
+Richard
