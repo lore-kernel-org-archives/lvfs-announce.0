@@ -1,21 +1,19 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:from:date:message-id:subject:to
- :content-transfer-encoding;
- bh=uDsTWZ5dsQWi8Rem4505PIQtMoX9fNO9IPYxPajY8Sw=;
- b=fe5/pe04r8m8x2FCyQKAZ8PSHIiGIVFPUNKQr0Ex8GaEeEEi+dvYFgy4mm0Ru3Wa6j
- DRHQpUWHlG/v4njqyNNcSA7QcjgZIWCG5g9ACMWcIsDsJAE4O1xIEJaS9NYrcx0qgbVr
- oeScV77k/ylk6E3oHHEytbo2uGRr2HiiJnCaqJyE+X1S90WTiFeHBVH6Kdtx/JOktLSt
- hSzD5Bk5eG0eQFuTcCojg+1ftGqb433ggjvUh0rOnZOhyvEyKZASrwebX6KF7XmLS8XH
- gaEjKV9dDfEZZTOg59vJSOar8FK/OyoO2gwyHfYsJguymMk8nLo8P+6/oHTXKQoHMx/1
- 8biA==
+ h=mime-version:from:date:message-id:subject:to:cc;
+ bh=abRagwjWTnaW4qxb3qbqdnNE9rF6JmVRxUU9mXbaWdE=;
+ b=mzY2o5VCeh0HQv1nHzaWbRR+ZyJK6FggniQyeQQ23TepDx3c+AIBoFJxFtX8Rlsh4g
+ w0uzSY4/88etRdSe/dC1em9Aa2p5LLCiY43sITuNRo6nsYK2xB7AeGLVdzbwESugtZvO
+ CdQ6dYSOK6c/OZ6a86wU6482rNpV1KfBFpa8Y+pnGBBUU6T40v9lg7HC6UXZ5qeuMsio
+ 2J0FzSNOmf8IcuC5uti4QHOUvr9lMCs1t7T6rvcLHRVBAiPkY//PZdp7qbZhtOlPHLeH
+ zdqLLuzzECbkrF5wUIjnhFs58vZkgUbElsR0mQe5G+/iJCr7oTemZ/wGRm2hI+dGd4n0
+ UbBA==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Tue, 10 Nov 2020 10:42:08 +0000
-Message-ID: <CAD2FfiGB3=xx5p-xG7fFXOgQAWNi8yW-=gzQpX=nb9=-fQ7aPA@mail.gmail.com>
+Date: Wed, 11 Nov 2020 23:02:57 +0000
+Message-ID: <CAD2FfiFM6FRwEg2Q_8tX+L4kC0PG0cardE1jzc4muNq5kiHWFw@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Subject: [Lvfs-announce] LVFS Planned Downtime Tomorrow
+Subject: [Lvfs-announce] Server move completed successfully
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
  features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>, 
@@ -26,39 +24,18 @@ List-Help: <mailto:lvfs-announce-request@lists.linuxfoundation.org?subject=help>
 List-Subscribe: <https://lists.linuxfoundation.org/mailman/listinfo/lvfs-announce>, 
  <mailto:lvfs-announce-request@lists.linuxfoundation.org?subject=subscribe>
 To: lvfs-announce@lists.linuxfoundation.org
+Cc: DW Talton <dtalton@contractor.linuxfoundation.org>
 
 Hi all,
 
-As some of you already know, the LVFS will be unavailable at 1500 UTC
-for several hours on 2020-11-11 to migrate to a new server. We=E2=80=99ve
-moving from a single VM in AMS to a scalable modern architecture
-managed by the Linux Foundation. The website, user and vendor accounts
-will continue to work exactly as before.
+Just a quick note to say that we successfully moved the server from
+the single VM in AMS to a new multi-AZ deployment managed by
+professional sysadmins from the Linux Foundation. We should send most
+of the thanks to DW Talton who built all of the Terraform definitions
+and most of the Docker container, and most importantly answered my
+hundreds of silly questions about how to set this up as a modern
+microservice. We've done several integrity tests with real firmware
+and actual signing keys and it all seems to work correctly. If
+anything doesn't work like it did before, please let me know offlist.
 
-User downloads of firmware should be unaffected as we=E2=80=99ll do an
-instantaneous DNS cut-over, but you may find your account has been
-disabled until the new servers are all online. You might also find a
-few minutes of download count logging has been lost during the
-transition. The transfer of data should take less than 10 minutes, but
-please be prepared that the migration might take up to several hours
-to be fully working. If anything goes seriously wrong we=E2=80=99ll reactiv=
-ate
-the old server and abandon the migration. I=E2=80=99ll send another
-announcement when we=E2=80=99ve done the cut-over and done all the required
-testing.
-
-Again, apologies for the disruption: If the migration goes smoothly
-then we=E2=80=99ll have a new scalable architecture that has redundancy acr=
-oss
-two datacenters and almost unlimited storage capacity. It also means
-we can deploy new LVFS versions daily without the few seconds of
-downtime that are sometimes noticed. The professional sysadmin team at
-the Linux Foundation can fix problems without everything relying on me
-being able to SSH into a server.
-
-We=E2=80=99ve been working on this for a few months, and tested migration m=
-ore
-than once. If something is not working tomorrow after about 1700 UTC
-please let me know off list.
-
-Richard
+Richard.
