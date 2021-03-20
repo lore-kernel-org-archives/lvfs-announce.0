@@ -1,19 +1,19 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
  h=mime-version:from:date:message-id:subject:to;
- bh=aeM3pEU02cejlZBMY18qN/r7SDYuV/9VLbepFJ6AWBQ=;
- b=e5jTAZphn78vyOvDqiPj3OL6r849a155R2KcIR9ot/UD1MV5Psfe9b4sCGuURo0wy5
- 7ZKuy8aD9lCADP4NZfYH5QxFbIXrgWWkq0JiycinhbZl+gxtI/Z3XHSqgQWUeG3KJjCU
- T22Hv8krGqPv9slRH6IxPEwi5aFJc8JarFt0nE/V47pL2ofyppUQToLtcMdTTFAr8yyi
- tFVRvv7x0QSCqrH6UB9AUibAySd4e8lmiWDpgik6q1mL6ACLOCfWH7h5Pjbo/T7VBl4A
- tVFpW+fDEadwQ5IeBkoxnvXaL61PYBsW/myPV3ZZLJABwdYc9CjGajqbW5+R+XIvNMrg
- bokQ==
+ bh=y5If8adHw87WOVORi10t4oLxLfgYDZAAe3E6oLl3sCQ=;
+ b=Bq9ZLZ6MISBjIcDRQpfPaSq9M1jfm3TcySkVVDqlitJG/QTv833cskO67Yx98CF0LY
+ M3WmGcOowOc1hKIJ7EvZWAGO1idzw6S7kycee9lj3goR/X5km0si77pID39dFEeqjQi0
+ QlI9OjGHQ/SJaGX1jlmOcZdAAS07A1CRqxeNmdZbCni+OUb7+lVegtP0qV74w9tJ1TmT
+ Odp/Hkxqq75tt2ybD7yyT9/CTwmHHzEPHP3kTNDJkIBhuy8FkL2DDZbTIkZfenUE7aU0
+ 0AjmBEEtZlMwTdFA05e2MuWrtQZt7sDYNRvJNIM6rpkUiFNI9b+JVr/2yFuiEkCqLfbu
+ sUJg==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Fri, 26 Feb 2021 08:40:46 +0000
-Message-ID: <CAD2FfiHmFXeqbXLZBiTF0xZmfV+Lo4zuKevqeA_0FOHczSdmmQ@mail.gmail.com>
+Date: Sat, 20 Mar 2021 17:44:37 +0000
+Message-ID: <CAD2FfiG4LMxyOuUaVR_7GXN6ekg5b94q_s0HQCY7kUvSSNHzEQ@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] Migrating legacy groups to vendor-id restricted (2)
+Subject: [Lvfs-announce] VINCE auto-issues
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
  features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>, 
@@ -27,29 +27,27 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-In September I announced I was making all the embargo remotes require
-a vendor ID. This happened as planned, and now I'm doing the same for
-the public remotes. See
-https://lists.linuxfoundation.org/pipermail/lvfs-announce/2020-September/000049.html
-for more information about what was required and why we're making the
-LVFS more secure.
+I've just enabled a new plugin on the LVFS which automatically adds
+VINCE issues to components where a matching CVE already exists.
+There's nothing you need to do, but if you see issues added to your
+component when firmware is signed then don't worry. The Component ->
+Issues screen will say something like "Added on 2021-03-20 17:10:34 by
+anon@fwupd.org" and that's because CERT already has a VU# issue for
+that CVE. You might also notice we now log the user, and the
+timestamp, for each added component issue.
 
-If you've accidentally forgotten to tell me your vendor IDs, or if you
-need additional vendor IDs added to your account please email me. I
-can make vendor-id changes immediately with no firmware or code
-changes required. If you get any errors while testing firmware like:
+In case you're interested, a VINCE ID is a superset ID that allows us
+to tie together the same issue, but where different OEMs are using
+different CVEs to track it. See
+https://www.sei.cmu.edu/news-events/news/article.cfm?assetId=641759
+for a good introduction. You can also add VINCE issues using <issue
+type="vince">257161</issue> in the metadata.xml or by adding VU#
+issues on the LVFS the same way you're adding INTEL-SA and CVE issues.
 
-Not compatible with vendor: failed predicate:
-[XXX:NEVER_GOING_TO_MATCH eq ATA:0x14A4]
-(for old versions of fwupd)
-
-Metadata has no vendor ID
-Not compatible with vendor ATA:0x14A4: got ATA:0x1523
-(for newer versions)
-
-...then please send me an email with the error message and the output
-of "fwupdmgr get-devices --verbose".
-
-Many thanks,
+In the future, we'll also be using VINCE to enforce the firmware
+embargo date for security issues, although we're waiting for new VINCE
+permissions to be created to make that possible. I'll email with more
+details about setting the restricted embargo timestamp when it's all
+working.
 
 Richard.
