@@ -1,19 +1,21 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:from:date:message-id:subject:to;
- bh=W1kBhRkKPNE/RRoCCTnu0NLWWyWVesmilvmbcgvwc+U=;
- b=QPeq3bkO/iLTy6VpmeNMI/9tK0xFg0/c0POso7WvoVhSEcrVG6IwR4qnCdHKQ99lcc
- 0KxgtXgrMHa8nnqUXEZ6464IZItthsr/dlMOE1Wry9i0tF6tEFysotlQeU0r7D+4NnuF
- 9jJZ449tCqsd6s4Ey2oNIo+CKeAs8/evhOVHhNhU4iHHdl+N8lPC++BDZ/mL0xDU+S7J
- V1cG0EkWtRBLcHtkJDm+q4IY48JyVbzwgtp/Vq/0JM392oP2BnjsSxjrxvgha5CStPTj
- 7wrNZr+VNcWWtoDgxRqAqOgfraPN4m9G1nPsozX/qgZrvkW+cdQFyxKRit7TGAuZCCQr
- SVBw==
+ h=mime-version:from:date:message-id:subject:to
+ :content-transfer-encoding;
+ bh=lnjei3gkrQe31DghRuJOBwPiGxX6ryV3a0CKGAfpLAc=;
+ b=m8WLxB56PDIYPkIg6Abzylw0Gwq17R24VpGybrFNqBQD/6kLE3M+gIBTqUQcMr3uuz
+ cTy/iLjtQi015om4qK54N2g54o7CeCy/ab147QZcdYW/MYdr7hFEJK64Kwuexm7IxDUt
+ qLS9KV/WMsUKTWJosOuEb8w1RGc8L2m3ifd0jToAoGOsR8MfeQ8uCweNqz2k9e8miqJ4
+ +zdUYv3YraTlGYlFz1rwHUGi2S7vw7AMORts8jj9mjn5vF47Xqgp4IXERYB9haVL++ac
+ VCeyFbK0+vpLEejUS0soPltoujl0yzDzMXnoIG/UIJ/T5Rihg0CrKLX1A50icLonDyqE
+ Tv7Q==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Tue, 22 Jun 2021 10:09:37 +0100
-Message-ID: <CAD2FfiEokh7GjgB6LkWUjrhPHaxonCkGX0_5PhRvrT2Tv4xo6A@mail.gmail.com>
+Date: Tue, 10 Aug 2021 12:03:02 +0100
+Message-ID: <CAD2FfiH_xanCJg3tTfr_eaNJe9WOHLtOq=RWJ1xgxPkATGSBRw@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] LVFS 1.3.2
+Content-Transfer-Encoding: quoted-printable
+Subject: [Lvfs-announce] Richard PTO for 2 weeks
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
  features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>, 
@@ -27,40 +29,28 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-As usual, most of these changes have been "live" for some time, but I
-thought it would be good to recap on some of the new things that you
-might have noticed. One highlight is the new "soft-requirement"
-feature which allows vendors to recommend that requirements are
-followed, but allowing users to ignore that suggestion if required
-with --force on the command line. It's only available on the
-as-yet-unreleased fwupd 1.6.2 so think twice before you start using
-the new feature. In general, hard requirements the user cannot ignore
-are preferred in almost all cases.
+I wanted to write a quick note to tell everyone that from Friday I=E2=80=99=
+ll
+be on vacation for two weeks in a place without working internet. I=E2=80=
+=99m
+planning to spend some time relaxing with my family, as recently I=E2=80=99=
+ve
+been working really hard for far too many hours in each day.
 
-1.3.2 (2021-06-22)
-==================
+For anything infrastructure related (e.g. LVFS is down!) you can
+contact jconway@linuxfoundation.org who may be able to help. I=E2=80=99m no=
+t
+expecting any problems as it=E2=80=99s all been working so well recently.
+Jordan isn=E2=80=99t able to on-board vendors, make changes to vendor accou=
+nts
+or do administrative changes, and I can do those on the 30th when I
+return back to civilization.
 
-This release adds the following features:
+We=E2=80=99ve also just hit 32 million downloads since we started the proje=
+ct,
+providing ~1.5 million updates a month now. We=E2=80=99re still growing at =
+35%
+year-on-year with 16 new vendors joining the LVFS in the last 12
+months. Those numbers we should all be proud of.
 
- * Add an optional PSIRT URL for each vendor
- * Add a plugin which uses uefi_r2 to add shard attributes
- * Add support for component soft-requirements
- * Allow exporting the embargoed firmware using PULP_MANIFEST
- * Allow searching for files by checksum on the internal dashboard
- * Allow vendor managers to purge firmware without asking an admin
- * Do not overwrite when resigning and use unique filenames for each revision
-
-This release fixes the following bugs:
-
- * Be more helpful when failing to load invalid XML
- * Dedupe the component requirements where allowed
- * Do not allow the update description to contain the firmware name
- * Do not autodecode content when mirroring using sync-pulp.py
- * Explicitly set the CDN Cache-Control to be 4 hours by default
- * Ask vendors to provide 10 useful release description words
- * Include the update images in the PULP_MANIFEST file
- * Resign any files that do not include the PKCS#7 certificate
-
-Comments and questions welcomed off-list.
-
-Richard.
+Richard
