@@ -1,21 +1,19 @@
 Return-Path: <hughsient@gmail.com>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:from:date:message-id:subject:to
- :content-transfer-encoding;
- bh=lnjei3gkrQe31DghRuJOBwPiGxX6ryV3a0CKGAfpLAc=;
- b=m8WLxB56PDIYPkIg6Abzylw0Gwq17R24VpGybrFNqBQD/6kLE3M+gIBTqUQcMr3uuz
- cTy/iLjtQi015om4qK54N2g54o7CeCy/ab147QZcdYW/MYdr7hFEJK64Kwuexm7IxDUt
- qLS9KV/WMsUKTWJosOuEb8w1RGc8L2m3ifd0jToAoGOsR8MfeQ8uCweNqz2k9e8miqJ4
- +zdUYv3YraTlGYlFz1rwHUGi2S7vw7AMORts8jj9mjn5vF47Xqgp4IXERYB9haVL++ac
- VCeyFbK0+vpLEejUS0soPltoujl0yzDzMXnoIG/UIJ/T5Rihg0CrKLX1A50icLonDyqE
- Tv7Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
+ h=mime-version:from:date:message-id:subject:to;
+ bh=96Gdcu2fRAhaBPrlnKOzuNgdj7u5MKSrAomGaNhK5Gc=;
+ b=Lml/+DkqAH5/RZe0x7q9DZganJKOLTViah+lfp2EWBM1uQzitb+pguLLz9K8DxKXM9
+ qelD+8x5DwDiZqK+PWkp4rDma2L8ot8zJ2paRtP82GxBan2YaeR6fWW32VIhqN0gSMHY
+ 8D7YhSgV7Jq1gVVsb01zSiJk47897X+XW0S13JMrJT8MnhtOxZibwqabiq/rCLIdFBUa
+ j0hMEjBuobBuKW1eflLfg1b5GbqP5Xx4Br4ljnDFZIJUOLkrqA5eiu5H9Vkx8hI89gQG
+ DsnoxdcF1VHxQ2ZTYdwD4dghHAFWDFVmyukgQhvHhBsw+GSS8HyWIHLkthya5oOta1Xa
+ TAnw==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Tue, 10 Aug 2021 12:03:02 +0100
-Message-ID: <CAD2FfiH_xanCJg3tTfr_eaNJe9WOHLtOq=RWJ1xgxPkATGSBRw@mail.gmail.com>
+Date: Wed, 29 Sep 2021 09:38:59 +0100
+Message-ID: <CAD2FfiH6GQWzuNig-TC+ibPL3-sz62qHvSubZZ_8qMvTgzyNUA@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Subject: [Lvfs-announce] Richard PTO for 2 weeks
+Subject: [Lvfs-announce] Larger firmwares on the LVFS
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
  features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>, 
@@ -29,28 +27,21 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-I wanted to write a quick note to tell everyone that from Friday I=E2=80=99=
-ll
-be on vacation for two weeks in a place without working internet. I=E2=80=
-=99m
-planning to spend some time relaxing with my family, as recently I=E2=80=99=
-ve
-been working really hard for far too many hours in each day.
+I've just deployed a new version of the LVFS that raises the allowed
+size of uploads to 1GB. A few devices (such as 5G modems) have
+firmwares larger than 100Mb and we needed to move most of the upload
+actions to the celery runners. Now we've done this, uploading large
+firmwares will now complete much faster but will not be available to
+edit for a few minutes while all the compressing and signing happens
+asynchronously. The only change to the UI is that there's now a
+"Previous Uploads" section in the "Upload Firmware" page, but in most
+cases this can just be ignored as the upload process will complete in
+a few seconds anyway. Any failed uploads will be deleted after 30
+days. There is a screenshot on
+https://gitlab.com/fwupd/lvfs-website/-/merge_requests/1099 for the
+curious.
 
-For anything infrastructure related (e.g. LVFS is down!) you can
-contact jconway@linuxfoundation.org who may be able to help. I=E2=80=99m no=
-t
-expecting any problems as it=E2=80=99s all been working so well recently.
-Jordan isn=E2=80=99t able to on-board vendors, make changes to vendor accou=
-nts
-or do administrative changes, and I can do those on the 30th when I
-return back to civilization.
+Uploads using the API are completely unchanged, and the action is
+completed synchronously as before. Any problems please let me know.
 
-We=E2=80=99ve also just hit 32 million downloads since we started the proje=
-ct,
-providing ~1.5 million updates a month now. We=E2=80=99re still growing at =
-35%
-year-on-year with 16 new vendors joining the LVFS in the last 12
-months. Those numbers we should all be proud of.
-
-Richard
+Richard.
