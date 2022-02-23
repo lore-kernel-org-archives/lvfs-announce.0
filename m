@@ -1,19 +1,22 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=mime-version:from:date:message-id:subject:to;
- bh=uOV49341yV+WtAic6dO4grwgJFb3NI1mbAb/nmloIFY=;
- b=Tf8iJnE8biLnNKxDLN/AOk8PQqNoSHQsFCw+5sWwfISRk62wLJ5NVGWA/TZ6ine4zx
- QpgUG09HLDjXfRwVehenzCUmeQbEZqYzXk2iI/nJY8SjR/YD4vT/bYjR+asVTUYP9WXH
- 6yllTTP1kJMt3vPo9gEe2ipKrq5nTvfIVcORN+1BGzXfRbiDk5UB2Kz5Nf2R8tzPj/B3
- 8rEo9PF07vXrsOHY7ziDiwdF/nWnwiB/G2roUN8Ltkludu0nk4BXdXrdOTI4E4BXQJ39
- OZFN1z04WfcHVLvlU3d27TKFi9OkWTWM+nLJnt+Boj0rOWWsSmUnKKKOPmCdZ9mSL8Rp
- EGvA==
+ h=mime-version:from:date:message-id:subject:to
+ :content-transfer-encoding;
+ bh=RcVYXl5hkAtR8E1+yohV0CdGFENXQgpACb81WYSDY10=;
+ b=gU7tddE8aCF/HDCClnRaCRX/x0jRDIp/Z8RgEWy9gE/zxgClmVZvGJT8mGOHfdFTID
+ eICxvNcO+uwvev6SxQxp2BcXmBNtc3cSquUP4+u2y4k34i7UDl4o0x0S5bfSK9DO0D3d
+ lB5jzwS2w3Ysv2xjMwxMEddxJAshoFDV/kXDNu2Jqk03HzpFNrMCNdoQu8fiR1EFtYJb
+ JbXIOUkioE1kaX+MOKui7yYGfXNDhZLyd+UCAy3RWSrMTdBosQwO2Juts4Or6zbTASh2
+ 46NlbMaZV+FVBP3crmuvopFlq42AhxAceoZFcvvc5yfO8B8djIBzJ4072HfajyBYoXHV
+ BIGA==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Tue, 25 Jan 2022 11:20:29 +0000
-Message-ID: <CAD2FfiEUDnxdW2Rbf=gB+ZHoohAdyVQXx=L8ogihAmn-yF3tuQ@mail.gmail.com>
+Date: Wed, 23 Feb 2022 13:56:05 +0000
+Message-ID: <CAD2FfiHqQU7hZgzCnKePp3mrPGDKa3ab94tx6sxzBtmX728b6g@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] LVFS Community Meeting: Alternate Branches
+Content-Transfer-Encoding: quoted-printable
+Subject: [Lvfs-announce] Peripheral device cryptographic verification
+	metadata
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
  features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>, 
@@ -27,53 +30,69 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-We normally only allow the silicon vendor, the ODM or the OEM to
-upload firmware for hardware, and only if that entity has legal
-permission to upload the file to the LVFS. The security model for
-fwupd relies on standardised registries like USB and PCI, along with
-immutable DMI information to ensure that only the correct vendors can
-ship firmware for their own hardware, and nothing else.
+Some LVFS protocols indicate the firmware contents are signed, for
+instance com.logitech.unfyingsigned is only used for hardware that
+does cryptographic verification of the firmware contents using a
+vendor public key. Some protocols we know are unsigned due to the
+design of the protocol, or the expected capabilities of the device,
+for instance com.microsoft.uf2 =E2=80=93 none of the devices are capable of
+much more than CRC16 or MD5, and certainly not fast enough to
+implement anything strong like AES or RSA-2048.
 
-This strict rule breaks down where the OEM responsible for the
-hardware considers the device end-of-life and so will no longer
-receive updates (even for critical security issues). There may also be
-a situation where there exists an alternate (not provided by the
-vendor) free software re-implementation of the proprietary firmware,
-which may be desired for licensing reasons.
+Some update protocols just transport the image to the target device
+and make no guarantee of the device firmware validation behaviour.
+Such =E2=80=9Cgeneric=E2=80=9D protocols include NVMe, ATA, Redfish, DFU an=
+d many
+others =E2=80=93 probably also including UEFI UpdateCapsule =E2=80=93 but s=
+ee below.
 
-In these situations we can now allow another legal entity to also
-upload firmware for the hardware, but with a few restrictions:
+We=E2=80=99ve decided for these generic =E2=80=9Ctransport=E2=80=9D protoco=
+ls to allow both
+fwupd quirks and the LVFS firmware to define if the device supports
+signed updates. The device integrity metadata can be set as part of
+the metainfo.xml file at upload time or set from the LVFS web console
+post-upload. The metadata is optional, but recommended. If omitted,
+the device firmware is indicated as neither signed or unsigned, and
+nothing is shown in the CLI tools.
 
-* The end user must manually and explicitly opt-in to the new firmware
-stream, perhaps using fwupdmgr switch-branch, with a suitable warning
-that there is no vendor support available and that the hardware
-warranty is now invalid. This means that the alternate firmware must
-set the device branch appropriately without any additional
-configuration.
+To do this, add this to the metainfo file:
+<custom>
+<value key=3D"LVFS::DeviceIntegrity">some-value-here</value>
+</custom>
 
-* The alternate firmware must not ship with any code, binaries or
-generated assets from the original hardware vendor (perhaps also
-including trademarks) unless written permission is provided in writing
-by the original hardware vendor.
+The allowed values for LVFS::DeviceIntegrity are:
 
-Some real world examples might be providing a Open Source BCM57xx GPL
-firmware for Broadcom network hardware, or providing a coreboot system
-firmware for a long-EOLed Lenovo X220 ThinkPad. In this instance, the
-LVFS may be the legal entity distributing the firmware, which is
-actually provided by a trusted contributor who has permissions to
-upload and hardware to test the update. In other cases another legal
-entity (like coreboot itself) or an individual trusted contributor may
-be considered the distributor.
+=E2=80=A2 signed : The firmware payload is verified on-device the payload
+using strong cryptography such as RSA-2048, AES or ECC. It is usually
+not possible to modify or flash custom firmware not provided by the
+vendor.
 
-In all cases the specifics should be discussed with the LVFS
-maintainers, as should any concerns by licensors or existing
-distributors.
+=E2=80=A2 unsigned: The firmware payload is unsigned possibly with a checks=
+um,
+but it is possible to modify and flash custom firmware.
 
-I've decided to make this functionality the topic of the first LVFS
-Community Meeting which is happening this Friday at 1700 GMT. See
-https://github.com/fwupd/fwupd/wiki/LVFS-Community-Meeting-2022-01-28
-for instructions. If you would like me to add you to the Google
-calendar invite please let me know. If you're not comfortable joining
-the Community Meeting I'm happy to get private feedback via email too.
+Note: If the device is doing XTEA, CRC32 or some other checksum for
+validation then it is considered unsigned, even if the hashing
+mechanism is secret or obfuscated. In this instance =E2=80=9Csigned=E2=80=
+=9D means
+that the device is doing cryptographically strong checks on either the
+deployment of the update, or on every boot.
 
-Richard
+At the moment we=E2=80=99re **not** adding this metadata for firmware deplo=
+yed
+using UEFI UpdateCapsule, although this might change in the future.
+When, and if it does change, I=E2=80=99ll send some more detailed instructi=
+ons
+about the requirements (e.g. BootGuard policy, OpenTitan, etc) and
+some more specific advice. For UEFI Capsule updates please do not set
+LVFS::DeviceIntegrity at all at the moment.
+
+If you=E2=80=99re unsure about anything (or if you want this information se=
+t
+client side in the quirk files), please ask me offlist and I=E2=80=99m happ=
+y
+to give advice as required.
+
+Thanks,
+
+Richard.
