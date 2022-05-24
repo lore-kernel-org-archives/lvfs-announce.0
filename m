@@ -1,19 +1,19 @@
 Return-Path: <hughsient@gmail.com>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
  h=mime-version:from:date:message-id:subject:to;
- bh=uBNwVtK2OEPLy8e6MgQQ13ZFJr1oWjdYn+mPlh0PVRU=;
- b=VRGb2//xx5YPq6+u2yNi8sYDrwFB8Jvvqa6jou9XbghSzbQuKGVuJ/K7oInZSCT6L5
- mfVMxF+Ww2Ha07fQV399SQvMtYGeKlDb9dFFazASfvpN8Eug+SM9NY8xJHSrcDRIBajX
- 3tExvXP9yCROZ9dgltw6jkFqbRSdl/yUJrlS1rChpUDrEvUaYi1siY9GseBwMOxsbWe0
- Va25v9s4gh3T4+wIZFnjg9gTE1/yErKJre3yE8q3SOhKXAux9iVsimT0RWssWezAZiHO
- 7081KMMuLw4TOkJRxyeTUGhfYY2NL94DjA0yAuO0545TekH1TxTqWgrjGsnq9OCjFzm4
- CCfQ==
+ bh=UpW9a383gOUdyrly36VwaNlFosbsGlOmBrOZGLlpE8g=;
+ b=mR/dEsURc2l4GQelitiiaxQGQh4ycGSxb5emKc3M1l1XlvPOrirxu4VPKbU7ByrV7X
+ dwdaqVlHW2/CjB4mp0q8zhoLiKMXBf2akgXkJ+WwZuP4Rc1p0LsgkXAQo0FIwLOECGX+
+ 9BzPxaOsS5IZK8wUpxjJVBS27JxgeZW8UArKwFTt4oT3/WaEEDuV9XUxAH6vg/DxGp8a
+ 9UXVNuR+ldDE8hXvcJAJOf8t1ZCOLPOM1o7hhezwJq8W2cBxu2o9atORSd+aVJRC8DwK
+ uy+l3enhcWXQp5adUoAQaTMjKh1umIhA3V0vOp8H/WbyXE13Z96/MZ/V/FNbu2saU6A0
+ Qdfw==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Wed, 27 Apr 2022 13:24:43 +0100
-Message-ID: <CAD2FfiG+Dy5PpYj2z6rpJyBX+nU5_sNM9P_dAjYYghUAxxzsew@mail.gmail.com>
+Date: Tue, 24 May 2022 10:19:56 +0100
+Message-ID: <CAD2FfiGBS3nKYabC7VsKU8MC72itXMSDp1BECq=vsMo+ZXSKBw@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] fwupd friendly firmware
+Subject: [Lvfs-announce] LVFS 1.4.0 -- also partial downtime for ~15 minutes
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
  features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>, 
@@ -27,22 +27,22 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-I want to make it easy for ODMs and OEMs to choose components that
-already have fwupd plugin support, and for that I'm proposing a
-specification called "fwupd friendly firmware". There is more
-information available on https://fwupd.org/lvfs/vendors/prodcerts --
-but the basic idea is that we list components with existing fwupd
-support so that the ODMs know what to choose to avoid having to write
-a new fwupd plugin. I'm being asked to recommend fwupd-compatible
-silicon all the time and this hopefully scales better than me replying
-to email.
+I've just tagged LVFS 1.4.0 -- which is mostly artificial as we've
+been using git snapshots on the production instance for some time now.
+The release highlights can be found here:
+https://lvfs.readthedocs.io/en/latest/news.html
 
-I'd like to include more hardware that I know we already have support
-for, and I'm sure it will be good for all involved to have as many
-devices listed as possible. There is more information and instructions
-available in the new documentation pages
-https://lvfs.readthedocs.io/en/latest/prodcert.html
+While the deployment is happening there will be a ~15 minute window
+where some ODMs will be unable to access firmware uploaded on behalf
+of another OEM as the database schema has slightly changed. Once the
+post-upgrade fsck check is completed then everything will be working
+exactly as before (and we've tested this on the QA instance). There
+will be no interruption to user downloads or automatic vendor uploads.
 
-Any questions or concerns, please let me know off-list.
+If you find you can't access a firmware you think you should be able
+to access -- go grab a coffee and it should work when you come back.
+As always, happy to answer questions on any of the new features, but
+please send email to lvfs-general@lists.linuxfoundation.org not this
+mailing list. Thanks.
 
 Richard.
