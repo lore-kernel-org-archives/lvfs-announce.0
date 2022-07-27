@@ -1,19 +1,23 @@
 Return-Path: <hughsient@gmail.com>
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp3.osuosl.org 6024360E4E
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp3.osuosl.org 976B160D75
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=mime-version:from:date:message-id:subject:to;
- bh=UpW9a383gOUdyrly36VwaNlFosbsGlOmBrOZGLlpE8g=;
- b=mR/dEsURc2l4GQelitiiaxQGQh4ycGSxb5emKc3M1l1XlvPOrirxu4VPKbU7ByrV7X
- dwdaqVlHW2/CjB4mp0q8zhoLiKMXBf2akgXkJ+WwZuP4Rc1p0LsgkXAQo0FIwLOECGX+
- 9BzPxaOsS5IZK8wUpxjJVBS27JxgeZW8UArKwFTt4oT3/WaEEDuV9XUxAH6vg/DxGp8a
- 9UXVNuR+ldDE8hXvcJAJOf8t1ZCOLPOM1o7hhezwJq8W2cBxu2o9atORSd+aVJRC8DwK
- uy+l3enhcWXQp5adUoAQaTMjKh1umIhA3V0vOp8H/WbyXE13Z96/MZ/V/FNbu2saU6A0
- Qdfw==
+ h=mime-version:from:date:message-id:subject:to
+ :content-transfer-encoding;
+ bh=priu3tEkHQYwi97EO6midskaC53k+IpZPhz+SC7/86w=;
+ b=DIHj7M4hyXWNGGD8HvDetERknws8i6NpZPrIKiUTaE3flJhWbpfMTUpVUYWXnRoJMZ
+ +hGqdq7Yiu1TnorEuX6M263huc/9s5ludZp83fRmVicR+w966THvTYXfrkz/4cx8KZwt
+ o5JtsDgruVcnIt17WQJDYFPnztoXh1YxjtnVjgNVxAa3+IV05Z7wYqBmnpq+Ypy/hup6
+ Nq+8bbHxA+WESwMAGTptz8G5stPlZtBT4gBBeVjP4YgubGYD9NeVWW3qwI8h7yRrPCOb
+ eL1ww7A5PefBN8rU+RYhxVfm+U4j5aVywv78Hdxdwz6MOmNIp1mfr4MCIpjncdYG6dWP
+ PEBA==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Tue, 24 May 2022 10:19:56 +0100
-Message-ID: <CAD2FfiGBS3nKYabC7VsKU8MC72itXMSDp1BECq=vsMo+ZXSKBw@mail.gmail.com>
+Date: Wed, 27 Jul 2022 17:35:09 +0100
+Message-ID: <CAD2FfiHk9MxC42i8RJaZZ_4mh31C8ARJD1qdHYWsH5+5_boabg@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] LVFS 1.4.0 -- also partial downtime for ~15 minutes
+Content-Transfer-Encoding: quoted-printable
+Subject: [Lvfs-announce] Away from 2022-08-02 until 2022-08-22
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
  features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>, 
@@ -27,22 +31,14 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-I've just tagged LVFS 1.4.0 -- which is mostly artificial as we've
-been using git snapshots on the production instance for some time now.
-The release highlights can be found here:
-https://lvfs.readthedocs.io/en/latest/news.html
+Next week I=E2=80=99m going to be on holiday with my family for just over t=
+wo
+weeks, and hopefully, far far away from the Internet. If anyone needs
+any LVFS administrator actions or have any pending questions or
+concerns, please send me an email this week. I=E2=80=99ll reply to all othe=
+r
+emails when I return. I know this is a long time to be away, but the
+LVFS is in good shape, and there have been no infrastructure problems
+for a long time now.
 
-While the deployment is happening there will be a ~15 minute window
-where some ODMs will be unable to access firmware uploaded on behalf
-of another OEM as the database schema has slightly changed. Once the
-post-upgrade fsck check is completed then everything will be working
-exactly as before (and we've tested this on the QA instance). There
-will be no interruption to user downloads or automatic vendor uploads.
-
-If you find you can't access a firmware you think you should be able
-to access -- go grab a coffee and it should work when you come back.
-As always, happy to answer questions on any of the new features, but
-please send email to lvfs-general@lists.linuxfoundation.org not this
-mailing list. Thanks.
-
-Richard.
+Richard
