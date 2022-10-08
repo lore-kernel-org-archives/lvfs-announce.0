@@ -1,21 +1,23 @@
 Return-Path: <hughsient@gmail.com>
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp1.osuosl.org 263CB827C5
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp1.osuosl.org 4DF34826C2
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp3.osuosl.org 739B160AD6
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp3.osuosl.org 244E3605A3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
- h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
- :date; bh=zwiF93ccSq+aPponlT7EzTunvcarxy2et4uyJwbMutA=;
- b=kEqbrRWWt4G35zE3UBEHc6DhF30AxQmiw+pfoM7Q1AEO+HquATSBD0J+2u/4MjGQS1
- 99eu4dSpQoeLCCeP98e1I+WHPkju+QzeMb89uKFyhTnWn703big/ysGMx0MrGr3pD2mz
- vBEYi0vDeOBRzGdGwTwl7jmTFpYVbPNI63Kx/RB6mHSEAO/hqIX1SH6AHq6yZR64rqXk
- mKouXKCKZ4m3kPJLN3EWzzIBsPZkjeNvu/rbDlUEh4oPODPm0VkPtegFrU1w+t0YoJwP
- vZ2lv6XuKfudrpJ9spIUaJD4KecIOdHnje27+JmiRooYF+yn+q7QqKUOXhvCoEPw0WZH
- 9Fwg==
+ h=content-transfer-encoding:to:subject:message-id:date:from
+ :mime-version:from:to:cc:subject:date:message-id:reply-to;
+ bh=oe7XApsNZrLunYaXVqXPQCGZVFcjDdnCWuaaz7iNH4s=;
+ b=WehnPmu8upKO6lrJpCG1DwBC9+HDy/y45DaRUQkeOhZB9UOD/qwr0d5snKY8A32HQD
+ iD9AMJI2/AW1vlPKIfFkwCEicsBoXA6jeXs3c+h+kjpdHCBxuWy9ZciJC0ClG+HlCScc
+ KTaCO+rjwzXV0KUaMmQSqib8JcAjIqmIz/YZCNBY9Mg6Jhpk2jb+BA4E6EXF+EyX2jpD
+ XJz4bGHNNVX8N04CHglzIbLPpeSByVTFxkUWF9gLTWGqyeLSdaDKf6aZ7LBHpwvOgrjN
+ nV21kkurP1zrNX7Txc1wXph3IKLsyXX1HYFzMAlpMtyDcwGSIrX1F7/RR48hsUCi/Be/
+ Iqbw==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Tue, 4 Oct 2022 13:52:46 +0100
-Message-ID: <CAD2FfiGoHJkDYCp6U2iY7CsL7SH0RuPvmDA791ebq_PUve6zDQ@mail.gmail.com>
+Date: Sat, 8 Oct 2022 13:20:10 +0100
+Message-ID: <CAD2FfiEDhVpFWNLUQouWtOiGVC6=U82UgY60VyZrq4hG7BL+-Q@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] Putting warnings into the update description
+Content-Transfer-Encoding: quoted-printable
+Subject: [Lvfs-announce] Adding SBoM metadata to firmware images
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
  features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>, 
@@ -29,61 +31,98 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-I've just deployed a new LVFS version that enforces something that has
-been inferred for some time. You now cannot put text like:
+I=E2=80=99m going to soon merge a pull request which indicates to end users
+which firmware contains a Software Bill of Materials. You can see a
+screenshot in https://gitlab.com/fwupd/lvfs-website/-/merge_requests/1376
 
-* Do NOT turn off your computer or remove the AC adapter while update
-is in progress
-* Do not turn off your computer or remove the power adaptor while the
-update is in progress
-* Do not restart your computer while the update is in progress.
+Why is SBoM important?
 
-..into the update description OR the post-install update dialog. This
-warning is now added automatically and specified per-protocol, which
-allows us to:
+* The US government tells everyone it is
+* Soon the US government (via an anticipated updated Executive Order)
+is going to make a SBoM a _hard requirement_ for software (including
+device firmware) sold to the US government
+* It is probably a good thing to provide to end-users for security
 
- * Fix the 17 (!) different versions of this string in the 678 update
-descriptions that use a variant of it
- * Move the release-notes warning text to a post-update pre-reboot
-warning *modal dialog* for firmware that depends on a new enough fwupd
-version
- * Append a standardized and reviewed string to the release notes for
-firmware that does not depend on a fwupd version >= 1.4.5
- * Translate the warning text automatically in the front-end for
-future fwupdmgr and gnome-software/gnome-firmware versions -- which
-means that users who don't speak English are provided the warning in a
-language that they understand.
+So what do I want you to do?
 
-I've also added a fsck action which is running now which removes all
-17 variants of the existing message strings from all firmware as we're
-going to use the per-protocol standardized one in all cases.
+Some vendors are already shipping SBoM metadata, and for those of you
+that are, I really appreciate you being proactive with this and no
+further action is required.
+For the other vendors you need to start providing this data otherwise
+you might have to scramble in the future. I should stress that SBoM
+should be a requirement for ALL firmware, e.g. mouse, radio-receiver,
+modem, gamepad =E2=80=93 not just UEFI system firmware.
 
-No action is required; everything should continue to work as before,
-but I figured I should let everyone know. As a reminder other strings
-which are not appropriate for the update release details are:
+Okay, so we have to do something!
 
-* Telling the user scary things that are not quite true: e.g. "Your
-computer may not properly function until you shut down or reboot PC."
-* Including what other products also contain this hardware e.g.
-"Supported Product Scope : Foo, Bar, Baz"
-* Including sections, with no content, e.g. "This update fixes the
-following important problems: Nothing"
-* Including confusing information that isn't needed before the update
-is deployed, e.g. "The computer shall be restarted after updating
-firmware completely."
+I want you to include the SBoM metadata in the next version of your
+firmware binary. Let's do an example for a fictitious mouse:
+Lets create an example.ini file:
 
-We're now distributing more than 5 MILLION UPDATES A MONTH on the
-LVFS, and the #1 feedback from end users is that the update
-descriptions are either incomplete, difficult to understand or just
-completely missing. If we're showing text to millions of users then we
-HAVE to work harder on the information we're providing them. I don't
-think it's appropriate to name and shame vendors that use update
-descriptions like "Addresses Misc Issues" but users really are
-noticing which vendors care and which don't. I'm happy to keep working
-on abstracting out functionality like client-side translated warnings,
-but I do need some help from the OEMs/ODMs and IBVs to provide high
-quality release notes.
+    [uSWID]
+    tag-id =3D acbd84ff-9898-4922-8ade-dd4bbe2e40ba
+    software-name =3D Runtime
+    software-version =3D 1.2.3
+    version-scheme =3D multipartnumeric
+    product =3D MN100
+    summary =3D MN100 Left Handed Mouse
+    colloquial-version =3D b2ed6f1ed8587bf01a2951d74512a70f1a512d38
 
-If anyone has any questions or concerns please let me know.
+    [uSWID-Entity:TagCreator]
+    name =3D Hughski Limited
+    regid =3D hughski.com
+    extra-roles =3D SoftwareCreator
 
-Richard.
+$ pip install uswid
+$ uswid --load example.ini --save ./blob.uswid --compress
+
+The tag ID is either a random UUID, or a string, e.g. =E2=80=9Cmn100-runtim=
+e=E2=80=9D.
+The ID should be unique enough to identify the internal firmware part,
+so you=E2=80=99d use the same tag-id for version 1.2.4 of the firmware on t=
+he
+next release, but NOT for the MN900 model, if you see what I mean. The
+tag ID only actually needs to be unique within the individual SBoM,
+and the LVFS isn't comparing them between uploads.
+
+The colloquial-version should be the version control hash of the
+source that was used to build the firmware blob =E2=80=93 but like a lot of
+the other fields =E2=80=93 it is optional. Also note that the firmware does=
+n=E2=80=99t
+have to be public; the colloquial-version can just be a hash value
+that=E2=80=99s only really useful as an internal employee. See
+https://github.com/hughsie/python-uswid/blob/main/README.md for a lot
+more help on each field.
+
+Then once you have generated a blob.uswid file (or whatever filename)
+it can then be included into the firmware binary blob itself. This can
+either be included in free space somewhere (at any offset) or included
+into the source code or into the DATA section by the linker. The only
+requirement is that the uSWID blob is unmodified and contiguous, i.e.
+not split across pages or sections within the firmware artefact.
+Remember that you might also need multiple ini files if you have a
+bootloader or radio component; each generated lump of firmware from a
+different entity or source-tree needs to be described with an accurate
+SoftwareCreator so we know where it came from. If this makes you
+nervous (e.g. you don't want people to know that Broadcom provides
+your radio firmware) then ask me for more details as there's a way to
+mask this from prying eyes.
+
+Ideally, the example.ini is going to be auto-generated by the firmware
+build system (as it can then auto-include dependencies into the SBoM),
+although hand-generating it is fine too. If you then upload this new
+firmware to the LVFS, it searches for the uSWID blob and if found, an
+HTML and XML SWID download becomes available. Most importantly, the
+little =E2=80=9Ccross=E2=80=9D turns into a =E2=80=9Ctick=E2=80=9D.
+
+If you already include a SBoM in a non-uSWID (but open-access format)
+also let me know and I'll add a parser to the LVFS so the tick
+appears. There is also tooling for uSWID/coSWID in other languages
+too, e.g. golang if that would be easier for you to integrate -- I
+also don't mind if you write the uSWID blob using something entirely
+custom; the specification is fully open.
+
+Any questions (off list) most welcome, although a lot of them are
+going to be covered in the uSWID README. Thanks.
+
+Richard
