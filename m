@@ -1,23 +1,24 @@
 Return-Path: <hughsient@gmail.com>
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp3.osuosl.org 739B160AD6
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp3.osuosl.org 244E3605A3
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp2.osuosl.org 642DE40459
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp2.osuosl.org A113340436
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20210112;
  h=content-transfer-encoding:to:subject:message-id:date:from
  :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=oe7XApsNZrLunYaXVqXPQCGZVFcjDdnCWuaaz7iNH4s=;
- b=WehnPmu8upKO6lrJpCG1DwBC9+HDy/y45DaRUQkeOhZB9UOD/qwr0d5snKY8A32HQD
- iD9AMJI2/AW1vlPKIfFkwCEicsBoXA6jeXs3c+h+kjpdHCBxuWy9ZciJC0ClG+HlCScc
- KTaCO+rjwzXV0KUaMmQSqib8JcAjIqmIz/YZCNBY9Mg6Jhpk2jb+BA4E6EXF+EyX2jpD
- XJz4bGHNNVX8N04CHglzIbLPpeSByVTFxkUWF9gLTWGqyeLSdaDKf6aZ7LBHpwvOgrjN
- nV21kkurP1zrNX7Txc1wXph3IKLsyXX1HYFzMAlpMtyDcwGSIrX1F7/RR48hsUCi/Be/
- Iqbw==
+ bh=IEmk9pAMLbebOE7fNnHzVkPPPmDldVvWKF3o/caaVtg=;
+ b=o8kpXmYFC4BD9fQ3m8XWXd233b3f7OzE6tBOekj0fNFOTEuOHSb+P2KFwLbJxn7O3H
+ U/VMU6gcSq+GNNHxqoFkz6DKzIUni+6rqgEjFP7enlWysTYQFm3HT/YyG7pv+zLTfLqG
+ dPHtM3sZzDICr7vWDD2XKVGYJMqqmg8GTyZy5EXzcmZcYRZgAu9SvvWEg20t4Lfx8e14
+ PAPSYbcv4qXZTAxUPcs/uikSxRGisiT2ynbG/CB0YdY+HGagdIchIoLZ7l6uzdSOiNHU
+ CpxTl8qWYPEelpSGuzb2+QZJYJgOOfp67dLSIY+qGRjEdoRtXOjcvYEgWbddaqrHvuhd
+ vhrQ==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Sat, 8 Oct 2022 13:20:10 +0100
-Message-ID: <CAD2FfiEDhVpFWNLUQouWtOiGVC6=U82UgY60VyZrq4hG7BL+-Q@mail.gmail.com>
+Date: Fri, 25 Nov 2022 09:47:30 +0000
+Message-ID: <CAD2FfiHvrBAmNpMxLDGYr7vd1ZMqtQbr+vxNw1GJVCXAnCccrA@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Subject: [Lvfs-announce] Adding SBoM metadata to firmware images
+Subject: [Lvfs-announce] Please upload a signed report before pushing to
+	LVFS stable
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
  features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>, 
@@ -31,98 +32,95 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-I=E2=80=99m going to soon merge a pull request which indicates to end users
-which firmware contains a Software Bill of Materials. You can see a
-screenshot in https://gitlab.com/fwupd/lvfs-website/-/merge_requests/1376
+As the LVFS edges towards 80 million firmware downloads we need to
+continue to think about scaling up to the next order of magnitude. We
+want to push more updates to more devices, faster, and at the same
+time increase the quality of updates delivered. At the moment the
+success rate for delivering updates is about 99.97%, which sounds
+great until you calculate what 0.03% of 80 million is.
 
-Why is SBoM important?
+As well as fixing the =E2=80=9Coops I pushed the wrong firmware for the wro=
+ng
+device=E2=80=9D problem we also want to fix the scaling problem. At the mom=
+ent
+various QA teams test each firmware update on the actual target
+device, which is something that doesn=E2=80=99t scale as we=E2=80=99ve blow=
+n past 1000
+supported devices a long time ago. I=E2=80=99m no longer testing all the
+different plugins for each fwupd release as this was taking tens of
+hours to unplug and plug different devices, chargers, docks etc. I
+know Google also does semi-automated testing like this for ChromeOS
+for WWCB devices but even that doesn=E2=80=99t scale up to thousands of
+devices.
 
-* The US government tells everyone it is
-* Soon the US government (via an anticipated updated Executive Order)
-is going to make a SBoM a _hard requirement_ for software (including
-device firmware) sold to the US government
-* It is probably a good thing to provide to end-users for security
+The only thing we can do is push the onus of testing onto the firmware
+uploader, which is hopefully _already_ testing the firmware before
+pushing it to millions of people. I now need the vendors uploading
+firmware to actually make testing a formal part of the =E2=80=9Cput files o=
+n
+the LVFS=E2=80=9D process, and to attest that the process was done. The way
+we=E2=80=99ve been doing this for the last 2 years is with a firmware =E2=
+=80=9Creport=E2=80=9D
+and this is something that tens of thousands of users, and a few dozen
+vendors are already doing.
 
-So what do I want you to do?
+I=E2=80=99m soon going to merge some new deliberately scary warning dialogs=
+ to
+the LVFS https://gitlab.com/fwupd/lvfs-website/-/merge_requests/1382
+for vendors that want to push firmware to the stable without uploading
+a report. As a reminder, an anonymous report can be uploaded by
+=E2=80=9Cfwupdmgr update=E2=80=9D and then =E2=80=9Cfwupdmgr report-history=
+=E2=80=9D =E2=80=93 we ask all
+Linux users to upload the same kind of report even if they do
+=E2=80=9Cfwupdmgr get-updates=E2=80=9D after the update has completed. Even=
+ better
+would be for the uploader to sign the report, so we know that it was
+the uploader that performed the testing rather than some random
+person.
 
-Some vendors are already shipping SBoM metadata, and for those of you
-that are, I really appreciate you being proactive with this and no
-further action is required.
-For the other vendors you need to start providing this data otherwise
-you might have to scramble in the future. I should stress that SBoM
-should be a requirement for ALL firmware, e.g. mouse, radio-receiver,
-modem, gamepad =E2=80=93 not just UEFI system firmware.
+It takes two minutes to set up =E2=80=9Csigned reports=E2=80=9D by followin=
+g the steps
+in https://lvfs.readthedocs.io/en/latest/testing.html#signed-reports =E2=80=
+=93
+but the simple version is:
+    =E2=80=A2 Log into the LVFS as your user
+    =E2=80=A2 Click the =E2=80=9Cperson icon=E2=80=9D on the top right, or =
+click
+https://fwupd.org/lvfs/profile
+    =E2=80=A2 Click the =E2=80=9CUpload Certificate=E2=80=9D button in the =
+=E2=80=9CClient Certificates=E2=80=9D section
+    =E2=80=A2 Navigate to /var/lib/fwupd/pki and upload client.pem on each
+machine you're using for testing (you can upload multiple certificates
+for different computers)
+    =E2=80=A2 When uploading reports, instead of =E2=80=9Cfwupdmgr report-h=
+istory=E2=80=9D use
+=E2=80=9Cfwupdmgr report-history --sign=E2=80=9D and then authenticate when=
+ prompted
+    =E2=80=A2 If you=E2=80=99ve already uploaded reports without the --sign=
+ flag, you
+can use =E2=80=9Cfwupdmgr report-history --sign --force=E2=80=9D to re-uplo=
+ad the same
+report to the LVFS
 
-Okay, so we have to do something!
+There are a lot more details in
+https://lvfs.readthedocs.io/en/latest/testing.html#signed-reports
+including screenshots. The report will also include what OS and
+platform you=E2=80=99re testing on, so if you=E2=80=99re telling Red Hat yo=
+u=E2=80=99re
+testing on RHEL 9, and telling Google you=E2=80=99re testing on ChromeOS yo=
+u
+need to make sure that=E2=80=99s 100% true :)
 
-I want you to include the SBoM metadata in the next version of your
-firmware binary. Let's do an example for a fictitious mouse:
-Lets create an example.ini file:
+I=E2=80=99m going to start enforcing this for newly added protocols and the=
+n
+in several months time also make this a hard requirement for existing
+protocols like UEFI capsules and NVMe.
 
-    [uSWID]
-    tag-id =3D acbd84ff-9898-4922-8ade-dd4bbe2e40ba
-    software-name =3D Runtime
-    software-version =3D 1.2.3
-    version-scheme =3D multipartnumeric
-    product =3D MN100
-    summary =3D MN100 Left Handed Mouse
-    colloquial-version =3D b2ed6f1ed8587bf01a2951d74512a70f1a512d38
+I=E2=80=99m happy to answer questions and queries off-list. Please share th=
+is
+email with your respective teams, and please convey both how important
+and how simple this workflow change will be.
 
-    [uSWID-Entity:TagCreator]
-    name =3D Hughski Limited
-    regid =3D hughski.com
-    extra-roles =3D SoftwareCreator
+Thanks.
 
-$ pip install uswid
-$ uswid --load example.ini --save ./blob.uswid --compress
-
-The tag ID is either a random UUID, or a string, e.g. =E2=80=9Cmn100-runtim=
-e=E2=80=9D.
-The ID should be unique enough to identify the internal firmware part,
-so you=E2=80=99d use the same tag-id for version 1.2.4 of the firmware on t=
-he
-next release, but NOT for the MN900 model, if you see what I mean. The
-tag ID only actually needs to be unique within the individual SBoM,
-and the LVFS isn't comparing them between uploads.
-
-The colloquial-version should be the version control hash of the
-source that was used to build the firmware blob =E2=80=93 but like a lot of
-the other fields =E2=80=93 it is optional. Also note that the firmware does=
-n=E2=80=99t
-have to be public; the colloquial-version can just be a hash value
-that=E2=80=99s only really useful as an internal employee. See
-https://github.com/hughsie/python-uswid/blob/main/README.md for a lot
-more help on each field.
-
-Then once you have generated a blob.uswid file (or whatever filename)
-it can then be included into the firmware binary blob itself. This can
-either be included in free space somewhere (at any offset) or included
-into the source code or into the DATA section by the linker. The only
-requirement is that the uSWID blob is unmodified and contiguous, i.e.
-not split across pages or sections within the firmware artefact.
-Remember that you might also need multiple ini files if you have a
-bootloader or radio component; each generated lump of firmware from a
-different entity or source-tree needs to be described with an accurate
-SoftwareCreator so we know where it came from. If this makes you
-nervous (e.g. you don't want people to know that Broadcom provides
-your radio firmware) then ask me for more details as there's a way to
-mask this from prying eyes.
-
-Ideally, the example.ini is going to be auto-generated by the firmware
-build system (as it can then auto-include dependencies into the SBoM),
-although hand-generating it is fine too. If you then upload this new
-firmware to the LVFS, it searches for the uSWID blob and if found, an
-HTML and XML SWID download becomes available. Most importantly, the
-little =E2=80=9Ccross=E2=80=9D turns into a =E2=80=9Ctick=E2=80=9D.
-
-If you already include a SBoM in a non-uSWID (but open-access format)
-also let me know and I'll add a parser to the LVFS so the tick
-appears. There is also tooling for uSWID/coSWID in other languages
-too, e.g. golang if that would be easier for you to integrate -- I
-also don't mind if you write the uSWID blob using something entirely
-custom; the specification is fully open.
-
-Any questions (off list) most welcome, although a lot of them are
-going to be covered in the uSWID README. Thanks.
-
-Richard
+Richard.
