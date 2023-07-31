@@ -1,24 +1,23 @@
 Return-Path: <hughsient@gmail.com>
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp3.osuosl.org 0545661021
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp3.osuosl.org 662A160D52
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp2.osuosl.org F1090404C2
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp2.osuosl.org 1FD4940105
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20221208; t=1688657434; x=1691249434;
- h=content-transfer-encoding:to:subject:message-id:date:from
- :mime-version:from:to:cc:subject:date:message-id:reply-to;
- bh=QwxRH35HLbuUXujfIAYXJLxjVPL4FPvVTHtHIinxGtI=;
- b=dne30xTA/SHVLW9MgknzYDlZSaeEC+fGwWTktT1529ZAAd5p6LjLyr1rj2PeLR/zgV
- 3MA5z5AMazwZSkcdcHc5NRXBAmpgavL+7/wUUx1Uc4U0V7dGM1SXxefyBdnpXqpx3X0l
- fN2S1KDKpHtnnKKwlBWx1RPRaf9Mu7/D1YDEd7BYhsMYD6nQHqwz2BuNTEDhj4H3tk7k
- RbCiy+1FCySU+VFmglzDxR5E14R41lrRLs8jAls5DHwZz3lG2FyUGYVUB7oNEwisTq+R
- MpO0baEpfgnr05HPLKrPovP77tMzP9qFqU4YV6G1hCPk61HTm1pP709WfVPo2TRLkqC2
- cj4g==
+ d=gmail.com; s=20221208; t=1690818387; x=1691423187;
+ h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+ :date:message-id:reply-to;
+ bh=Viwvp2QhnUgql5r/WE/l6DR9pLmDTGW0H85aKfRcjj0=;
+ b=WHdNFGwgCiTZ/7BIgweSxg+5hl0eUJe+wN+QtHvTkVqxvdId0pxTQnG3ZtUeJ1URI8
+ yLEdxOGS8s2WbeA7QRPY7+msVoxkR6BGWkfGr0XW+CYZby2enkg7j2THLI5/wobJs9gQ
+ 0J3F8vTGFV96E+PBr1Ue01qksGjHXkaN+t2Cm/uo29Tq+fEtsYSx3WNtpdSoiXosBtJx
+ g9UVLfyg0We38umX7kU/QsvVq7wgIThM2bq1Fu6l3G6Br9AAZWSMV3iK3+tAaQL+RG6g
+ 69KzDhrDOeMn1DOuUBl0ZX7vo/tuq07peqwMHSGFrAToCdNer5dVliQvx6RWZjPtPLgv
+ 7I7A==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Thu, 6 Jul 2023 16:30:21 +0100
-Message-ID: <CAD2FfiGRfyDrufM2qOEhya1uxCy4d4zAq_Z8FWT5fngPtpZGXQ@mail.gmail.com>
+Date: Mon, 31 Jul 2023 16:46:15 +0100
+Message-ID: <CAD2FfiFoZpk+um5==uwF34bFNTKKZFm_e92UDROPOFMadSy4_w@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Subject: [Lvfs-announce] Remote Metadata XML Rebuilding
+Subject: [Lvfs-announce] PTO 7 days
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
  features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>, 
@@ -32,27 +31,12 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-tl;dr: Metadata is going to be rebuilt less frequently.
+I'm going to be on holiday with my family for the next 7 days -- the
+LVFS is working well and I don't have any concerns. If anything
+unexpected breaks please send me an email or open an issue[1] and I'll
+fix it as soon as possible. Anything non-urgent I'll address when I
+return.
 
-I wanted to let you know about a change I=E2=80=99m going to make to the LV=
-FS
-in the next hour or so. At the moment metadata is being rebuilt after
-the firmware is re-signed. This takes seconds for smaller vendors, a
-few minutes for the larger embargo remotes and several tens of minutes
-for testing/stable. This leads to the =E2=80=9Clatest=E2=80=9D metadata bei=
-ng
-invalidated on the CDN multiple times per hour on average and means
-we=E2=80=99re not using the CDN effectively. This also causes problems when
-syncing when using the PULP_MANIFEST as the content of the remote can
-have changed before the mirror has finished syncing.
+Richard.
 
-So, to reduce load, locking contention and bandwidth I=E2=80=99m going to s=
-et
-the LVFS to only rebuild the embargo remotes every 1h and the public
-testing/stable remotes every 4h. This means you might need to wait a
-little while from testing using the public remotes after pushing to
-testing. During this time the firmware is available in the old embargo
-remote =E2=80=93 so it might be a perfect time to do that end-to-end testin=
-g.
-
-Richard
+[1] https://gitlab.com/fwupd/lvfs-website/-/issues
