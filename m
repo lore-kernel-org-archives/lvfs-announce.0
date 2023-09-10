@@ -1,23 +1,24 @@
 Return-Path: <hughsient@gmail.com>
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp2.osuosl.org F1090404C2
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp2.osuosl.org 1FD4940105
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp1.osuosl.org 0A805813D6
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp1.osuosl.org 5B66B813D5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20221208; t=1690818387; x=1691423187;
+ d=gmail.com; s=20221208; t=1694327716; x=1694932516;
+ darn=lists.linuxfoundation.org; 
  h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
  :date:message-id:reply-to;
- bh=Viwvp2QhnUgql5r/WE/l6DR9pLmDTGW0H85aKfRcjj0=;
- b=WHdNFGwgCiTZ/7BIgweSxg+5hl0eUJe+wN+QtHvTkVqxvdId0pxTQnG3ZtUeJ1URI8
- yLEdxOGS8s2WbeA7QRPY7+msVoxkR6BGWkfGr0XW+CYZby2enkg7j2THLI5/wobJs9gQ
- 0J3F8vTGFV96E+PBr1Ue01qksGjHXkaN+t2Cm/uo29Tq+fEtsYSx3WNtpdSoiXosBtJx
- g9UVLfyg0We38umX7kU/QsvVq7wgIThM2bq1Fu6l3G6Br9AAZWSMV3iK3+tAaQL+RG6g
- 69KzDhrDOeMn1DOuUBl0ZX7vo/tuq07peqwMHSGFrAToCdNer5dVliQvx6RWZjPtPLgv
- 7I7A==
+ bh=aBEDjm0bCFGgnl5yL2KOJAYOsAxGbQJVQYHZPkQAuX0=;
+ b=UJQLkyHDi3ql27YG9KpMO8i8o9Jp9NlcuqIdjBwy3VWzcc4CwDvT0BwWKAQDeEWRHY
+ JBL+C6E6Iq7CXOWb6teZ+uaLM9u2ePrbhgwLtl0Od/p4TAAnMle/pBjHi6WEmbMxP0W8
+ +lq4Mse9RxynkuqDfG/ElIekowkV6lbU0iqUzAaU28oc0+rH6aotxAXTiaR3pnw5+gJC
+ z+W32rDIvfWzFy9n1hBKONprPZj11OLYntcRkTmQFnnokFs82AMzXEcW796oJl5/j9qF
+ aB7gSlTUpZ6CtOxNmb52tdJSBMWDvp6R1qsguERmHG+2CTs5ozL0hJbf+JBbjznt/hBz
+ qw1g==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Mon, 31 Jul 2023 16:46:15 +0100
-Message-ID: <CAD2FfiFoZpk+um5==uwF34bFNTKKZFm_e92UDROPOFMadSy4_w@mail.gmail.com>
+Date: Sun, 10 Sep 2023 07:35:04 +0100
+Message-ID: <CAD2FfiF4smL7X83p6H5FB0f-smAkZJTSKqFsy=b80kYDXwJ8sg@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] PTO 7 days
+Subject: [Lvfs-announce] Requiring fwupd >= 1.4.x?
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
  features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>, 
@@ -31,12 +32,30 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-I'm going to be on holiday with my family for the next 7 days -- the
-LVFS is working well and I don't have any concerns. If anything
-unexpected breaks please send me an email or open an issue[1] and I'll
-fix it as soon as possible. Anything non-urgent I'll address when I
-return.
+I'm thinking of disabling LVFS/fwupd updates for #fwupd versions <
+1.4.5 to be able to delete quite a lot of compatibility complexity on
+the LVFS. At the moment we support every fwupd client supported since
+1.1.0 which was released on 11th July 2018.
+
+The only distros this would affect are:
+
+* Debian Buster (went EOL over a year ago)
+* RHEL-7 (EOL, and EUS is not available for fwupd).
+* SUSE SLE 15 SP2 (EUS ends next year, but they're okay rebasing to a
+newer fwupd version)
+* Ubuntu 18.04 LTS (now out of standard support, but in EUS with Ubuntu Pro)
+
+Looking at the stats on the LVFS, very few people (as in less than
+10/day) are using the first three, but a few thousand per day are
+still using Ubuntu 18.04 to update firmware.
+
+As a reminder, the only branches that are getting security fixes and
+semi-regular releases are 1.7.x, 1.8.x and 1.9.x -- and so using 1.2.x
+(on 18.04 LTS) is not at all supported by upstream fwupd. That said, I
+don't want to upset any vendors that have customers paying for Ubuntu
+Pro and expecting firmware updates to work, or if there are any OEMs
+using 18.04 LTS for validation.
+
+If this affects you please let me know, off-list please. Thanks!
 
 Richard.
-
-[1] https://gitlab.com/fwupd/lvfs-website/-/issues
