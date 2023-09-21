@@ -1,24 +1,24 @@
 Return-Path: <hughsient@gmail.com>
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp1.osuosl.org 0A805813D6
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp1.osuosl.org 5B66B813D5
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp2.osuosl.org BC82340114
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp2.osuosl.org ECCCE4002B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20221208; t=1694327716; x=1694932516;
+ d=gmail.com; s=20230601; t=1695299072; x=1695903872;
  darn=lists.linuxfoundation.org; 
  h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
  :date:message-id:reply-to;
- bh=aBEDjm0bCFGgnl5yL2KOJAYOsAxGbQJVQYHZPkQAuX0=;
- b=UJQLkyHDi3ql27YG9KpMO8i8o9Jp9NlcuqIdjBwy3VWzcc4CwDvT0BwWKAQDeEWRHY
- JBL+C6E6Iq7CXOWb6teZ+uaLM9u2ePrbhgwLtl0Od/p4TAAnMle/pBjHi6WEmbMxP0W8
- +lq4Mse9RxynkuqDfG/ElIekowkV6lbU0iqUzAaU28oc0+rH6aotxAXTiaR3pnw5+gJC
- z+W32rDIvfWzFy9n1hBKONprPZj11OLYntcRkTmQFnnokFs82AMzXEcW796oJl5/j9qF
- aB7gSlTUpZ6CtOxNmb52tdJSBMWDvp6R1qsguERmHG+2CTs5ozL0hJbf+JBbjznt/hBz
- qw1g==
+ bh=hBzkcC5YOxX9EinsSBpTigy+ebFdE96EjdRwWrK/3vE=;
+ b=LDCjn09d2j+zoCeFYws4lz2cfgpzKQequnkbwwuPohVv6XGsprzkwXlDTUm2uIrlNu
+ vtZIRznpLjD2Qi9JJSAi+MgpEuHiUcI4kNi5PgfLiSxRzoAjNRpS85U3l+GnF7ABM1Jh
+ Rel7CnH9Gt5XqCOhDElwqhdcSU2rU5fAnJ5zCIKZkFX43uRCF+5LUSK70pR0WQ0koee3
+ y/8DkrFZi+6auMCKLkJ28VQ2DsggPTB02/3kF6eVp+pH0WBIU1H30pP1nxKgZaiL0rlb
+ A+cO90TVhsiDCmw3oR7PDUlnfLosPjbil+eP+iuIW7PB7XPJ8ERiDMcdTm+GkSxv7uTb
+ XhTw==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Sun, 10 Sep 2023 07:35:04 +0100
-Message-ID: <CAD2FfiF4smL7X83p6H5FB0f-smAkZJTSKqFsy=b80kYDXwJ8sg@mail.gmail.com>
+Date: Thu, 21 Sep 2023 13:24:19 +0100
+Message-ID: <CAD2FfiGiW6q7q31bjD+sxNjMju7QdXyc_PyVsFZ9jt8u0aGEtw@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] Requiring fwupd >= 1.4.x?
+Subject: [Lvfs-announce] LVFS::DeviceFlags for no HDMI/DP update failure
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
  features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>, 
@@ -32,30 +32,28 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-I'm thinking of disabling LVFS/fwupd updates for #fwupd versions <
-1.4.5 to be able to delete quite a lot of compatibility complexity on
-the LVFS. At the moment we support every fwupd client supported since
-1.1.0 which was released on 11th July 2018.
+We've recently had a bug reported to fwupd which told us that [on some
+hardware], the UEFI UpdateCapsule process would fail because there is
+no HDMI/DP display attached. I've added some code in
+https://github.com/fwupd/fwupd/commit/a71d595759717516a197c9fde918e2686eeae148
+which adds this check, but it will require firmware to "opt-in" to
+this new requirement. If a firmware opts-in then the user will be
+warned *before* the update is scheduled that a display must be
+connected to continue -- which is a much better user experience than
+failing after the user has rebooted to deploy the update.
 
-The only distros this would affect are:
+To use this, the metainfo device flag can be populated from the
+firmware metadata:
 
-* Debian Buster (went EOL over a year ago)
-* RHEL-7 (EOL, and EUS is not available for fwupd).
-* SUSE SLE 15 SP2 (EUS ends next year, but they're okay rebasing to a
-newer fwupd version)
-* Ubuntu 18.04 LTS (now out of standard support, but in EUS with Ubuntu Pro)
+  <custom>
+    <value key="LVFS::DeviceFlags">display-required</value>
+  </custom>
 
-Looking at the stats on the LVFS, very few people (as in less than
-10/day) are using the first three, but a few thousand per day are
-still using Ubuntu 18.04 to update firmware.
+It can also be added on the LVFS website for existing firmware using
+the "Update" tab of the specific firmware "Component". The flag is
+used for all versions matching the specific AppStream ID, and so only
+one stable firmware needs to be modified.
 
-As a reminder, the only branches that are getting security fixes and
-semi-regular releases are 1.7.x, 1.8.x and 1.9.x -- and so using 1.2.x
-(on 18.04 LTS) is not at all supported by upstream fwupd. That said, I
-don't want to upset any vendors that have customers paying for Ubuntu
-Pro and expecting firmware updates to work, or if there are any OEMs
-using 18.04 LTS for validation.
-
-If this affects you please let me know, off-list please. Thanks!
+If anybody has any concerns or questions, please let me know offlist. Thanks,
 
 Richard.
