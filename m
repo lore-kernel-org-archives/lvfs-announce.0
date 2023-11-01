@@ -1,24 +1,24 @@
 Return-Path: <hughsient@gmail.com>
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp2.osuosl.org BC82340114
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp2.osuosl.org ECCCE4002B
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp4.osuosl.org C41D54EDC2
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp4.osuosl.org A7C374EDBA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20230601; t=1695299072; x=1695903872;
+ d=gmail.com; s=20230601; t=1698850699; x=1699455499;
  darn=lists.linuxfoundation.org; 
  h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
  :date:message-id:reply-to;
- bh=hBzkcC5YOxX9EinsSBpTigy+ebFdE96EjdRwWrK/3vE=;
- b=LDCjn09d2j+zoCeFYws4lz2cfgpzKQequnkbwwuPohVv6XGsprzkwXlDTUm2uIrlNu
- vtZIRznpLjD2Qi9JJSAi+MgpEuHiUcI4kNi5PgfLiSxRzoAjNRpS85U3l+GnF7ABM1Jh
- Rel7CnH9Gt5XqCOhDElwqhdcSU2rU5fAnJ5zCIKZkFX43uRCF+5LUSK70pR0WQ0koee3
- y/8DkrFZi+6auMCKLkJ28VQ2DsggPTB02/3kF6eVp+pH0WBIU1H30pP1nxKgZaiL0rlb
- A+cO90TVhsiDCmw3oR7PDUlnfLosPjbil+eP+iuIW7PB7XPJ8ERiDMcdTm+GkSxv7uTb
- XhTw==
+ bh=sv+V4phgbHi0yu7/UMWISvBb1DbHdMBFYMGln0Kim4A=;
+ b=fC/IHnA9T1idSigO6S3fIejE1zOTlNCEbScEY3oKwS+4+rbcef7NFje8CRJZJzBGnO
+ IBoyushp20UMKRLifwn16SRJox9LCVrJguR7WOTgkq6lJ7tm3DqmXHjdw4Cxv6zsXtCQ
+ U7nRqFvbmLWaZ0phGRSYqL5cwEQ73SgVIxH7IwyRVG+aAlDRK+hzL9GEsD//XlppupK2
+ WdY48Hlm97Flhp8cChIj1rmMif2MmfEDdrxqERDJc/vX01tv61z1ykqi6SxGLb+kJ2ho
+ yCLno8i9Je65Xo/zRzwm/RWy5jtd8eGkt4UsL3VR6oayUfvpoe/Im8poLqVzgNyPSKpy
+ R9aQ==
 MIME-Version: 1.0
 From: Richard Hughes <hughsient@gmail.com>
-Date: Thu, 21 Sep 2023 13:24:19 +0100
-Message-ID: <CAD2FfiGiW6q7q31bjD+sxNjMju7QdXyc_PyVsFZ9jt8u0aGEtw@mail.gmail.com>
+Date: Wed, 1 Nov 2023 14:58:06 +0000
+Message-ID: <CAD2FfiFMfgAY1ez7a_cJ0LUpcHDZTmyVR6umQBbOJrzKzW-jAQ@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-Subject: [Lvfs-announce] LVFS::DeviceFlags for no HDMI/DP update failure
+Subject: [Lvfs-announce] JSON firmware details endpoint
 List-Id: Linux Vendor Firmware Service updates about downtimes and new app
  features <lvfs-announce.lists.linuxfoundation.org>
 List-Unsubscribe: <https://lists.linuxfoundation.org/mailman/options/lvfs-announce>, 
@@ -32,28 +32,13 @@ To: lvfs-announce@lists.linuxfoundation.org
 
 Hi all,
 
-We've recently had a bug reported to fwupd which told us that [on some
-hardware], the UEFI UpdateCapsule process would fail because there is
-no HDMI/DP display attached. I've added some code in
-https://github.com/fwupd/fwupd/commit/a71d595759717516a197c9fde918e2686eeae148
-which adds this check, but it will require firmware to "opt-in" to
-this new requirement. If a firmware opts-in then the user will be
-warned *before* the update is scheduled that a display must be
-connected to continue -- which is a much better user experience than
-failing after the user has rebooted to deploy the update.
+One OEM asked me if there was a JSON endpoint for getting details
+about the firmware uploaded to the LVFS so that they could check that
+the firmware was in the correct state automatically.
 
-To use this, the metainfo device flag can be populated from the
-firmware metadata:
-
-  <custom>
-    <value key="LVFS::DeviceFlags">display-required</value>
-  </custom>
-
-It can also be added on the LVFS website for existing firmware using
-the "Update" tab of the specific firmware "Component". The flag is
-used for all versions matching the specific AppStream ID, and so only
-one stable firmware needs to be modified.
-
-If anybody has any concerns or questions, please let me know offlist. Thanks,
+Two hours later, there now is -- showing all the firmware the
+username+token can normally see on the LVFS. It is documented in
+https://lvfs.readthedocs.io/en/latest/upload.html#automatic-uploads --
+if anybody needs anything else please let me know.
 
 Richard.
