@@ -1,115 +1,84 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 115DF7318F
-	for <lvfs-announce@lists.linuxfoundation.org>; Thu, 21 Dec 2023 20:24:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E94821B26C
+	for <lvfs-announce@lists.linux.dev>; Wed,  3 Jan 2024 15:25:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.b="HxUWB8eD"
-Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 6BD3283CE4
-	for <lvfs-announce@lists.linuxfoundation.org>; Thu, 21 Dec 2023 20:24:18 +0000 (UTC)
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp1.osuosl.org 6BD3283CE4
-Authentication-Results: smtp1.osuosl.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=HxUWB8eD
-X-Virus-Scanned: amavisd-new at osuosl.org
-X-Spam-Flag: NO
-X-Spam-Score: -2.101
-X-Spam-Level:
-Received: from smtp1.osuosl.org ([127.0.0.1])
-	by localhost (smtp1.osuosl.org [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id gLfxaYk2g69I
-	for <lvfs-announce@lists.linuxfoundation.org>;
-	Thu, 21 Dec 2023 20:24:17 +0000 (UTC)
-Received: from mail-vs1-xe32.google.com (mail-vs1-xe32.google.com [IPv6:2607:f8b0:4864:20::e32])
-	by smtp1.osuosl.org (Postfix) with ESMTPS id 8F85083CD7
-	for <lvfs-announce@lists.linuxfoundation.org>; Thu, 21 Dec 2023 20:24:17 +0000 (UTC)
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp1.osuosl.org 8F85083CD7
-Received: by mail-vs1-xe32.google.com with SMTP id ada2fe7eead31-46699fec18fso235646137.1
-        for <lvfs-announce@lists.linuxfoundation.org>; Thu, 21 Dec 2023 12:24:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="Myy/O8NJ"
+Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-680b191d6bfso5955376d6.1
+        for <lvfs-announce@lists.linux.dev>; Wed, 03 Jan 2024 07:25:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1703190256; x=1703795056; darn=lists.linuxfoundation.org;
-        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
-         :from:to:cc:subject:date:message-id:reply-to;
-        bh=RkEeVWTJVetGC2c4Fp+TwCHYMpMhhC7MtjcKwAzPZ7c=;
-        b=HxUWB8eDhsJTkNnBqoswz4hSHFf1iUex9xGhiu3pAtPxjZ89c+ga5ZiVx1PC3Xh2st
-         UePrQjrmlTUxj1+DVFw6wabQ5hp9EBtaEPlvm72ZYFd/T3ZKyXBM+9xPWvde9qaPv57F
-         ppr65SmSgPA4z0y1/ZVU8ulRiXLGQxC6FUboU=
+        d=gmail.com; s=20230601; t=1704295543; x=1704900343; darn=lists.linux.dev;
+        h=content-transfer-encoding:to:subject:message-id:date:from
+         :mime-version:from:to:cc:subject:date:message-id:reply-to;
+        bh=CKpaWU+aZLxZTFXUjVHlcUWiM+pyC3nSym2bhfCXGzw=;
+        b=Myy/O8NJVMQqNT6VvzC/CJKFZ+RsTexQgNb3StUzKnrIQNnqa++apwQACyVHiY2ppI
+         fEXt8dYpZAi595z6lw9hat7sgHTZGMMZKSIpwMkyAeAB+mlr0QS2riEpBxOV34oA+8Qd
+         syOkQPLVzFPnWEzVuzOgX6DJSMUgFHZG3evP14O2UlGWOFfU+IOsd6yBd9usSIZBYwbn
+         ZC6+TggUOOLUgCzF/a46w149GTUIhHyI5oMNfqy6e2Qc0jWGK5A0P69eyxW7wQdJOfSP
+         rWn/i5uy3QKXOIr42igS8JvBOGPIRiShvpBbLzaV5Xt/+FpAwcfpgLhHaolHGR1u9k+0
+         f0oA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1703190256; x=1703795056;
-        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
-        bh=RkEeVWTJVetGC2c4Fp+TwCHYMpMhhC7MtjcKwAzPZ7c=;
-        b=I0nHgsRTJNUpFfDUWEOYbUV8Jk5EZezpFcvQVIK+jobGVkkDh0PCaDr6yMXxXbsghF
-         tHxyX1Sq4obcbs56kmfE0oS6sy2IvM6qCgtcDzXK6S9no+MvZIlmALsL6P1Pk+7jP88Q
-         aBW4c3OwvIDOrWZ0NMI+VvX2rfqlLyT1Z/uZWCpROtb3Hr0JjSZ1Husxi4LoSmrg8jrI
-         kJVAVr31jgpqHMQpMkYe/qkO8xTc0FXl1u/Lvy0gPxh0ROE1UTVy38HdoDvUUbUbT0Am
-         WhqO7eesfiCPiDsdBdimKkFDZAbeO+xaSs1vYl0yJyZTG9BIyljbLgwCwb/tAQ3CuY8V
-         W/Ww==
-X-Gm-Message-State: AOJu0YzJ+WfsI1dDKZ44GilOrsZuf9vOCEoOhffELOArk5AYE34iCbnl
-	iVNZnZaS/p7jaPQzthREbDI+Rz76YhSuCvSQ6qcn2xjL1X5HpvkH7fpAFIiSZuI=
-X-Google-Smtp-Source: AGHT+IEZywJEW9OQO1Hq70VYx57Pb3j/B1WsbFHXbgxiD4l8AEAuUZQOg9kaXg1+l05owkVs8OVBh2JtAMBYn68PeIs=
-X-Received: by 2002:a05:6102:f07:b0:466:8e0a:c9c5 with SMTP id
- v7-20020a0561020f0700b004668e0ac9c5mr182459vss.7.1703190255425; Thu, 21 Dec
- 2023 12:24:15 -0800 (PST)
+        d=1e100.net; s=20230601; t=1704295543; x=1704900343;
+        h=content-transfer-encoding:to:subject:message-id:date:from
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to;
+        bh=CKpaWU+aZLxZTFXUjVHlcUWiM+pyC3nSym2bhfCXGzw=;
+        b=gKKkxi4bVzvIAovWMx0Omf8wpPMqTdFJm8KmqHY+e8naBRVgkKxhzVqZvsL7a7P6hW
+         hSzy3msPzL4QTJH9CCBnYo6GgPsgLxGUhhN91XBvTvHQ73yKFXeQj6TgLNO2S+90XWfw
+         XhVtWfl620dmWULlXEiBU/KEhiF6EEy+n9X3xSwNkPHOQ7W62UCjj2jRJvS1HmmkSofK
+         SB0doywPTCHpBx3PxbQ81HK/tWwrO57a0aXo2eD4C4zzov3tRgNwK37X4QRJDqm8QzHU
+         NUyR3MviOFMKHNT1vl+8y+UTtRy1TX+PbjwOxYg6KM3/pf25vl3sagbHGKe6dSXEzb7p
+         qUUQ==
+X-Gm-Message-State: AOJu0YygkALwD4GGcy9upbSU1IkOn18t4ZSetsJKxhajU+iQEIN4uR3Q
+	SrePQjE7+DseoN0D69/GdECPO1xjO9FN3YxDE51psJ8fQoA0Vg==
+X-Google-Smtp-Source: AGHT+IGAoQkkwn35pP8Ma+RNoEV/fCx4PfWismCj1k6sq7d1643EPPVlYlpcn3FPKbJGB3Aa1/NLnroHU9FKuBRm4mw=
+X-Received: by 2002:a05:6214:48d:b0:680:b1b8:9a8c with SMTP id
+ pt13-20020a056214048d00b00680b1b89a8cmr9973073qvb.4.1704295543282; Wed, 03
+ Jan 2024 07:25:43 -0800 (PST)
 Precedence: bulk
 X-Mailing-List: lvfs-announce@lists.linux.dev
 List-Id: <lvfs-announce.lists.linux.dev>
 List-Subscribe: <mailto:lvfs-announce+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:lvfs-announce+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-References: <20231218-scrupulous-handsome-gibbon-fed8cb@lemur>
-In-Reply-To: <20231218-scrupulous-handsome-gibbon-fed8cb@lemur>
-From: Konstantin Ryabitsev <konstantin@linuxfoundation.org>
-Date: Thu, 21 Dec 2023 15:24:04 -0500
-Message-ID: <CAMwyc-TG3qQ1dgAeshMfO-e--vp=7uMJWD3og2BWcRSxXzdxtQ@mail.gmail.com>
-Subject: Re: PSA: this list is moving to lists.linux.dev (no action requried)
-To: lvfs-announce@lists.linuxfoundation.org
+From: Richard Hughes <hughsient@gmail.com>
+Date: Wed, 3 Jan 2024 15:25:30 +0000
+Message-ID: <CAD2FfiGxP6SB2kA-Bg=hAEKzKOYmFQTuZOJjpcp7JLiPJ_jrnA@mail.gmail.com>
+Subject: Offline Reports
+To: lvfs-announce@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 18 Dec 2023 at 17:58, Konstantin Ryabitsev
-<konstantin@linuxfoundation.org> wrote:
-> The mailman-2 system running on lists.linuxfoundation.org is being
-> decommissioned, so all lists currently hosted there will be found new homes.
->
-> This Thursday, December 21, at 11AM PST (19:00 UTC), this list will be migrated
-> to live on lists.linux.dev, but the impact of this move should be minor:
->
-> 1. The new canonical list address will be lvfs-announce@lists.linux.dev.
->
-> 2. *The old address will continue to work* for the foreseeable future, so any
->    existing conversations can continue and any new messages sent to the old
->    list address will be properly delivered to all subscribers.
->
-> 3. All members will be automatically subscribed to the new list, so no action
->    is required on anyone's part to keep receiving list mail.
->
-> 4. The list will be archived on https://lore.kernel.org/lvfs-announce/ with
->    all prior archives automatically imported.
->
-> 5. The List-ID header will change, regardless to which address the message is
->    sent:
->
->    before: List-Id: <lvfs-announce.lists.linuxfoundation.org>
->     after: List-Id: <lvfs-announce.lists.linux.dev>
->
->    You will need to update your filtering rules if you filter based on the
->    contents of that header (on or after the migration date).
->
-> 6. The mailman footer will no longer be added to message bodies and the
->    subject will no longer be modified to insert [Lvfs-announce] (because this
->    violates DMARC).
->
-> 7. Subscribing and unsubscribing will be done using the mlmmj supported
->    commands, documented at https://subspace.kernel.org/subscribing.html
->
-> Please let me know if you have any questions or concerns. I will follow up
-> on Thursday after the migration has been completed.
+Hi all,
 
-Hello:
+I've just merged code to fwupd and deployed a new version of the LVFS
+that allows generating and uploading a detached test report that can
+be used when the test machine has no public internet connection.
 
-This work is completed and this message acts as a test to ensure that
-everything is working properly. The archives will be moved later
-today.
+When fwupd >=3D 1.9.11 is installed, the offline user can do:
 
-Best regards,
-Konstantin
+    $ fwupdmgr install filename.cab
+    =E2=80=A6reboot=E2=80=A6
+    $ fwupdmgr report-export --sign
+    $ cp *.fwupdreport /media/YOUR_USBDISK/
+
+Then on a different [internet-connected] machine, log into the LVFS,
+navigate to the specific firmware page and click the *Reports* tab.
+From there the ``/media/YOUR_USBDISK/*.fwupdreport`` files can be
+uploaded.
+
+There's more details and a screenshot here:
+https://lvfs.readthedocs.io/en/latest/testing.html#offline-reports
+
+It may be some time before some distros update to the
+recently-released 1.9.11 version, but if it helps it's already
+available for Fedora 39:
+https://bodhi.fedoraproject.org/updates/FEDORA-2024-237c69f13e
+
+No action required, but I figured it might be helpful to some of you
+struggling with the signed fwupd report requirement.
+
+Richard
