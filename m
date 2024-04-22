@@ -1,64 +1,107 @@
-Received: from mail-vs1-f42.google.com (mail-vs1-f42.google.com [209.85.217.42])
+Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD4F2C695
-	for <lvfs-announce@lists.linux.dev>; Mon, 15 Jan 2024 10:51:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1016D50280
+	for <lvfs-announce@lists.linux.dev>; Mon, 22 Apr 2024 10:09:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.161.50
+ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
+	t=1713780593; cv=none; b=XX5EiHucW7LaZld8FNOLDT87jXKs28NCul0SXmHvbuwxn2bdl3lV5cUVlIrytcJNUSnL6PF/yQ2H1cWQN4sL9xwN4Dz8+OTJQcQlSwRv5Pk9FfNbI00ZGaaFdXZGkijRnRvG3A+cyN1j4aOcdce+aPJicXQQsKuwyii5QBWWBMQ=
+ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
+	s=arc-20240116; t=1713780593; c=relaxed/simple;
+	bh=ar26kzC/qR0K8uUpMr1aQeQ2QWIHlbCw5ftjdatIlBw=;
+	h=MIME-Version:From:Date:Message-ID:Subject:To:Content-Type; b=ZcCFXwqM+cHIeNBvIGF7s7ZIM7WCl0sFJBsbNuug3ylgrAP+K2mv6prkky2HM9bkQ457WkdHx59rFxqHdTle0qrkHrVTPe0eO1p4a1LWjGJexhEvV64BSw8GpejimA6cCNEPS82Y9XRfA6ZnGEkFq2Jm64C1oJDgesy6fFAdSx8=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=GkhTNu8b; arc=none smtp.client-ip=209.85.161.50
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="jZt18Mcm"
-Received: by mail-vs1-f42.google.com with SMTP id ada2fe7eead31-46736bd359bso455270137.0
-        for <lvfs-announce@lists.linux.dev>; Mon, 15 Jan 2024 02:51:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="GkhTNu8b"
+Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-5aca32d3f78so817870eaf.1
+        for <lvfs-announce@lists.linux.dev>; Mon, 22 Apr 2024 03:09:51 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20230601; t=1705315902; x=1705920702; darn=lists.linux.dev;
-        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
-         :from:to:cc:subject:date:message-id:reply-to;
-        bh=Za1r8bgC/GooaZWyXFH4Wd+SLo9YOyPnw7eOY7OS5Hs=;
-        b=jZt18McmEiorqQOJO088MFNLgE6ARJJGnil40Z844Lp7XjMZq9wl3X1Y5loZuqqA3l
-         nOLpC5KvP1CPfMBQzx+Jmk2vCfBqY86fR7IwTPqFiw8i20EqUnFg2USoOLb9UmH7kk5o
-         h2PnaKiodx/rlzrbRYJegn8f220Bzt9bir/QC9QGx7GThdZMJsQ6B0UcWwI9FKlrLVoy
-         n/o+Ck1IoRR8PiDe6u/Lmvgn6gVc5b0u14pU6ktPVH8MQuS1ILjMryg7xQ17+FN4cAap
-         Qx8mEl3RZR7dVLClAgWYID3jvt96N6i9mNyirei1ISOw8ckD4gOrsbfWkbES/ywRUH4J
-         s/OA==
+        d=gmail.com; s=20230601; t=1713780590; x=1714385390; darn=lists.linux.dev;
+        h=content-transfer-encoding:to:subject:message-id:date:from
+         :mime-version:from:to:cc:subject:date:message-id:reply-to;
+        bh=ar26kzC/qR0K8uUpMr1aQeQ2QWIHlbCw5ftjdatIlBw=;
+        b=GkhTNu8byYvS8wmLjYIf453JfYn0bCwwOuvTR8LTfduPS1gRkfzSEYPj1sFubWu/2T
+         z+SCsweXRNnQ+SOavmCFnuUjS9ggZ2v6p9Oj/EkA0Q7NwnzIGXY3yOlDHV442RySc+6K
+         M+jOHMZ5UgwtnoX6aLVmHKYZTFKGHdr7ob3ZKPKW+pgrG79CUaHmN3pDNAcuPDqAsgUg
+         2yFP6adOjndh4sYXUAtli0S6T08AgnqvPSJud711I3PRjtJoSRSLll5GJp0Q/7aK13CU
+         fcE+qRJw+RA1GZ8yqj76l86BQQffuM0nzpVZWrNkAqZug5a7GDby0zcvCsGp9EJUbtmH
+         wTUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1705315902; x=1705920702;
-        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
-        bh=Za1r8bgC/GooaZWyXFH4Wd+SLo9YOyPnw7eOY7OS5Hs=;
-        b=AvKlIqruZu1ukQg1aZIr1dabnaIIIgrQG/85OTejKaSZpCNNpck4Po1LivRC6DPiQE
-         zWqoTMrtjsWqc0dX0G8EBWI7w7aPNZqUjmAn7mpuNYZrBKE/iNGsflLxRG7GCxSQn5dZ
-         rcU8K16+2bXiWI72XhqA1btz7LAQxGEmaZN+VvQzNvlBZshxY8RZfrA/A8ZQXpJDx42e
-         NwPK61KVNzCvRJ62XL5UDOfbNwT7jkP8Q8917svzjkreQiqdHekCl7zkGF44LZv6bXFN
-         XisFCparBnhE5UhrRHaIrUzb6KVHZ7nXhtHSx+5gFcz/4bUfRUBygHo5H4VakgFCjpOa
-         sj6g==
-X-Gm-Message-State: AOJu0YzZVqe/I2pU2F0vE9v8wkJdLrzU/+1lXDqQwwW1bzrjLYuJ+hOC
-	Ybk0cezMw/Dj1oZrbbsiZgGWqdkn8GrrfcXJ7vi9um1wtvU=
-X-Google-Smtp-Source: AGHT+IFTbtDTBDoMPzve+n9cV7QC3jEsdGK30Pl7/eDdXylbHKxXABkzd5oDqVtsz0wiVydDT6/gF9l1o+5nnPTIkhI=
-X-Received: by 2002:a05:6102:1504:b0:467:f74a:8f25 with SMTP id
- f4-20020a056102150400b00467f74a8f25mr6062371vsv.0.1705315901958; Mon, 15 Jan
- 2024 02:51:41 -0800 (PST)
+        d=1e100.net; s=20230601; t=1713780590; x=1714385390;
+        h=content-transfer-encoding:to:subject:message-id:date:from
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to;
+        bh=ar26kzC/qR0K8uUpMr1aQeQ2QWIHlbCw5ftjdatIlBw=;
+        b=NQ5mJ9wXeL1xs3VBo4bb54vpC78F0U7N5nL4EtqpF+230Kt8OZUn7ggNuSXJZCLzn7
+         v3mGDcjATyGXP5b/q4LM5stpcOyBPoVLb/O4th6TEixl7l0ZthmphxamlKIFFz5LobMi
+         2WJKPR+SmCSI0cBk2gJndHp+uea3aCfHxc8CQYqumlwdxihHmGHj8alpFCUOYtHpfWZd
+         RQt3Wqt4AzVKizJN16mCzrotTt3r8AGQOzoiZxc8AWCvTTVUjbahT2gFpSWsFAjd5O9f
+         EuJsLHD8f9gN4GK4fO1eitExBKi8EtW9sDFNgem+N6EgD1/rdj/daHOqUdCDhjJxPfjs
+         2ttQ==
+X-Gm-Message-State: AOJu0Yyb+9eDpuzdZidzwH7zkUrERMulltUHbCg6uKULFfE1i6OSv+9w
+	ikefMCAvEDRNOqkRFYCbshYv7T5bqO9lD/AZlPifj+ktiYqaTXdBH4Eu+O2TtiEF3S/p1LAz2Xl
+	Mvd92XC/2hdnltEeTCTjpmloJxPWsEy85hHE=
+X-Google-Smtp-Source: AGHT+IHEHC6ajQgTktQJZ8zUHjaBTHjqd3tMLxdi4HxQhwuXJ2UkKSMe8vjgflj/bWFgKx/O7nVLx+AURUYLHDoUzgA=
+X-Received: by 2002:a05:6358:70b:b0:186:54b2:4141 with SMTP id
+ e11-20020a056358070b00b0018654b24141mr10927867rwj.1.1713780590292; Mon, 22
+ Apr 2024 03:09:50 -0700 (PDT)
 Precedence: bulk
 X-Mailing-List: lvfs-announce@lists.linux.dev
 List-Id: <lvfs-announce.lists.linux.dev>
 List-Subscribe: <mailto:lvfs-announce+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:lvfs-announce+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-References: <CAD2FfiFRa+m_L4pTXbNpBb0=Mf9vSE7OY6m36ps=rcBoYLAt1w@mail.gmail.com>
-In-Reply-To: <CAD2FfiFRa+m_L4pTXbNpBb0=Mf9vSE7OY6m36ps=rcBoYLAt1w@mail.gmail.com>
 From: Richard Hughes <hughsient@gmail.com>
-Date: Mon, 15 Jan 2024 10:51:30 +0000
-Message-ID: <CAD2FfiGty1wtcjaRMZXaW8LAEQ_-mchOeEAtKN48kX_O_i5_NQ@mail.gmail.com>
-Subject: Re: fwupd 1.4.0 is now required
+Date: Mon, 22 Apr 2024 11:09:38 +0100
+Message-ID: <CAD2FfiGy4z1Ld5Ym0VCZyRe=z5dtUdg47q30V+GyifhhD-TeLg@mail.gmail.com>
+Subject: Firmwares with multiple payload licenses
 To: lvfs-announce@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 12 Jan 2024 at 14:07, Richard Hughes <hughsient@gmail.com> wrote:
-> I've just merged the changes to the LVFS so that we refuse to supply
-> the firmware to fwupd versions < 1.4.5 which was released in 2020:
+Hi all,
 
-One important thing I forgot to mention is that the legacy .asc file
-inside the cabinet archive is no longer being included as 1.4.5 and
-newer does not use it. If you have scripts looking for the *.asc file
-as a QA checklist item check you need to use "*.jcat" instead. Thanks.
+I=E2=80=99ve just merged a new feature to the LVFS which allows the firmwar=
+e
+uploader to indicate that the payload is under more than one license.
+One example here would be when a GPLv2+ boot-loader is bundled up with
+a proprietary payload and where the OEM legal team say both licenses
+need to be indicated on the device project page.
 
-Richard
+Multiple licenses can be specified in a deliberately-reduced SPDX
+grammar in the XML metainfo file =E2=80=93 so no OR clauses or brackets =E2=
+=80=93 on
+the logic we want to make this as simple as possible for clients
+consuming the metadata. Valid examples:
+
+* <project_license>LicenseRef-proprietary</project_license>
+* <project_license>LicenseRef-proprietary AND MIT</project_license>
+* <project_license>GPL-2.0+</project_license>
+* <project_license>GPL-2.0+ AND MIT AND LicenseRef-proprietary</project_lic=
+ense>
+
+Invalid examples (that will not be parsed correctly):
+
+* <project_license>GPL-2.0+ OR MIT</project_license>
+* <project_license>(GPL-2.0+ AND MIT) OR
+LicenseRef-proprietary</project_license>
+
+In most cases no action is needed as most vendors are using
+=E2=80=9CLicenseRef-proprietary=E2=80=9D (or its alias, =E2=80=9CProprietar=
+y=E2=80=9D).
+
+The only user-visible change for LVFS users is the disappearance of
+the =E2=80=9CProject License=E2=80=9D dropdown in the =E2=80=9CComponent De=
+tails=E2=80=9D section and
+the appearance of a =E2=80=9CLicense=E2=80=9D tab in the component navbar. =
+As QA users
+do not typically change the license of the uploaded archive, no real
+action is required, and this is just an advisory email about the UI
+change.
+
+Questions and concerns welcome, either on lvfs-general or by private
+email. Thanks!
+
+Richard.
