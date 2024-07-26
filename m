@@ -1,107 +1,81 @@
-Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1016D50280
-	for <lvfs-announce@lists.linux.dev>; Mon, 22 Apr 2024 10:09:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=209.85.161.50
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD1AB73478
+	for <lvfs-announce@lists.linuxfoundation.org>; Fri, 26 Jul 2024 11:56:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=140.211.166.137
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1713780593; cv=none; b=XX5EiHucW7LaZld8FNOLDT87jXKs28NCul0SXmHvbuwxn2bdl3lV5cUVlIrytcJNUSnL6PF/yQ2H1cWQN4sL9xwN4Dz8+OTJQcQlSwRv5Pk9FfNbI00ZGaaFdXZGkijRnRvG3A+cyN1j4aOcdce+aPJicXQQsKuwyii5QBWWBMQ=
+	t=1721995005; cv=none; b=HgUyC118PHM6juVBwCZqdk7TninAwzB8sVogRKZwkda8l83Ab12KxR/WxBoTt8ZOF4qdcZQmYr0wwZMS+EerPs27uJc9m8z2/N3sSiolKvZl1cNH6xizua/QqavJvGfcMoruY4VMTBoWsFTj/w21X+OwSef07VQFLWSQ8WI96Oo=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1713780593; c=relaxed/simple;
-	bh=ar26kzC/qR0K8uUpMr1aQeQ2QWIHlbCw5ftjdatIlBw=;
-	h=MIME-Version:From:Date:Message-ID:Subject:To:Content-Type; b=ZcCFXwqM+cHIeNBvIGF7s7ZIM7WCl0sFJBsbNuug3ylgrAP+K2mv6prkky2HM9bkQ457WkdHx59rFxqHdTle0qrkHrVTPe0eO1p4a1LWjGJexhEvV64BSw8GpejimA6cCNEPS82Y9XRfA6ZnGEkFq2Jm64C1oJDgesy6fFAdSx8=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b=GkhTNu8b; arc=none smtp.client-ip=209.85.161.50
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	s=arc-20240116; t=1721995005; c=relaxed/simple;
+	bh=NvIgML4lmGOWgB4P9856mmOSBCAVRL2UOUrNHmuVINQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:MIME-Version:Content-Type; b=jcmKVjyDhmmjzebqh3EeHqNswIVkOiSWtojXbFED5GMyHkC0TKpCzuxexLvKg4hfE3808wm5uNzEqADfiQgDJ7lAgbRKFsmSMvx2AzrjoU0jeeqNgMAhI/kD4i8oSWEWKBp435HX+FsLjV3eH4Vc6HwMkbYVK8sNXT8oWDM0vdg=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dkim=pass (2048-bit key) header.d=hughsie.com header.i=@hughsie.com header.b=GTCDL00+; arc=none smtp.client-ip=140.211.166.137
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.b="GkhTNu8b"
-Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-5aca32d3f78so817870eaf.1
-        for <lvfs-announce@lists.linux.dev>; Mon, 22 Apr 2024 03:09:51 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20230601; t=1713780590; x=1714385390; darn=lists.linux.dev;
-        h=content-transfer-encoding:to:subject:message-id:date:from
-         :mime-version:from:to:cc:subject:date:message-id:reply-to;
-        bh=ar26kzC/qR0K8uUpMr1aQeQ2QWIHlbCw5ftjdatIlBw=;
-        b=GkhTNu8byYvS8wmLjYIf453JfYn0bCwwOuvTR8LTfduPS1gRkfzSEYPj1sFubWu/2T
-         z+SCsweXRNnQ+SOavmCFnuUjS9ggZ2v6p9Oj/EkA0Q7NwnzIGXY3yOlDHV442RySc+6K
-         M+jOHMZ5UgwtnoX6aLVmHKYZTFKGHdr7ob3ZKPKW+pgrG79CUaHmN3pDNAcuPDqAsgUg
-         2yFP6adOjndh4sYXUAtli0S6T08AgnqvPSJud711I3PRjtJoSRSLll5GJp0Q/7aK13CU
-         fcE+qRJw+RA1GZ8yqj76l86BQQffuM0nzpVZWrNkAqZug5a7GDby0zcvCsGp9EJUbtmH
-         wTUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20230601; t=1713780590; x=1714385390;
-        h=content-transfer-encoding:to:subject:message-id:date:from
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to;
-        bh=ar26kzC/qR0K8uUpMr1aQeQ2QWIHlbCw5ftjdatIlBw=;
-        b=NQ5mJ9wXeL1xs3VBo4bb54vpC78F0U7N5nL4EtqpF+230Kt8OZUn7ggNuSXJZCLzn7
-         v3mGDcjATyGXP5b/q4LM5stpcOyBPoVLb/O4th6TEixl7l0ZthmphxamlKIFFz5LobMi
-         2WJKPR+SmCSI0cBk2gJndHp+uea3aCfHxc8CQYqumlwdxihHmGHj8alpFCUOYtHpfWZd
-         RQt3Wqt4AzVKizJN16mCzrotTt3r8AGQOzoiZxc8AWCvTTVUjbahT2gFpSWsFAjd5O9f
-         EuJsLHD8f9gN4GK4fO1eitExBKi8EtW9sDFNgem+N6EgD1/rdj/daHOqUdCDhjJxPfjs
-         2ttQ==
-X-Gm-Message-State: AOJu0Yyb+9eDpuzdZidzwH7zkUrERMulltUHbCg6uKULFfE1i6OSv+9w
-	ikefMCAvEDRNOqkRFYCbshYv7T5bqO9lD/AZlPifj+ktiYqaTXdBH4Eu+O2TtiEF3S/p1LAz2Xl
-	Mvd92XC/2hdnltEeTCTjpmloJxPWsEy85hHE=
-X-Google-Smtp-Source: AGHT+IHEHC6ajQgTktQJZ8zUHjaBTHjqd3tMLxdi4HxQhwuXJ2UkKSMe8vjgflj/bWFgKx/O7nVLx+AURUYLHDoUzgA=
-X-Received: by 2002:a05:6358:70b:b0:186:54b2:4141 with SMTP id
- e11-20020a056358070b00b0018654b24141mr10927867rwj.1.1713780590292; Mon, 22
- Apr 2024 03:09:50 -0700 (PDT)
+	dkim=pass (2048-bit key) header.d=hughsie.com header.i=@hughsie.com header.b="GTCDL00+"
+Received: from localhost (localhost [127.0.0.1])
+	by smtp4.osuosl.org (Postfix) with ESMTP id 513264095C
+	for <lvfs-announce@lists.linuxfoundation.org>; Fri, 26 Jul 2024 11:56:42 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+X-Spam-Flag: NO
+X-Spam-Score: -2.8
+X-Spam-Level:
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id De2OOgvV8BRf for <lvfs-announce@lists.linuxfoundation.org>;
+ Fri, 26 Jul 2024 11:56:41 +0000 (UTC)
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=51.77.79.158; helo=mail-0201.mail-europe.com; envelope-from=richard@hughsie.com; receiver=<UNKNOWN> 
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp4.osuosl.org 441D640950
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none) header.from=hughsie.com
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp4.osuosl.org 441D640950
+Authentication-Results: smtp4.osuosl.org;
+	dkim=pass (2048-bit key, unprotected) header.d=hughsie.com header.i=@hughsie.com header.a=rsa-sha256 header.s=protonmail header.b=GTCDL00+
+Received: from mail-0201.mail-europe.com (mail-0201.mail-europe.com [51.77.79.158])
+	by smtp4.osuosl.org (Postfix) with ESMTPS id 441D640950
+	for <lvfs-announce@lists.linuxfoundation.org>; Fri, 26 Jul 2024 11:56:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hughsie.com;
+	s=protonmail; t=1721994992; x=1722254192;
+	bh=NvIgML4lmGOWgB4P9856mmOSBCAVRL2UOUrNHmuVINQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=GTCDL00+wSOLrAyH/EsdzueV+7A35haYkfQsS+nOJvTz03hGQmR/lr76p5YKDGb73
+	 gwVn2DDDylZ2qSpAn63TZq8u54WJI64LdgGD48gbNOCaHWOo2Tng66z9YFARDzat4i
+	 +Wpk3yTIxpJpQkAfTriiUGS3ijzjyhmAFaZGjC6eUPSUN7GQT99PCLTpnNkgO/JHth
+	 X5QI8yLZNc8KJ/dtATDYU+GXqb1Lz9CiCsEfvBWtR9MKcQAAlL2V8lYO1M0S/nrGxd
+	 +QJ5KP//wpl2zTP4O5/ZYrdzw13I2iFACWab7l0jn1axhOi8o21vXjrMXp/nRTwfcN
+	 jsgJbTxbSAktQ==
+Date: Fri, 26 Jul 2024 11:56:28 +0000
+To: "lvfs-announce@lists.linuxfoundation.org" <lvfs-announce@lists.linuxfoundation.org>
+From: Richard Hughes <richard@hughsie.com>
+Cc: Ryan F Day <rday@linuxfoundation.org>, Jared Dominguez <jaredz@redhat.com>
+Subject: Away next week
+Message-ID: <18eIKso4RiMqD6wjPuDnHs3JLD2f-42ugNt5CUQDEixYFqComNfAxHvHL_nmsQgZv8IszsQRWrQQLna30M3igWMXq5Vkow-gM6fvNq3friA=@hughsie.com>
+Feedback-ID: 110239754:user:proton
+X-Pm-Message-ID: 6c3f271b3c11bc307438653073fab689dbccf6e4
 Precedence: bulk
 X-Mailing-List: lvfs-announce@lists.linux.dev
 List-Id: <lvfs-announce.lists.linux.dev>
 List-Subscribe: <mailto:lvfs-announce+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:lvfs-announce+unsubscribe@lists.linux.dev>
 MIME-Version: 1.0
-From: Richard Hughes <hughsient@gmail.com>
-Date: Mon, 22 Apr 2024 11:09:38 +0100
-Message-ID: <CAD2FfiGy4z1Ld5Ym0VCZyRe=z5dtUdg47q30V+GyifhhD-TeLg@mail.gmail.com>
-Subject: Firmwares with multiple payload licenses
-To: lvfs-announce@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-I=E2=80=99ve just merged a new feature to the LVFS which allows the firmwar=
-e
-uploader to indicate that the payload is under more than one license.
-One example here would be when a GPLv2+ boot-loader is bundled up with
-a proprietary payload and where the OEM legal team say both licenses
-need to be indicated on the device project page.
+I'm going to be on holiday for 7 days from Sunday 28th to Sunday 4th -- and=
+ hopefully uncontactable by email.
 
-Multiple licenses can be specified in a deliberately-reduced SPDX
-grammar in the XML metainfo file =E2=80=93 so no OR clauses or brackets =E2=
-=80=93 on
-the logic we want to make this as simple as possible for clients
-consuming the metadata. Valid examples:
+For *emergency* infra (i.e. LVFS website is down) issues please contact: rd=
+ay_at_linuxfoundation_dot_org
+For *emergency* firmware issues (multiple devices are being bricked by an u=
+pdate in stable) please contact my manager: jaredz_at_redhat_dot_com
 
-* <project_license>LicenseRef-proprietary</project_license>
-* <project_license>LicenseRef-proprietary AND MIT</project_license>
-* <project_license>GPL-2.0+</project_license>
-* <project_license>GPL-2.0+ AND MIT AND LicenseRef-proprietary</project_lic=
-ense>
+For routine vendor or user account creation or general help please file an =
+issue in the issue tracker like normal and I'll get to it when I get back: =
+https://gitlab.com/fwupd/lvfs-website/-/issues
 
-Invalid examples (that will not be parsed correctly):
-
-* <project_license>GPL-2.0+ OR MIT</project_license>
-* <project_license>(GPL-2.0+ AND MIT) OR
-LicenseRef-proprietary</project_license>
-
-In most cases no action is needed as most vendors are using
-=E2=80=9CLicenseRef-proprietary=E2=80=9D (or its alias, =E2=80=9CProprietar=
-y=E2=80=9D).
-
-The only user-visible change for LVFS users is the disappearance of
-the =E2=80=9CProject License=E2=80=9D dropdown in the =E2=80=9CComponent De=
-tails=E2=80=9D section and
-the appearance of a =E2=80=9CLicense=E2=80=9D tab in the component navbar. =
-As QA users
-do not typically change the license of the uploaded archive, no real
-action is required, and this is just an advisory email about the UI
-change.
-
-Questions and concerns welcome, either on lvfs-general or by private
-email. Thanks!
+Thanks,
 
 Richard.
+
