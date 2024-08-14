@@ -1,57 +1,38 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from mail-0301.mail-europe.com (mail-0301.mail-europe.com [188.165.51.139])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD1AB73478
-	for <lvfs-announce@lists.linuxfoundation.org>; Fri, 26 Jul 2024 11:56:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=140.211.166.137
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B3CB1B14E5
+	for <lvfs-announce@lists.linux.dev>; Wed, 14 Aug 2024 13:59:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=188.165.51.139
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1721995005; cv=none; b=HgUyC118PHM6juVBwCZqdk7TninAwzB8sVogRKZwkda8l83Ab12KxR/WxBoTt8ZOF4qdcZQmYr0wwZMS+EerPs27uJc9m8z2/N3sSiolKvZl1cNH6xizua/QqavJvGfcMoruY4VMTBoWsFTj/w21X+OwSef07VQFLWSQ8WI96Oo=
+	t=1723643945; cv=none; b=VynaO89Nr+iDSbpyDrT1VLc2TNeXqb081PiIWAOT3BJzPDC1M1KRoan6ZNjG5bZI9ndsNCsb5RIMe3NK1aouFq+P/xLUNTdpl1ly2Jau1QqCyZqFDK75twjIEu3MPyhPkYNgJaTclik5ppU5ObitoT/m4ZTqGAipbYD/SQIG7MQ=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1721995005; c=relaxed/simple;
-	bh=NvIgML4lmGOWgB4P9856mmOSBCAVRL2UOUrNHmuVINQ=;
-	h=Date:To:From:Cc:Subject:Message-ID:MIME-Version:Content-Type; b=jcmKVjyDhmmjzebqh3EeHqNswIVkOiSWtojXbFED5GMyHkC0TKpCzuxexLvKg4hfE3808wm5uNzEqADfiQgDJ7lAgbRKFsmSMvx2AzrjoU0jeeqNgMAhI/kD4i8oSWEWKBp435HX+FsLjV3eH4Vc6HwMkbYVK8sNXT8oWDM0vdg=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dkim=pass (2048-bit key) header.d=hughsie.com header.i=@hughsie.com header.b=GTCDL00+; arc=none smtp.client-ip=140.211.166.137
+	s=arc-20240116; t=1723643945; c=relaxed/simple;
+	bh=TAYaxBs+EcWO0eJ/ROXv7qSA21jO+v5qR+kI9XEme+w=;
+	h=Date:To:From:Subject:Message-ID:MIME-Version:Content-Type; b=bEmvTpxgzbJdKZOpMlDtJtl81CylQaEdGaRAiUP/CZTV3+eR48vdjcHwMRUvNennqTGjK/J8txNCgSApSFjOIThwXjJopeAF7Rm+s0WuBQHsnUAw2Lyvx82cx21Er2AdxrsbJ5BEhZSK9JH0PQjo06DmwGtbBAigbC8P4pVUXTw=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hughsie.com; spf=pass smtp.mailfrom=hughsie.com; dkim=pass (2048-bit key) header.d=hughsie.com header.i=@hughsie.com header.b=rvsF2lUw; arc=none smtp.client-ip=188.165.51.139
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hughsie.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hughsie.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hughsie.com header.i=@hughsie.com header.b="GTCDL00+"
-Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 513264095C
-	for <lvfs-announce@lists.linuxfoundation.org>; Fri, 26 Jul 2024 11:56:42 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-X-Spam-Flag: NO
-X-Spam-Score: -2.8
-X-Spam-Level:
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id De2OOgvV8BRf for <lvfs-announce@lists.linuxfoundation.org>;
- Fri, 26 Jul 2024 11:56:41 +0000 (UTC)
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=51.77.79.158; helo=mail-0201.mail-europe.com; envelope-from=richard@hughsie.com; receiver=<UNKNOWN> 
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp4.osuosl.org 441D640950
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none) header.from=hughsie.com
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp4.osuosl.org 441D640950
-Authentication-Results: smtp4.osuosl.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hughsie.com header.i=@hughsie.com header.a=rsa-sha256 header.s=protonmail header.b=GTCDL00+
-Received: from mail-0201.mail-europe.com (mail-0201.mail-europe.com [51.77.79.158])
-	by smtp4.osuosl.org (Postfix) with ESMTPS id 441D640950
-	for <lvfs-announce@lists.linuxfoundation.org>; Fri, 26 Jul 2024 11:56:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=hughsie.com header.i=@hughsie.com header.b="rvsF2lUw"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hughsie.com;
-	s=protonmail; t=1721994992; x=1722254192;
-	bh=NvIgML4lmGOWgB4P9856mmOSBCAVRL2UOUrNHmuVINQ=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	s=protonmail; t=1723643930; x=1723903130;
+	bh=TAYaxBs+EcWO0eJ/ROXv7qSA21jO+v5qR+kI9XEme+w=;
+	h=Date:To:From:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
 	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=GTCDL00+wSOLrAyH/EsdzueV+7A35haYkfQsS+nOJvTz03hGQmR/lr76p5YKDGb73
-	 gwVn2DDDylZ2qSpAn63TZq8u54WJI64LdgGD48gbNOCaHWOo2Tng66z9YFARDzat4i
-	 +Wpk3yTIxpJpQkAfTriiUGS3ijzjyhmAFaZGjC6eUPSUN7GQT99PCLTpnNkgO/JHth
-	 X5QI8yLZNc8KJ/dtATDYU+GXqb1Lz9CiCsEfvBWtR9MKcQAAlL2V8lYO1M0S/nrGxd
-	 +QJ5KP//wpl2zTP4O5/ZYrdzw13I2iFACWab7l0jn1axhOi8o21vXjrMXp/nRTwfcN
-	 jsgJbTxbSAktQ==
-Date: Fri, 26 Jul 2024 11:56:28 +0000
-To: "lvfs-announce@lists.linuxfoundation.org" <lvfs-announce@lists.linuxfoundation.org>
+	b=rvsF2lUwpKn3bUOkduTS4ZhT57vBdVEt97agkm8FcinDy50TJ0AB1fmceX2Rzh2t8
+	 NtvtGMBkY3EiZFXuPoegAruJcmgWbcQlLANNzh37rtEUs2l/M9TW8uIrKL8Zu086SQ
+	 41Zj9498GsYQYyKsttfYgaJzC3TJ3agdROsLUFwA9/Cq79ycmT1Lw3DQH1sk+pt3Io
+	 OXtu44g8bEww4vX0kFA0eFlpZM4SOUlHxG59dY/Q7C18de51/DQBbuNg9BrrZeett/
+	 RMKUhtmQKWUnuqzCdKBBehHSIJIRudzJaswNDNhas4uwzDbuiIXFUc/2OJxeNXfChi
+	 WBGPeeGNx5uxg==
+Date: Wed, 14 Aug 2024 13:58:48 +0000
+To: "lvfs-announce@lists.linux.dev" <lvfs-announce@lists.linux.dev>
 From: Richard Hughes <richard@hughsie.com>
-Cc: Ryan F Day <rday@linuxfoundation.org>, Jared Dominguez <jaredz@redhat.com>
-Subject: Away next week
-Message-ID: <18eIKso4RiMqD6wjPuDnHs3JLD2f-42ugNt5CUQDEixYFqComNfAxHvHL_nmsQgZv8IszsQRWrQQLna30M3igWMXq5Vkow-gM6fvNq3friA=@hughsie.com>
+Subject: LVFS Scheduled Downtime: 26th August, 2pm to 5pm UTC
+Message-ID: <2Ju4Vr2uxjoQWkC4kUs8cy5I4GCahhbG-KMiysglDR66XmmdFcSVeGkJPG6uWuwG8NcQnBeD85YHc6uypEsLgctInpTlB668Ux1ReXl7i-s=@hughsie.com>
 Feedback-ID: 110239754:user:proton
-X-Pm-Message-ID: 6c3f271b3c11bc307438653073fab689dbccf6e4
+X-Pm-Message-ID: 9bcb437a4769a544ea41308618affd0a80040d33
 Precedence: bulk
 X-Mailing-List: lvfs-announce@lists.linux.dev
 List-Id: <lvfs-announce.lists.linux.dev>
@@ -63,19 +44,30 @@ Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-I'm going to be on holiday for 7 days from Sunday 28th to Sunday 4th -- and=
- hopefully uncontactable by email.
+The LVFS will be unavailable for a period of scheduled downtime -- we're up=
+grading the RDS PostgreSQL version and to do so means backing up, stopping,=
+ upgrading and then re-starting the upgraded instance.
 
-For *emergency* infra (i.e. LVFS website is down) issues please contact: rd=
-ay_at_linuxfoundation_dot_org
-For *emergency* firmware issues (multiple devices are being bricked by an u=
-pdate in stable) please contact my manager: jaredz_at_redhat_dot_com
+We've reserved a 3h downtime window for vendors, and for the majority of th=
+at time the database will be read-only -- so clients can continue to downlo=
+ad firmware. During that time, users (or robots of vendors) will not be abl=
+e to upload new firmware, move firmware from different remotes or modify th=
+e firmware in any way. Any action requiring an ACL will be met with a "perm=
+ission denied" error as all user ACLs will be suspended automatically. Addi=
+tionally the workers will be inhibited and so any scheduled tasks will not =
+run. There also will be a visible warning message on the user-dashboard inf=
+orming users that the server is in a scheduled maintenance window.
 
-For routine vendor or user account creation or general help please file an =
-issue in the issue tracker like normal and I'll get to it when I get back: =
-https://gitlab.com/fwupd/lvfs-website/-/issues
+For less than 10 minutes of that 3 hour window user downloads will also be =
+unavailable.
 
-Thanks,
+We've tested the upgrade of the database on a snapshot of production and we=
+'re fairly confident that everything will go smoothly, but we've allocated =
+enough time just in case the upgraded database instance has problems and we=
+ have to roll back to the old version. I'll send another email when the out=
+age is complete.
+
+Please distribute to ODMs and partners as required. Thanks.
 
 Richard.
 
