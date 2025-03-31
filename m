@@ -1,39 +1,39 @@
-Received: from mail-0201.mail-europe.com (mail-0201.mail-europe.com [51.77.79.158])
+Received: from mail-24422.protonmail.ch (mail-24422.protonmail.ch [109.224.244.22])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8054F20551B
-	for <lvfs-announce@lists.linux.dev>; Thu,  9 Jan 2025 12:19:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=51.77.79.158
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05AE31531DB
+	for <lvfs-announce@lists.linux.dev>; Mon, 31 Mar 2025 10:05:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=109.224.244.22
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1736425146; cv=none; b=TrOrdb/GJ+lkjvwz4mE+odUXg0zUjgwt+tiZt6xKc1Yf3Y0bxeXCYqPTvodFmRM75FBSDRZ7M+xybMFfbzh7e1jNMb2jA2dA3Fen88uC5Cj8744XM/aSESW2eeQPSy5IbyYr5QsCnhKWwCqQIAHGhtar2urU0zMwUMfk1QiFiZI=
+	t=1743415520; cv=none; b=Bek19TVSM3IaFPYQUNnbXG1Ewlae7rEPp2RdbR3WpBH3XRkstWvIHg360S6S7/tJ1fThZhap86U+EprTTiDESR+Csze5FwlfbtkHsv2fcG0q0c06iD/Dq5ZdTfl4IFRG1PI4SG3jSTxAE0x+qvCpyl94w1GWsua9M2EB7dGsCMI=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1736425146; c=relaxed/simple;
-	bh=JksWI7jhZ00VFUt9qfCAAOCckrDK+cNdzoM7SkW/tqA=;
-	h=Date:To:From:Subject:Message-ID:MIME-Version:Content-Type; b=iRN5iRjFrP01pQjMoYUuLYFsSXFfoQu6TrOhLiPOOYo/ZXWnJhpbfDoOZu98dZkMLbSYWFzV+jspdkjHRqnrU6jXEcyZYBb5J8v9HgSBZjEYn4VIXA+Gi1mFTvE1ssZ472hhwnt5VZvFDs52/dy23uFLWkOwV0UqsZ3njB+gVNk=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hughsie.com; spf=pass smtp.mailfrom=hughsie.com; dkim=pass (2048-bit key) header.d=hughsie.com header.i=@hughsie.com header.b=kwbRZVim; arc=none smtp.client-ip=51.77.79.158
+	s=arc-20240116; t=1743415520; c=relaxed/simple;
+	bh=88yyZkrBgtcOA1GZcQYoWaHOT0FM+XOsa26vH4LvVeg=;
+	h=Date:To:From:Subject:Message-ID:MIME-Version:Content-Type; b=qwlPnBSjbb2OVJtQWcy4Adl8P34SN8LZTNop5RMNxx4IH7b+iMeUQ+ZY9c1FaOQsrYsRZf6oSePmA8wQe86a/2S9js0HWn5sE+tONo+qWVx/M6dWhawNaCt90z9Y7SopSELCh3l7y/kIUu6ea0RJ1dfjSA6jK+teYADlTxJ2Rmc=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hughsie.com; spf=pass smtp.mailfrom=hughsie.com; dkim=pass (2048-bit key) header.d=hughsie.com header.i=@hughsie.com header.b=P/CGvRWt; arc=none smtp.client-ip=109.224.244.22
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hughsie.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hughsie.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hughsie.com header.i=@hughsie.com header.b="kwbRZVim"
+	dkim=pass (2048-bit key) header.d=hughsie.com header.i=@hughsie.com header.b="P/CGvRWt"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hughsie.com;
-	s=protonmail2; t=1736425126; x=1736684326;
-	bh=JksWI7jhZ00VFUt9qfCAAOCckrDK+cNdzoM7SkW/tqA=;
+	s=protonmail2; t=1743415508; x=1743674708;
+	bh=88yyZkrBgtcOA1GZcQYoWaHOT0FM+XOsa26vH4LvVeg=;
 	h=Date:To:From:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
 	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector:
 	 List-Unsubscribe:List-Unsubscribe-Post;
-	b=kwbRZVimxOpn05JkanrQZYvr1iB00e5vCtZKSXISOiwNKSfTPjjm0x+xjsAs8d/3t
-	 PlHoAut+aUUiiqGZeOQpQb7nQR3pJFD8EVxl2EUJamYzKKOBfrufapt4Y7c5UAX+ie
-	 KyRkttu0Rgmewvv9rufhLBEvUQhdogqTRSjJDYKrcE+fpgdjidqPxm5xs5t/wqiVSO
-	 qyLXEAo9OrOHHWKvlfLIWO0SeswxmjvLFZEvQyvVvlTNcP1N6Mu+ZxFD1LOJ5gHCi3
-	 mFOdf8sssxjtwjSHk95VnAsd+TfP7AypduOUeZ/levi+Ds4SSyq0LXGLBSIb4Zvxtv
-	 txvoveeqjou1w==
-Date: Thu, 09 Jan 2025 12:18:42 +0000
+	b=P/CGvRWtiMvNKBg0vs2M+EVcJ4cVd/QDr8Yw9lZq7weETj8leyuGO8S88BDRUJLme
+	 y66veJVBTOmHmepCMazeo7DlBnRteEz9k5TWK3dmJ1LUaSilNcpg7B1fBQmE5XkH8U
+	 EXstV6CpyEso+8zLEcP0DJT0VyaFIeXRsaPOiGT+cEWSmGM9UNibbYmbX0JjMTEZEr
+	 BtiS8T7s/4kM6j/uKIy+rtRQ0w4kHiONOYgbqh2JC4/ALpZOlT14P+YXYlUu+M59aV
+	 08p29Cfm+8y2v3WjSWGOcK50ywVzNPdWgZoNPl0QDOy7dvume4niTSz7dS19WmgcBq
+	 VCKyDkRoGhvog==
+Date: Mon, 31 Mar 2025 10:05:02 +0000
 To: "lvfs-announce@lists.linux.dev" <lvfs-announce@lists.linux.dev>
 From: Richard Hughes <richard@hughsie.com>
-Subject: Authentication soon required to mirror the entire LVFS
-Message-ID: <zDlhotSvKqnMDfkCKaE_u4-8uvWsgkuj18ifLBwrLN9vWWrIJjrYQ-QfhpY3xuwIXuZgzOVajW99ymoWmijTdngeFRVjM0BxhPZquUzbDfM=@hughsie.com>
+Subject: LVFS is down, ETA unknown
+Message-ID: <wLhhuBeNdNZlQSAmhBmEuWf4spVWNtNPeZH2IICBzHoVk8cGrrZvg1GuszvXxsMB8sWw-XFNDsO0esbXo6T-R9v-iWIKWIBUtFSvLd7x1dA=@hughsie.com>
 Feedback-ID: 110239754:user:proton
-X-Pm-Message-ID: d158ef5d33802417b399397830738c0b18eeafb0
+X-Pm-Message-ID: f4c00d646a5d8eaf0f796e58646717928235407e
 Precedence: bulk
 X-Mailing-List: lvfs-announce@lists.linux.dev
 List-Id: <lvfs-announce.lists.linux.dev>
@@ -43,45 +43,13 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi all,
+The LVFS has been down from about 5AM this morning; the machine the databas=
+e is running on appears to be OOMing. I've opened a ticket with the sysadmi=
+n team at the Linux Foundation which will hopefully pick it up soon.
 
-As you might know you can create a local copy of the entire LVFS archive (o=
-ver 10,000 files, and over 100GB in size) to use locally. This allows big c=
-ompanies, security vendors, government agencies and educational networks to=
- deploy firmware updates privately, often to machines without public intern=
-et access. There will soon be a new LVFS requirement that might affect how =
-you mirror the LVFS.
-
-Over the last few years the number of mirror clones has grown, with some ve=
-ndors downloading the *entire archive* again and again, sometimes even in t=
-he same 24h duration. Tools such as Pulp and the standalone sync-pulp.py[1]=
- will only download changed or new files, and so downloading the entire arc=
-hive each time is totally unnecessary, hugely wasteful, and somewhat expens=
-ive to provide. It's also something that badly-configured bots scraping the=
- LVFS have started doing -- which is hugely frustrating even if I can block=
- the user agent string after the event.
-
-Whilst I encourage large companies to mirror the LVFS whenever possible, we=
- shouldn't provide TBs of bandwidth and add thousands of log entries for no=
- good reason. I=E2=80=99m going to merge a feature next week that limits th=
-e number of daily downloads per-IP to 1000. To put this in perspective, usu=
-ally less than 10 files are added to the stable metadata each day so any ex=
-isting mirror sync scripts should not need modification. To mirror the enti=
-re archive from scratch (without any kind of download limit) you will need =
-to provide authentication details with your LVFS username and a user profil=
-e token as the password. If anybody needs a new user account set up please =
-either file an issue[2], or email me directly =E2=80=93 it=E2=80=99s comple=
-tely free of charge of course.
-
-I=E2=80=99d also ask that anyone who is currently mirroring the LVFS doesn=
-=E2=80=99t start doing the process at exactly midnight UTC =E2=80=93 there=
-=E2=80=99s currently quite a spike in those first few minutes of the day an=
-d although the LVFS spins up additional resources as required, it would be =
-much better to leave them idle and spread the load over the day.
-
-Thanks,
+No idea on the root cause yet -- debugging now. If you see error messages f=
+rom fwupd or when logging in then that's why. Some downloads may work, as A=
+WS is starting and draining containers like crazy. Apologies!
 
 Richard.
 
-[1] https://gitlab.com/fwupd/lvfs-website/-/raw/master/contrib/sync-pulp.py
-[2] https://gitlab.com/fwupd/lvfs-website/-/issues
