@@ -1,42 +1,39 @@
-Received: from mail-10624.protonmail.ch (mail-10624.protonmail.ch [79.135.106.24])
+Received: from mail-4321.protonmail.ch (mail-4321.protonmail.ch [185.70.43.21])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 426AC1A7253
-	for <lvfs-announce@lists.linux.dev>; Tue,  1 Apr 2025 19:09:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=79.135.106.24
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C41E56A
+	for <lvfs-announce@lists.linux.dev>; Fri, 23 May 2025 12:40:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=185.70.43.21
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1743534603; cv=none; b=Et8iDDY6r51rgBg1pkL+WCS0frBiUFvUrCNZpmGgoDCdNf1sOQ4ukyHKORNCs5+HWQmH0J9p1bZl8D8Cf/UIjiBmKfedOwIhu+7MmIJ0SrcxuDeOI0JSmP1Njeto6SM/0AMtSPg/vnchjaMD2BCO7HUMlLHrC2MSxuhhnp/L/D4=
+	t=1748004046; cv=none; b=XRtyoF6jnM9HIRj33CBLL6Ha1DdPMm5L5GIiNvJgB73HxStiXyFUSPtwqGk9XBPupRx8cDcWNvaLdLFIAKCBOChS4/OKxLtoT1wZolxSE7/zgy7mHU40d3+JRX6XNidOGBwvoEmNkrgEzax0iYfWLQe/X9Fbc9UCcmv9GqrwYuE=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1743534603; c=relaxed/simple;
-	bh=bnwIchzISrdELFKQ49X9RlwciIyKn2n566mNzvNqyiA=;
-	h=Date:To:From:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=jClq7iCYKfGryTC4xjH+Tm2c+8397EnBDgygOqc9NR5B9qgpgNhAhWlPl+xP6FapH+V74f+fyZcP/ll6RnrhH3m5bYM2bmWFNFvv1cwXXRsES/FnLjW4HHLklAL62FnTDSqbKUA0Onn6lZLL//UsrRrBJ7nTDG+forkIG/vqMZg=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hughsie.com; spf=pass smtp.mailfrom=hughsie.com; dkim=pass (2048-bit key) header.d=hughsie.com header.i=@hughsie.com header.b=pXoJWF6M; arc=none smtp.client-ip=79.135.106.24
+	s=arc-20240116; t=1748004046; c=relaxed/simple;
+	bh=Dy+yqD91icUsrVzE6QjGpEOgft3qJar+0gHjMbGx+LU=;
+	h=Date:To:From:Subject:Message-ID:MIME-Version:Content-Type; b=HEqfS13qcknM8n5RbLmtTwN4OCkfTOuDFCLhByx1J557J9cjh0lX+Gs4vQVjpBjfdgCG/SSIeY3MEj41ZUf5N/BQ0DhJroNTaPagJMI5kjD2ysbSu6VPU5Fmrx0+MspzvGPfI0Y6CczB4cV7DE/Mc00Ek7wol3eCw96NTi+p+lA=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hughsie.com; spf=pass smtp.mailfrom=hughsie.com; dkim=pass (2048-bit key) header.d=hughsie.com header.i=@hughsie.com header.b=BYu2AOL8; arc=none smtp.client-ip=185.70.43.21
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hughsie.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hughsie.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hughsie.com header.i=@hughsie.com header.b="pXoJWF6M"
+	dkim=pass (2048-bit key) header.d=hughsie.com header.i=@hughsie.com header.b="BYu2AOL8"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hughsie.com;
-	s=protonmail2; t=1743534597; x=1743793797;
-	bh=bnwIchzISrdELFKQ49X9RlwciIyKn2n566mNzvNqyiA=;
-	h=Date:To:From:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector:List-Unsubscribe:List-Unsubscribe-Post;
-	b=pXoJWF6MRxrI2EtzJAdJso+jX5/BgTYil3HFDzXsUJcwz+sGQoVQO/gOZE7cxzkCd
-	 42qMs/7cmTnsXdv7kOqkaLopv5gzhrfT5LBIl5wOFfO74kGmDHbWyd8C/Pi2gq70K7
-	 hSEWEtxdlWA2G2fXxdmR1ZSSR1qGyo5YRTBBHCd4OsV3OhLuaUnvHJt6Sc4EtXwysg
-	 EG2QoR0cQ3nFLAaBal/KNbk/MDzW4gFCwfUu/K/eavfpLRkWi3CQX8JZa7tprenRVB
-	 usaXrR6TZEdpzM9uGrNcQNF4WjYmwrCUyttU4vqWXflNB2U/hKX7m+Em73O+3k7EQU
-	 nhgzjBAznq52Q==
-Date: Tue, 01 Apr 2025 19:09:51 +0000
+	s=protonmail3; t=1748002926; x=1748262126;
+	bh=Dy+yqD91icUsrVzE6QjGpEOgft3qJar+0gHjMbGx+LU=;
+	h=Date:To:From:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector:
+	 List-Unsubscribe:List-Unsubscribe-Post;
+	b=BYu2AOL8bLPEC3u/qp2211ID8zRz3BlBueJq/JeLz/25smDXMymVofF77b3R86WBJ
+	 AxV9Lsevm3K9R6SKLOvTwviSVgAfzDMosDjJjaE0akz8jr/JQpfCoF2Oq/XckQ7zlQ
+	 J5zsaYzKY41rsJ2rYjf6K1Qj++AizqMqMhxxJ+qUChF6rPSkALu6q/vJfp/e/DP0JW
+	 6iHPAtAwthawMBVuYnvMcnzBja9HQoFoX0/lmgfQAPliVWWnZoUdIP+v0O5ul2sTKN
+	 SSHiAHeDo096kqYX4jf7ih9NuPM3IKhwWZ1GNDvY1iCDDRe8L1MlpN1d1v8ibxiMXq
+	 H9bpusuJ5xzQA==
+Date: Fri, 23 May 2025 12:22:00 +0000
 To: "lvfs-announce@lists.linux.dev" <lvfs-announce@lists.linux.dev>
 From: Richard Hughes <richard@hughsie.com>
-Subject: Re: LVFS is down, ETA unknown
-Message-ID: <DulMDhKd0ITJVjSZdHi2d23NR-uIL01hXQx1rgRh5C4Weml3O92-qtXIpGWZPogwGPN6LTb05WT2bDNrFUF_xrD9itklkDMPkXRh8hj5Gnk=@hughsie.com>
-In-Reply-To: <rTQB_UTKBY6R6anm1VZ0KWEtdPrAhz3kjjC4yw1clcltYaUls5mwhf7cCiymzHYbDokgNa0aSlphXftAjDOAkhd16ErDdHN_e1GsI9iP7t8=@hughsie.com>
-References: <wLhhuBeNdNZlQSAmhBmEuWf4spVWNtNPeZH2IICBzHoVk8cGrrZvg1GuszvXxsMB8sWw-XFNDsO0esbXo6T-R9v-iWIKWIBUtFSvLd7x1dA=@hughsie.com> <rTQB_UTKBY6R6anm1VZ0KWEtdPrAhz3kjjC4yw1clcltYaUls5mwhf7cCiymzHYbDokgNa0aSlphXftAjDOAkhd16ErDdHN_e1GsI9iP7t8=@hughsie.com>
+Subject: PTO all next week
+Message-ID: <7kO5YeX9_TfHq2gv3CxKiXSn999CNVWYO9oGISG62AdZYi1_P4Kw6NB--YJapAmCUsRlNW46h2uxu4qNO5R7C4YDkRtMlVqMZRhPbWmKcs0=@hughsie.com>
 Feedback-ID: 110239754:user:proton
-X-Pm-Message-ID: b9943698a214d7e15b5e6c58cf421feb0de0bad9
+X-Pm-Message-ID: 880adef2f1cf06bc977e0f5e968cbe79a4e6a710
 Precedence: bulk
 X-Mailing-List: lvfs-announce@lists.linux.dev
 List-Id: <lvfs-announce.lists.linux.dev>
@@ -46,11 +43,16 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Tuesday, 1 April 2025 at 13:29, Richard Hughes <richard@hughsie.com> wro=
-te:
-> today the LVFS will be unavailable again for 35 minutes at 1800 UTC for a=
- server upgrade
+Hi all,
 
-All complete, no problems encountered. Thank you all for your patience.
+All of next week I'll be on PTO, hopefully a long way away from a computer.=
+ I'll answer any emails or queries when I'm back on the 2nd June.
+
+If there are any *emergencies* please contact rday@linuxfoundation.org -- a=
+n emergency is "LVFS has been down for 3h+" not "I've forgotten my password=
+" or "a firmware isn't appearing in the metadata". Please file anything tha=
+t's not an emergency in https://gitlab.com/fwupd/lvfs-website/-/issues and =
+I'll work through the list when I get back. Thanks!
 
 Richard.
+
