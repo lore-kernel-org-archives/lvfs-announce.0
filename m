@@ -1,39 +1,39 @@
-Received: from mail-4321.protonmail.ch (mail-4321.protonmail.ch [185.70.43.21])
+Received: from mail-4323.protonmail.ch (mail-4323.protonmail.ch [185.70.43.23])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C41E56A
-	for <lvfs-announce@lists.linux.dev>; Fri, 23 May 2025 12:40:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=185.70.43.21
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BDCA20298C
+	for <lvfs-announce@lists.linux.dev>; Thu,  5 Jun 2025 08:10:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.client-ip=185.70.43.23
 ARC-Seal:i=1; a=rsa-sha256; d=subspace.kernel.org; s=arc-20240116;
-	t=1748004046; cv=none; b=XRtyoF6jnM9HIRj33CBLL6Ha1DdPMm5L5GIiNvJgB73HxStiXyFUSPtwqGk9XBPupRx8cDcWNvaLdLFIAKCBOChS4/OKxLtoT1wZolxSE7/zgy7mHU40d3+JRX6XNidOGBwvoEmNkrgEzax0iYfWLQe/X9Fbc9UCcmv9GqrwYuE=
+	t=1749111046; cv=none; b=lJsphPvVvs1BWv4p3XKkJxz6uY5UzAywuT5Ncg2pVA3+VA3ZuOs6PbjBFh9uBygfNEp3foMqD1cQ6Swx5JOkKBRJDJmUdj11+JAkWxod0VbyDBAHSauRUUojY/BgmSL6y6nbcv9+bhLpF8btP1cgmq5sjJC3J4Nc8u27a83UjKo=
 ARC-Message-Signature:i=1; a=rsa-sha256; d=subspace.kernel.org;
-	s=arc-20240116; t=1748004046; c=relaxed/simple;
-	bh=Dy+yqD91icUsrVzE6QjGpEOgft3qJar+0gHjMbGx+LU=;
-	h=Date:To:From:Subject:Message-ID:MIME-Version:Content-Type; b=HEqfS13qcknM8n5RbLmtTwN4OCkfTOuDFCLhByx1J557J9cjh0lX+Gs4vQVjpBjfdgCG/SSIeY3MEj41ZUf5N/BQ0DhJroNTaPagJMI5kjD2ysbSu6VPU5Fmrx0+MspzvGPfI0Y6CczB4cV7DE/Mc00Ek7wol3eCw96NTi+p+lA=
-ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hughsie.com; spf=pass smtp.mailfrom=hughsie.com; dkim=pass (2048-bit key) header.d=hughsie.com header.i=@hughsie.com header.b=BYu2AOL8; arc=none smtp.client-ip=185.70.43.21
+	s=arc-20240116; t=1749111046; c=relaxed/simple;
+	bh=mb7uhxV1AC5+7l0UkHqlQnQbaCcpWXR8+6WKTLfevdo=;
+	h=Date:To:From:Subject:Message-ID:MIME-Version:Content-Type; b=B68ESwt85CuJI0BIEvX92Wa/zdP3O5f4kqb4VAwTOuED6q4loJS6S0IxbNJnBF+0cp0K7b9It560ZWAodnkZk8XdWSwDjaMMqNr1hK0RoCHxmk32AY/zr+wczlmw3BWlsc4Sg18t+omeTdynZNvyZOiBDBZ6DFuCrdjPISngjhg=
+ARC-Authentication-Results:i=1; smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hughsie.com; spf=pass smtp.mailfrom=hughsie.com; dkim=pass (2048-bit key) header.d=hughsie.com header.i=@hughsie.com header.b=SoTwe+sE; arc=none smtp.client-ip=185.70.43.23
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hughsie.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hughsie.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hughsie.com header.i=@hughsie.com header.b="BYu2AOL8"
+	dkim=pass (2048-bit key) header.d=hughsie.com header.i=@hughsie.com header.b="SoTwe+sE"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hughsie.com;
-	s=protonmail3; t=1748002926; x=1748262126;
-	bh=Dy+yqD91icUsrVzE6QjGpEOgft3qJar+0gHjMbGx+LU=;
+	s=protonmail3; t=1749111038; x=1749370238;
+	bh=mb7uhxV1AC5+7l0UkHqlQnQbaCcpWXR8+6WKTLfevdo=;
 	h=Date:To:From:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
 	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector:
 	 List-Unsubscribe:List-Unsubscribe-Post;
-	b=BYu2AOL8bLPEC3u/qp2211ID8zRz3BlBueJq/JeLz/25smDXMymVofF77b3R86WBJ
-	 AxV9Lsevm3K9R6SKLOvTwviSVgAfzDMosDjJjaE0akz8jr/JQpfCoF2Oq/XckQ7zlQ
-	 J5zsaYzKY41rsJ2rYjf6K1Qj++AizqMqMhxxJ+qUChF6rPSkALu6q/vJfp/e/DP0JW
-	 6iHPAtAwthawMBVuYnvMcnzBja9HQoFoX0/lmgfQAPliVWWnZoUdIP+v0O5ul2sTKN
-	 SSHiAHeDo096kqYX4jf7ih9NuPM3IKhwWZ1GNDvY1iCDDRe8L1MlpN1d1v8ibxiMXq
-	 H9bpusuJ5xzQA==
-Date: Fri, 23 May 2025 12:22:00 +0000
+	b=SoTwe+sEW9uLPcN3wXe/Rp4YybfRH5SPCXtEz9js9pfbBnqSUBlIV2uqu2pcDFLSQ
+	 ebHXZarDYSiy8Q5fY2EAHE+qWd8mqHKq2uinHAf7D8z+brz6i3EglEJ9t+/4whLuXs
+	 Y76p0r09o2bBe0L+COLbq+p6nrC2wkt3bqLYJcrC6Vz/0arBhrBP66+Rd63mu5a9Hz
+	 UWzazTTlAYniadWK9Eu/YBP9bbdn6mN9ap7Nw5M50No1X4Si/2cs5twtNGfnNx4Num
+	 V9liBUN464pR7iKQZo1+r+fRwxuIg2ouNHwyWgHuyaX5ATvQ6l9vVCpkxw0PnrSnjm
+	 eWNg37EYq3tlw==
+Date: Thu, 05 Jun 2025 08:10:36 +0000
 To: "lvfs-announce@lists.linux.dev" <lvfs-announce@lists.linux.dev>
 From: Richard Hughes <richard@hughsie.com>
-Subject: PTO all next week
-Message-ID: <7kO5YeX9_TfHq2gv3CxKiXSn999CNVWYO9oGISG62AdZYi1_P4Kw6NB--YJapAmCUsRlNW46h2uxu4qNO5R7C4YDkRtMlVqMZRhPbWmKcs0=@hughsie.com>
+Subject: Firmware demoted from qa.fwupd.org
+Message-ID: <RfB3jtYvh0D9SyN3h7LjfaZymqsPzmMGfzq60IinEEn4arUhSzCqfWwEDhthnRXp64ocflU80pgw_IaT5mfJknmQCoSNYkFjv8jgJOiQwus=@hughsie.com>
 Feedback-ID: 110239754:user:proton
-X-Pm-Message-ID: 880adef2f1cf06bc977e0f5e968cbe79a4e6a710
+X-Pm-Message-ID: 5d28d2bbebb8f110a7f57bf60c191430edbe0d24
 Precedence: bulk
 X-Mailing-List: lvfs-announce@lists.linux.dev
 List-Id: <lvfs-announce.lists.linux.dev>
@@ -45,14 +45,28 @@ Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-All of next week I'll be on PTO, hopefully a long way away from a computer.=
- I'll answer any emails or queries when I'm back on the 2nd June.
+The LVFS staging "test" instance is used by us to verify things like databa=
+se upgrades and schema changes and contains a 3-year old static snapshot of=
+ data to give a representative "lots of firmware, lots of reports, lots of =
+vendors, lots of clients" test case before we deploy onto the main producti=
+on LVFS. It's deployed in the same way, using the same containers onto the =
+same ECS machines with the same type of database -- so it's a great way for=
+ us to test deploy things that might cause regressions.
 
-If there are any *emergencies* please contact rday@linuxfoundation.org -- a=
-n emergency is "LVFS has been down for 3h+" not "I've forgotten my password=
-" or "a firmware isn't appearing in the metadata". Please file anything tha=
-t's not an emergency in https://gitlab.com/fwupd/lvfs-website/-/issues and =
-I'll work through the list when I get back. Thanks!
+Yesterday an AI crawler started downloading all the files from the staging =
+instance of the LVFS (the one hosted at qa.fwupd.org) causing significant a=
+mounts of bandwidth to be used. The easiest thing to do was to just auto-de=
+mote all the test firmware from the public remotes -- which also made sense=
+ on the logic that some vendors might not have been aware that the firmware=
+ was also available there if they've since deleted/modified the old firmwar=
+e on the production LVFS instance. What I failed to do was to disable the e=
+mail notifications -- so some people who have had LVFS accounts for over 3 =
+years probably got quite a few emails about firmware "being demoted from qa=
+.fwupd.org". These emails can be ignored -- none of the firmware files on t=
+he production LVFS were touched. The QA instance now only has a few test fi=
+les visible which hopefully fixes the problem: https://qa.fwupd.org/lvfs/de=
+vices/
+
+No action required; apologies for causing any alarm!
 
 Richard.
-
